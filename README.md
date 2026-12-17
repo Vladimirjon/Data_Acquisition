@@ -1,0 +1,174 @@
+# Books to Scrape — Adquisición, Extracción y Recuperación de Información
+
+Proyecto académico de Recuperación de Información (EPN) sobre [Books to Scrape](https://books.toscrape.com/).  
+**Integrantes:** Johann (`Vladimirjon`, Integrante A) y Jorge Torres (`Almejandro04`, Integrante B).
+
+## Objetivo
+
+Construir de forma reproducible una colección de hasta 1 000 libros a partir de sus páginas HTML locales, comparar un extractor determinista basado en selectores (M3) frente a un extractor y enriquecedor basado en LLM (M4) con evaluación de robustez (M5), y medir el impacto de tres representaciones del corpus (A, B y C) sobre el ranking de BM25 y Dense Retrieval (M6–M8).
+
+## Mapa de módulos y responsabilidades
+
+| Iteración | Módulo | Archivo | Desarrollador | Revisor | Salida principal |
+|---|---|---|---|---|---|
+| 1 | M1. Crawler | `src/books_scraping_ri/crawler.py` | A (`Vladimirjon`) | B (`Almejandro04`) | `data/processed/urls.csv` y HTML de catálogo |
+| 1 | M2. Downloader | `src/books_scraping_ri/downloader.py` | B (`Almejandro04`) | A (`Vladimirjon`) | `data/raw/books/*.html` y `data/processed/crawl_log.csv` |
+| 2 | M3. Extractor clásico | `src/books_scraping_ri/classical_scraper.py` | A (`Vladimirjon`) | B (`Almejandro04`) | `data/processed/books_classical.csv` |
+| 2 | M4. Extractor LLM | `src/books_scraping_ri/llm_scraper.py` | B (`Almejandro04`) | A (`Vladimirjon`) | `books_llm.csv`, `llm_evidence.jsonl`, `books_enriched.jsonl` |
+| 3 | M5. Validación y robustez | `src/books_scraping_ri/validation.py` | A (`Vladimirjon`) | B (`Almejandro04`) | Métricas de extracción y $\Delta Accuracy$ |
+| 3 | M6. Construcción del corpus | `src/books_scraping_ri/corpus.py` | B (`Almejandro04`) | A (`Vladimirjon`) | Corpus A, B (completo) y A50, B50, C50 |
+| 4 | M7. Motor de búsqueda | `src/books_scraping_ri/retrieval.py` | A (`Vladimirjon`) | B (`Almejandro04`) | Rankings reproducibles top-10 |
+| 4 | M8. Evaluación RI | `src/books_scraping_ri/evaluation.py` | B (`Almejandro04`) | A (`Vladimirjon`) | Precision@5 y NDCG@10 por consulta y macro |
+
+## Instalación con `uv` (Windows y Linux)
+
+El proyecto fija Python `3.12` (`.python-version`) y bloquea todas las dependencias exactas (`==`) en [`pyproject.toml`](pyproject.toml), [`uv.lock`](uv.lock) y [`requirements.txt`](requirements.txt).
+
+1. Instalar [`uv`](https://docs.astral.sh/uv/getting-started/installation/) si aún no está disponible.
+2. Sincronizar el entorno base (núcleo + herramientas de desarrollo `dev`, sin descargar PyTorch ni dependencias de LLM):
+
+```bash
+uv sync --frozen
+```
+
+3. Instalar grupos opcionales únicamente cuando trabajes en el módulo correspondiente:
+
+```bash
+# Para M4 (cliente de Ollama)
+uv sync --frozen --group llm
+
+# Para M7 Dense Retrieval (sentence-transformers / PyTorch; pesado, no se instala por defecto)
+uv sync --frozen --group dense
+
+# Para gráficos y notebooks/experiments.ipynb
+uv sync --frozen --group notebook
+```
+
+### Regenerar `requirements.txt`
+
+Cada vez que cambie `pyproject.toml` y se actualice `uv.lock`:
+
+```bash
+uv lock
+uv export --frozen --no-hashes -o requirements.txt
+```
+
+## Configuración (`.env`)
+
+La opción por defecto para M4 es **Ollama local** (sin costo de API ni claves de pago; el costo es cómputo local).
+
+- En Linux / macOS:
+  ```bash
+  cp .env.example .env
+  ```
+- En Windows (PowerShell):
+  ```powershell
+  Copy-Item .env.example .env
+  ```
+
+Ajustar `OLLAMA_HOST` y `OLLAMA_MODEL` según el equipo local. **Nunca** subir `.env` ni API keys al repositorio.
+
+## Verificación del entorno y pruebas
+
+Comandos verificados en esta fundación (100 % offline, sin tráfico a Internet ni LLM real):
+
+```bash
+uv lock --check
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen pytest -q
+```
+
+## Ejecución por fase y reproducción de experimentos
+
+> Estado actual: fase de fundación completada (esqueleto de módulos, contratos y CI). Los comandos de ejecución específicos de cada fase se añadirán en esta tabla conforme se integren los PRs de M1–M8.
+
+| Fase | Estado | Artefactos clave |
+|---|---|---|
+| Iteración 0 — Exploración y contratos | `PENDIENTE` (`site-exploration-arch`, `crawl-policy-robots`, `data-contracts-dict`) | `docs/architecture.md`, `docs/data_dictionary.md`, `tests/fixtures/` |
+| Iteración 1 — Adquisición (M1–M2) | `PENDIENTE` (`m1-crawler-impl`, `m2-downloader-impl`) | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
+| Iteración 2 — Gold standard y extractores (M3–M4) | `PENDIENTE` (`sample-50-selection`…`m4-llm-review`) | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
+| Iteración 3 — Validación y corpus (M5–M6) | `PENDIENTE` (`robustness-variants`…`m6-corpus-review`) | Variantes HTML, métricas + $\Delta Accuracy$, Corpus A/B/C |
+| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | `PENDIENTE` (`ir-queries-design`…`integration-e2e-test`) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
+| Entrega — Notebook e informe | `PENDIENTE` (`notebook-experiments`…`final-delivery-release`) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
+
+## Política de solicitudes
+
+- Únicamente se accede a `books.toscrape.com` durante M1 y M2; todo el procesamiento posterior usa los HTML locales en `data/raw/books/`.
+- Solicitudes estrictamente secuenciales, pausa mínima ≥ 1 s entre peticiones al mismo host, timeout explícito y reintentos acotados con espera creciente.
+- Respetar `robots.txt` y cabeceras `Retry-After`; detener o reducir el ritmo ante señales de limitación; nunca eludir bloqueos.
+- No descargar imágenes (solo almacenar URLs absolutas).
+- Reutilizar una captura común compartida en `data/raw/` para evitar carga duplicada sobre el sitio.
+
+## Estructura del repositorio
+
+```text
+.
+├── AGENTS.md
+├── CLAUDE.md
+├── CONTRIBUTING.md
+├── README.md
+├── REQUISITOS.md
+├── SECURITY.md
+├── STATE.md
+├── pyproject.toml
+├── requirements.txt
+├── uv.lock
+├── .env.example
+├── .gitattributes
+├── .gitignore
+├── .python-version
+├── .github/
+│   ├── CODEOWNERS
+│   ├── ISSUE_TEMPLATE/
+│   ├── dependabot.yml
+│   ├── pull_request_template.md
+│   └── workflows/ci.yml
+├── data/
+│   ├── gold_standard/
+│   ├── processed/
+│   └── raw/
+│       ├── books/
+│       └── catalogue/
+├── docs/
+│   ├── architecture.md
+│   ├── data_dictionary.md
+│   ├── enunciado.md
+│   ├── planning/
+│   │   ├── backlog.json
+│   │   ├── backlog.md
+│   │   └── github_setup.md
+│   ├── review_log.md
+│   └── specifications/
+│       └── _TEMPLATE.md
+├── notebooks/
+├── src/
+│   └── books_scraping_ri/
+│       ├── __init__.py
+│       ├── crawler.py
+│       ├── downloader.py
+│       ├── classical_scraper.py
+│       ├── llm_scraper.py
+│       ├── validation.py
+│       ├── corpus.py
+│       ├── retrieval.py
+│       └── evaluation.py
+└── tests/
+    ├── fixtures/
+    └── test_smoke.py
+```
+
+## Documentación
+
+- Enunciado oficial (solo lectura): [`docs/enunciado.md`](docs/enunciado.md)
+- Requisitos verificables (`R1`–`R92`): [`REQUISITOS.md`](REQUISITOS.md)
+- Arquitectura y diagrama de flujo: [`docs/architecture.md`](docs/architecture.md)
+- Diccionario de datos y contratos: [`docs/data_dictionary.md`](docs/data_dictionary.md)
+- Backlog planificado: [`docs/planning/backlog.md`](docs/planning/backlog.md) y [`docs/planning/backlog.json`](docs/planning/backlog.json)
+- Configuración recomendada en GitHub: [`docs/planning/github_setup.md`](docs/planning/github_setup.md)
+- Registro de revisiones y uso de IA: [`docs/review_log.md`](docs/review_log.md)
+- Plantilla de especificaciones SDD: [`docs/specifications/_TEMPLATE.md`](docs/specifications/_TEMPLATE.md)
+- Guía de contribución y GitHub Flow: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Política de seguridad: [`SECURITY.md`](SECURITY.md)
+- Guía para colaboradores y agentes: [`AGENTS.md`](AGENTS.md)
+- Estado actual: [`STATE.md`](STATE.md)
