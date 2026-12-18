@@ -156,11 +156,42 @@ En las 7 fichas, `Number of reviews` fue `0`: es un valor observado, no un nulo.
 **Conclusión: no se necesita ejecutar JavaScript** para obtener los datos requeridos.
 
 - Los valores de las tablas anteriores salen del HTML devuelto a `requests` y `curl`, que no ejecutan JavaScript.
-- En el navegador integrado se comparó el HTML crudo (`fetch` + `DOMParser`) con el DOM renderizado (`document`) en 10 páginas: `/`, `catalogue/page-2.html`, `catalogue/page-50.html` y las 7 fichas de §5.1. El HTML de `.page`, normalizando espacios, y su número de nodos coincidieron en todas, con jQuery ya cargado: los scripts no añadieron ni cambiaron nada en ese contenedor.
+- En el navegador integrado se comparó el HTML crudo (`fetch` + `DOMParser`) con el DOM renderizado (`document`) en 10 páginas: `/`, `catalogue/page-2.html`, `catalogue/page-50.html` y las 7 fichas de §5.1. El HTML de `.page`, normalizando espacios, y su número de nodos coincidieron en todas, con jQuery ya cargado: los scripts no añadieron ni cambiaron nada en ese contenedor. El script y la salida están al final de este apartado.
 - Los scripts son jQuery, Bootstrap, `oscar/ui.js`, datetimepicker y `oscar.init()`. jQuery se pide por `http://ajax.googleapis.com/…` y el navegador lo bloquea por contenido mixto; la página carga entonces una copia local (`window.jQuery || document.write(…)`). No se observó contenido agregado por scripts.
 - `...more` está escrito en el HTML servido (no lo genera un script) y no se encontró en esa ficha un texto más largo: la etiqueta `meta description` tiene la misma longitud que el párrafo.
 
 **Codificación:** la cabecera es `Content-Type: text/html`, sin `charset`, y `requests` asume `ISO-8859-1`, mientras el HTML declara `charset=UTF-8`. Usar `response.text` sin corregirlo convierte `£` (bytes `C2 A3`) en `Â£`. Se debe parsear `response.content` o fijar la codificación a UTF-8.
+
+#### Script y salida de la comparación
+
+Se comparó el marcado (`innerHTML`), no solo el texto. Para repetirlo, abrir la página y pegar esto en la consola de DevTools (para repetirlo en la misma página, recargarla antes):
+
+```js
+const response = await fetch(location.href, { cache: "no-store" });
+const raw = new DOMParser().parseFromString(await response.text(), "text/html");
+const html = (doc) => doc.querySelector(".page").innerHTML.replace(/\s+/g, " ").trim();
+const nodes = (doc) => doc.querySelectorAll(".page *").length;
+({
+  sameHtml: html(raw) === html(document),
+  chars: [html(raw).length, html(document).length],
+  nodes: [nodes(raw), nodes(document)],
+});
+```
+
+Salida del 2026-12-18, de 16:27:50 a 16:28:00 UTC (HTML recibido / DOM):
+
+| Página | `sameHtml` | `chars` | `nodes` |
+|---|---|---|---|
+| `/` | `true` | 23728 / 23728 | 513 / 513 |
+| `catalogue/page-2.html` | `true` | 23238 / 23238 | 515 / 515 |
+| `catalogue/page-50.html` | `true` | 22797 / 22797 | 513 / 513 |
+| `catalogue/a-light-in-the-attic_1000/index.html` | `true` | 3316 / 3316 | 65 / 65 |
+| `catalogue/tipping-the-velvet_999/index.html` | `true` | 4275 / 4275 | 87 / 87 |
+| `catalogue/soumission_998/index.html` | `true` | 5111 / 5111 | 106 / 106 |
+| `catalogue/sharp-objects_997/index.html` | `true` | 6461 / 6461 | 125 / 125 |
+| `catalogue/sapiens-a-brief-history-of-humankind_996/index.html` | `true` | 7699 / 7699 | 144 / 144 |
+| `catalogue/alice-in-wonderland-alices-adventures-in-wonderland-1_5/index.html` | `true` | 7442 / 7442 | 179 / 179 |
+| `catalogue/the-bridge-to-consciousness-im-writing-the-bridge-between-science-and-our-old-and-new-beliefs_840/index.html` | `true` | 7889 / 7889 | 179 / 179 |
 
 ### 5.5 Supuestos y fallo probable por cambio de HTML
 

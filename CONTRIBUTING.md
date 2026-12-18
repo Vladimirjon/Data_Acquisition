@@ -18,7 +18,7 @@ Antes de implementar cualquier módulo (`M1`–`M8`):
 
 1. Copiar [`docs/specifications/_TEMPLATE.md`](docs/specifications/_TEMPLATE.md) a `docs/specifications/Mx_<nombre>.md`.
 2. Completar entre ambos propósito, entradas/salidas/tipos, precondiciones, errores, interfaces, ejemplos, criterios de aceptación, casos de prueba, responsable y revisor.
-3. Enlazar la especificación en el Issue correspondiente antes de escribir código.
+3. Asignar el Issue al desarrollador responsable y enlazar en él la especificación antes de escribir código.
 
 ## 3. Ramas y Conventional Commits
 
