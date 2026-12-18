@@ -42,7 +42,7 @@ uv export --frozen --no-hashes -o requirements.txt
 - **Nulos vs. cero:** en CSV los valores ausentes se guardan como cadena vacía (`""`), nunca como `0` ni marcadores artificiales; `book_id` (UPC) siempre se trata como cadena.
 - **HTML crudos (`data/raw/**`):** bytes originales preservados sin conversión EOL (`.gitattributes`: `-text -diff`).
 - **Pruebas 100 % offline:** ninguna prueba en `tests/` hace solicitudes HTTP reales a Internet ni invoca modelos/APIs LLM reales; usar `responses` y fixtures en `tests/fixtures/`.
-- **Sin atribución de IA:** nunca añadir pies de coautoría ni menciones de generación automática por IA en commits, PRs, issues ni documentación.
+- **Sin atribución de IA:** nunca añadir pies de coautoría ni menciones de generación automática por IA en commits, PRs, issues ni documentación. Excepción: `docs/review_log.md` registra el uso de IA porque el enunciado lo exige (§4), y la documentación puede indicar qué comprobó una herramienta y qué una persona.
 - **Sin secretos ni rutas personales:** jamás subir `.env`, credenciales ni rutas absolutas de equipos locales.
 
 ## Contratos de interfaz entre módulos
@@ -56,7 +56,7 @@ Ver esquemas detallados en [`docs/data_dictionary.md`](docs/data_dictionary.md):
 | M3 → M5/M6 | `data/processed/books_classical.csv` | `doc_id`, `book_id`, `title`, `category`, `description`, `price`, `currency`, `rating`, `available_stock`, `number_of_reviews`, `image_url`, `source_url`, `scraped_at` |
 | M4 → M5/M6 | `data/processed/books_llm.csv`, `llm_evidence.jsonl`, `books_enriched.jsonl` | Mismas 13 columnas en CSV + evidencias/validación/inferencias en JSONL |
 | Gold → M5 | `data/gold_standard/sample_50.csv`, `gold_extraction.csv` | `doc_id` + 10 atributos literales anotados a mano |
-| M6 → M7 | `data/processed/corpus_{a,b,c}[_50].jsonl` (o CSV) | `doc_id`, `text` (metadatos aparte; mismo conjunto de `doc_id`) |
+| M6 → M7 | `data/processed/corpus_{a,b}.jsonl` y `corpus_{a,b,c}50.jsonl` (o CSV) | `doc_id`, `text` (metadatos aparte; mismo conjunto de `doc_id`) |
 | M7 → M8 | `data/processed/rankings_*.csv` | `query_id`, `doc_id`, `rank`, `score`, `corpus`, `model` |
 | Qrels → M8 | `data/gold_standard/queries.csv`, `qrels_50.csv` | `query_id`, `doc_id`, `relevance` (`0`, `1`, `2`) |
 

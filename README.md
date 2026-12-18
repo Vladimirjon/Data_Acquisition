@@ -31,7 +31,7 @@ El proyecto fija Python `3.12` (`.python-version`) y bloquea todas las dependenc
 uv sync --frozen
 ```
 
-3. Instalar grupos opcionales únicamente cuando trabajes en el módulo correspondiente:
+3. Instalar grupos opcionales únicamente cuando trabajes en el módulo correspondiente. Cada `uv sync` conserva el núcleo y `dev`, pero quita los grupos opcionales que no se indiquen; para tener varios a la vez, repetir la opción en un mismo comando (por ejemplo, `uv sync --frozen --group llm --group notebook`):
 
 ```bash
 # Para M4 (cliente de Ollama)
@@ -70,7 +70,7 @@ Ajustar `OLLAMA_HOST` y `OLLAMA_MODEL` según el equipo local. **Nunca** subir `
 
 ## Verificación del entorno y pruebas
 
-Comandos verificados en esta fundación (100 % offline, sin tráfico a Internet ni LLM real):
+Comandos verificados en un clon limpio (Windows 11) y en la CI (Ubuntu y Windows); las pruebas no usan Internet ni un LLM real:
 
 ```bash
 uv lock --check
@@ -81,11 +81,11 @@ uv run --frozen pytest -q
 
 ## Ejecución por fase y reproducción de experimentos
 
-> Estado actual: fase de fundación completada (esqueleto de módulos, contratos y CI). Los comandos de ejecución específicos de cada fase se añadirán en esta tabla conforme se integren los PRs de M1–M8.
+> Estado actual: fundación y exploración del sitio completadas; ningún módulo implementado todavía. Los comandos de ejecución específicos de cada fase se añadirán en esta tabla conforme se integren los PRs de M1–M8.
 
 | Fase | Estado | Artefactos clave |
 |---|---|---|
-| Iteración 0 — Exploración y contratos | `PENDIENTE` (`site-exploration-arch`, `crawl-policy-robots`, `data-contracts-dict`) | `docs/architecture.md`, `docs/data_dictionary.md`, `tests/fixtures/` |
+| Iteración 0 — Exploración y contratos | Exploración hecha (`site-exploration-arch`); `PENDIENTE` (`crawl-policy-robots`, `data-contracts-dict`) | `docs/architecture.md`, `docs/data_dictionary.md`, `tests/fixtures/` |
 | Iteración 1 — Adquisición (M1–M2) | `PENDIENTE` (`m1-crawler-impl`, `m2-downloader-impl`) | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
 | Iteración 2 — Gold standard y extractores (M3–M4) | `PENDIENTE` (`sample-50-selection`…`m4-llm-review`) | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
 | Iteración 3 — Validación y corpus (M5–M6) | `PENDIENTE` (`robustness-variants`…`m6-corpus-review`) | Variantes HTML, métricas + $\Delta Accuracy$, Corpus A/B/C |
@@ -165,7 +165,7 @@ uv run --frozen pytest -q
 - Arquitectura y diagrama de flujo: [`docs/architecture.md`](docs/architecture.md)
 - Diccionario de datos y contratos: [`docs/data_dictionary.md`](docs/data_dictionary.md)
 - Backlog planificado: [`docs/planning/backlog.md`](docs/planning/backlog.md) y [`docs/planning/backlog.json`](docs/planning/backlog.json)
-- Configuración recomendada en GitHub: [`docs/planning/github_setup.md`](docs/planning/github_setup.md)
+- Configuración aplicada en GitHub: [`docs/planning/github_setup.md`](docs/planning/github_setup.md)
 - Registro de revisiones y uso de IA: [`docs/review_log.md`](docs/review_log.md)
 - Plantilla de especificaciones SDD: [`docs/specifications/_TEMPLATE.md`](docs/specifications/_TEMPLATE.md)
 - Guía de contribución y GitHub Flow: [`CONTRIBUTING.md`](CONTRIBUTING.md)

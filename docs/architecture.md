@@ -83,7 +83,7 @@ flowchart TD
 
 ## 5. Exploración inicial del sitio (`books.toscrape.com`)
 
-**Quién comprobó qué.** Todo lo de esta sección lo comprobó Claude Code (issue [#3](https://github.com/Vladimirjon/Data_Acquisition/issues/3)) con solicitudes HTTP (`requests`, `curl`) y con el navegador integrado de la app (DOM y consola, mediante scripts). Johann verificó manualmente una muestra el 2026-12-17 (detalle abajo); Jorge todavía no ha confirmado una inspección.
+**Quién comprobó qué.** Todo lo de esta sección lo comprobó Claude Code (issue [#3](https://github.com/Vladimirjon/Data_Acquisition/issues/3)) con solicitudes HTTP (`requests`, `curl`) y con el navegador integrado de la app (DOM y consola, mediante scripts). Johann verificó manualmente una muestra el 2026-12-17 (detalle abajo); Jorge hizo su propia inspección con DevTools al revisar el PR [#40](https://github.com/Vladimirjon/Data_Acquisition/pull/40): comparó respuesta y DOM, y comprobó que la descripción falta en `alice-…_5` y aparece en `sharp-objects_997`.
 
 **Verificación manual de Johann (DevTools y código fuente):**
 
@@ -156,7 +156,7 @@ En las 7 fichas, `Number of reviews` fue `0`: es un valor observado, no un nulo.
 **Conclusión: no se necesita ejecutar JavaScript** para obtener los datos requeridos.
 
 - Los valores de las tablas anteriores salen del HTML devuelto a `requests` y `curl`, que no ejecutan JavaScript.
-- En el navegador integrado se comparó el HTML crudo (`fetch` + `DOMParser`) con el DOM renderizado (`document`) en 10 páginas: `/`, `catalogue/page-2.html`, `catalogue/page-50.html` y las 7 fichas de §5.1. El contenido completo de `.page` (normalizando espacios) y el número de nodos fueron idénticos en todas, con jQuery ya cargado: los scripts no añadieron ni cambiaron nada en ese contenedor.
+- En el navegador integrado se comparó el HTML crudo (`fetch` + `DOMParser`) con el DOM renderizado (`document`) en 10 páginas: `/`, `catalogue/page-2.html`, `catalogue/page-50.html` y las 7 fichas de §5.1. El HTML de `.page`, normalizando espacios, y su número de nodos coincidieron en todas, con jQuery ya cargado: los scripts no añadieron ni cambiaron nada en ese contenedor.
 - Los scripts son jQuery, Bootstrap, `oscar/ui.js`, datetimepicker y `oscar.init()`. jQuery se pide por `http://ajax.googleapis.com/…` y el navegador lo bloquea por contenido mixto; la página carga entonces una copia local (`window.jQuery || document.write(…)`). No se observó contenido agregado por scripts.
 - `...more` está escrito en el HTML servido (no lo genera un script) y no se encontró en esa ficha un texto más largo: la etiqueta `meta description` tiene la misma longitud que el párrafo.
 
