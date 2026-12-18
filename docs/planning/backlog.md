@@ -2,7 +2,7 @@
 
 Fuente estructurada: [`docs/planning/backlog.json`](backlog.json).  
 Integrantes: **Johann** (Integrante A, GitHub `Vladimirjon`) y **Jorge Torres** ("Alejandro", Integrante B, GitHub `Almejandro04`).  
-Fechas de milestones (`due`): sin asignar (`null`) para que el equipo las fije según el calendario del curso.
+Fechas de milestones (`due`): it0 18-dic, it1 19-dic, it2 21-dic, it3 22-dic, it4 23-dic y entrega interna 24-dic-2026 (fuente: `backlog.json`).
 
 ---
 

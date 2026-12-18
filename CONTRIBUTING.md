@@ -17,8 +17,8 @@ Este proyecto sigue **GitHub Flow** y **Spec-Driven Development (SDD)** según l
 Antes de implementar cualquier módulo (`M1`–`M8`):
 
 1. Copiar [`docs/specifications/_TEMPLATE.md`](docs/specifications/_TEMPLATE.md) a `docs/specifications/Mx_<nombre>.md`.
-2. Completar propósito, entradas/salidas/tipos, precondiciones, errores, interfaces, ejemplos, criterios de aceptación, casos de prueba, responsable y revisor.
-3. Enlazar la especificación en el Issue correspondiente antes de escribir código.
+2. Completar entre ambos propósito, entradas/salidas/tipos, precondiciones, errores, interfaces, ejemplos, criterios de aceptación, casos de prueba, responsable y revisor.
+3. Asignar el Issue al desarrollador responsable y enlazar en él la especificación antes de escribir código.
 
 ## 3. Ramas y Conventional Commits
 
@@ -29,7 +29,7 @@ Antes de implementar cualquier módulo (`M1`–`M8`):
   - `feat(crawler): discover paginated catalogue urls`
   - `test(downloader): add offline retry-after and 429 cases`
   - `docs(spec): define M3 classical scraper specification`
-- No incluir atribución de herramientas de IA en commits, PRs, issues ni documentación.
+- No incluir atribución de herramientas de IA (coautoría o avisos de generación automática) en commits, PRs, issues ni documentación. El uso de IA sí se registra en `docs/review_log.md` (sección 5 de esta guía), y la documentación puede indicar qué comprobó una herramienta y qué una persona.
 - No hacer force push ni reescribir historia compartida en `main`.
 
 ## 4. Ciclo obligatorio de Pull Request y revisión
@@ -46,10 +46,10 @@ Antes de implementar cualquier módulo (`M1`–`M8`):
 4. El compañero revisor:
    - Revisa el diff frente a la especificación y los contratos de `docs/data_dictionary.md`.
    - Ejecuta la suite localmente (y verifica CI en verde).
-   - Aporta pruebas independientes (como commit acordado en la rama o parche/PR enlazado conservando su autoría).
+   - Aporta pruebas independientes en un PR propio hacia la rama del módulo, que integra el desarrollador; así se conserva la autoría. No debe subir commits directamente a esa rama: GitHub no acepta la aprobación de quien hizo el último push.
    - Emite `Approve` o `Request changes` argumentado con criterios y evidencias concretas.
 5. Si se solicitan cambios, corregir en la misma rama y pedir nueva revisión (sin abrir otro PR).
-6. Integrar únicamente con aprobación del compañero y CI en verde; eliminar la rama y actualizar copias locales.
+6. Integrar únicamente con aprobación del compañero, CI en verde y rama al día con `main` (GitHub lo exige); comprobar que el Issue quedó cerrado, eliminar la rama y actualizar copias locales. Un commit nuevo descarta la aprobación anterior.
 7. Registrar Issue, PR, revisión, pruebas, commit integrado y responsable en [`docs/review_log.md`](docs/review_log.md).
 
 ## 5. Uso responsable de herramientas de IA

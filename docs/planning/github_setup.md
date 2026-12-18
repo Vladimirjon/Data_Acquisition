@@ -9,15 +9,14 @@ Todo es **gratis** en un repositorio público; nada de esto dispara cobros.
 - Repo: solo `squash merge`, la rama se borra al integrar, se permite actualizar la rama del PR desde `main`.
 - Seguridad: Dependabot alerts y security updates activados; secret scanning y push protection ya estaban activos.
 
-## Pendiente: CI como check obligatorio
+## CI como check obligatorio (aplicado el 2026-12-17)
 
-El check solo existe tras la primera ejecución del workflow `CI` en `main` (si se exigiera antes, ningún PR podría integrarse). Después ejecutar:
+`main` exige los checks `Lint & Test (ubuntu-latest)` y `Lint & Test (windows-latest)`, y que la rama del PR esté al día con `main` (`strict`). `Dependency Audit (advisory)` es solo informativo.
+
+Se activó con `PUT` sobre toda la protección, repitiendo las reglas de arriba: `PATCH .../required_status_checks` responde 404 mientras no haya checks configurados. Para consultar el estado:
 
 ```bash
-gh api -X PATCH repos/Vladimirjon/Data_Acquisition/branches/main/protection/required_status_checks \
-  -F strict=true \
-  -f 'contexts[]=Lint & Test (ubuntu-latest)' \
-  -f 'contexts[]=Lint & Test (windows-latest)'
+gh api repos/Vladimirjon/Data_Acquisition/branches/main/protection --jq .required_status_checks
 ```
 
 ## Emergencia
