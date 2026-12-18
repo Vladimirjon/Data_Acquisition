@@ -1,7 +1,7 @@
 # Arquitectura del sistema — Books to Scrape (RI)
 
 > Documento vivo de arquitectura y exploración inicial (secciones 2 y 5 de [`docs/enunciado.md`](enunciado.md)).  
-> Las secciones de inspección real del sitio están marcadas como `PENDIENTE` hasta que el equipo ejecute la exploración en navegador/HTTP.
+> La sección 5 recoge la exploración real del sitio; la sección 6 sigue `PENDIENTE` hasta cerrar el issue `crawl-policy-robots`.
 
 ## 1. Flujo general de módulos y artefactos (M1 → M8)
 
@@ -83,13 +83,94 @@ flowchart TD
 
 ## 5. Exploración inicial del sitio (`books.toscrape.com`)
 
-> **PENDIENTE (issue `site-exploration-arch`):** completar tras inspeccionar la página principal, varias páginas de catálogo y al menos 5 fichas de categorías distintas con herramientas de desarrollo del navegador.
+**Quién comprobó qué.** Todo lo de esta sección lo comprobó Claude Code (issue [#3](https://github.com/Vladimirjon/Data_Acquisition/issues/3)) con solicitudes HTTP (`requests`, `curl`) y con el navegador integrado de la app (DOM y consola, mediante scripts). Johann verificó manualmente una muestra el 2026-12-17 (detalle abajo); Jorge todavía no ha confirmado una inspección.
 
-- **Evidencias de páginas inspeccionadas (portada, catálogo y ≥ 5 fichas):** `PENDIENTE (issue site-exploration-arch)`
-- **Mecanismo de paginación y enlaces relativos:** `PENDIENTE (issue site-exploration-arch)`
-- **Diferencias entre datos mostrados en el catálogo y en la ficha individual:** `PENDIENTE (issue site-exploration-arch)`
-- **Comparación HTML recibido por HTTP vs. DOM renderizado (¿requiere JavaScript?):** `PENDIENTE (issue site-exploration-arch)`
-- **Ejemplo de fallo probable por cambio de estructura HTML:** `PENDIENTE (issue site-exploration-arch)`
+**Verificación manual de Johann (DevTools y código fuente):**
+
+- Con captura: en la portada, `article.product_pod` con `href` `catalogue/a-light-in-the-attic_1000/index.html` y título completo en `title`; en `catalogue/page-2.html`, el enlace `next` con `href="page-3.html"`; `catalogue/page-51.html` con estado 404 en Network; en el código fuente de `sharp-objects_997`, `#product_description` y el UPC `e00eb4fd7b871a48`.
+- Informado sin captura: la ficha `alice-…_5` no tiene descripción; con JavaScript desactivado el contenido sigue visible; la respuesta llega como `text/html` sin `charset`; revisó además otras fichas de categorías distintas (no indicó cuáles); en la consola de `alice-…_5`, el conteo de `.price_color` dio lo esperado: 7 en la página y 1 dentro de `.product_main` (§5.5).
+
+**Método:** solicitudes secuenciales, con pausa aproximada de 1 s o más, sin guardar ni pedir imágenes desde los scripts (el navegador sí cargó las de las páginas que abrió). Las horas están en UTC (2026-12-18T01:35Z es el 17-dic a las 20:35 en Ecuador). Las rutas son relativas a `https://books.toscrape.com/`.
+
+### 5.1 Evidencias de páginas inspeccionadas
+
+Portada y catálogo:
+
+| URL | UTC (2026-12-18) | HTTP | Observado |
+|---|---|---|---|
+| `/` y `index.html` | 01:35:05–06 | 200 | Mismo tamaño (51294 bytes); 20 libros; `Page 1 of 50`; `1000 results`; 51 enlaces en el menú lateral (`Books` + 50 categorías) |
+| `catalogue/page-1.html` | 01:35:08 | 200 | Mismos dos primeros libros que la portada, con enlaces escritos de otra forma |
+| `catalogue/page-2.html` | 01:35:09 | 200 | 20 libros; enlaces `page-1.html` (previous) y `page-3.html` (next) |
+| `catalogue/page-50.html` | 01:35:11 | 200 | 20 libros (981–1000); solo `previous` |
+| `catalogue/page-51.html` | 01:35:12 | 404 | `404 Not Found nginx/1.21.6` |
+| `catalogue/category/books/mystery_3/index.html` | 01:35:14 | 200 | `32 results`, 20 libros, `Page 1 of 2`, next = `page-2.html` |
+| `catalogue/category/books/mystery_3/page-2.html` | 01:36:16 | 200 | Resultados 21–32; previous = `page-1.html` |
+| `catalogue/category/books/travel_2/index.html` | 01:35:38 aprox. | 200 | `11 results`, 11 libros, sin bloque `ul.pager` |
+
+Fichas (7, de 7 categorías distintas; se exigen al menos 5):
+
+| Ruta (bajo `catalogue/`) | UTC | HTTP | Categoría (breadcrumb) | Observado |
+|---|---|---|---|---|
+| `a-light-in-the-attic_1000/index.html` | 01:35:15 | 200 | Poetry | UPC `a897fe39b1053632`, `£51.77`, `In stock (22 available)`, rating `Three` |
+| `tipping-the-velvet_999/index.html` | 01:35:16 | 200 | Historical Fiction | UPC `90fa61229261140a`, `£53.74`, 20 disponibles, `One` |
+| `soumission_998/index.html` | 01:35:18 | 200 | Fiction | Descripción en francés (`Dans une France assez proche de la nôtre…`) |
+| `sharp-objects_997/index.html` | 01:35:19 | 200 | Mystery | Descripción de 1635 caracteres terminada en `...more` |
+| `sapiens-a-brief-history-of-humankind_996/index.html` | 01:35:21 | 200 | History | `£54.23`, rating `Five` |
+| `alice-in-wonderland-alices-adventures-in-wonderland-1_5/index.html` | 01:35:22 | 200 | Classics | **Sin descripción**: no existe `#product_description`; `1 available` |
+| `the-bridge-to-consciousness-im-writing-the-bridge-between-science-and-our-old-and-new-beliefs_840/index.html` | 01:35:24 | 200 | Default | **Sin descripción**; la categoría se llama literalmente `Default` |
+
+### 5.2 Paginación y enlaces relativos
+
+- La paginación es estática: `<li class="current">Page 2 of 50</li>` y enlaces `<li class="next"><a href="page-3.html">`. El listado general tiene 50 páginas de 20 libros; la última no tiene `li.next` y la página 51 responde 404. Por tanto, el criterio de parada natural es la ausencia de `li.next`, no esperar el 404.
+- `/`, `/index.html` y `/catalogue/page-1.html` enlazan los mismos 20 libros en el mismo orden: son la misma página 1 con tres URLs. M1 debe partir de `/` y seguir solo `li.next`; si siguiera también `previous`, volvería a visitar la página 1 con otra URL.
+- En categorías, la primera página es `index.html` y las siguientes `page-N.html`; si caben en una página no hay paginador.
+- Las páginas no declaran `<base>`, así que cada `href` se resuelve contra la URL de la página que lo contiene:
+
+| Página de origen | `href` en el HTML | URL resuelta |
+|---|---|---|
+| `/` | `catalogue/a-light-in-the-attic_1000/index.html` | `/catalogue/a-light-in-the-attic_1000/index.html` |
+| `catalogue/page-1.html` | `a-light-in-the-attic_1000/index.html` | la misma |
+| `catalogue/category/books/mystery_3/index.html` | `../../../sharp-objects_997/index.html` | `/catalogue/sharp-objects_997/index.html` |
+| `/` (siguiente) | `catalogue/page-2.html` | `/catalogue/page-2.html` |
+| `catalogue/page-2.html` (siguiente) | `page-3.html` | `/catalogue/page-3.html` |
+
+Conclusión: hay que usar `urljoin(url_de_la_pagina, href)`; concatenar con la raíz del sitio produce URLs erróneas en las páginas de `catalogue/`. Lo mismo aplica a las imágenes (`media/…` en portada, `../media/…` en catálogo, `../../media/…` en fichas).
+
+### 5.3 Diferencias entre catálogo y ficha
+
+| Dato | Catálogo (`article.product_pod`) | Ficha |
+|---|---|---|
+| Título | El texto del enlace puede venir truncado (`A Light in the ...`); el completo está en el atributo `title` | Completo en el `h1` |
+| Disponibilidad | Solo `In stock` | `In stock (22 available)`, en `.product_main .availability` y en la fila `Availability` de la tabla |
+| Categoría | No figura en cada libro | Tercer elemento del breadcrumb |
+| Descripción | No figura | Párrafo que sigue a `#product_description`, si existe |
+| UPC y número de reseñas | No figuran | Tabla de información (`UPC`, `Number of reviews`) |
+| Precio | `£51.77` | `£51.77` en `.product_main .price_color`; coincide con la fila `Price (incl. tax)` en las 3 fichas comparadas (`_1000`, `_996`, `alice-…_5`), donde `Tax` es `£0.00` |
+| Rating | Palabra en la clase (`star-rating Three`) | Igual, sin número visible |
+| Imagen | Miniatura (`media/cache/2c/da/2cda….jpg`) | Otro archivo (`media/cache/fe/72/fe72….jpg`), en `#product_gallery img` |
+
+En las 7 fichas, `Number of reviews` fue `0`: es un valor observado, no un nulo.
+
+### 5.4 HTML por HTTP frente a DOM renderizado
+
+**Conclusión: no se necesita ejecutar JavaScript** para obtener los datos requeridos.
+
+- Los valores de las tablas anteriores salen del HTML devuelto a `requests` y `curl`, que no ejecutan JavaScript.
+- En el navegador integrado se comparó el HTML crudo (`fetch` + `DOMParser`) con el DOM renderizado (`document`) en 10 páginas: `/`, `catalogue/page-2.html`, `catalogue/page-50.html` y las 7 fichas de §5.1. El contenido completo de `.page` (normalizando espacios) y el número de nodos fueron idénticos en todas, con jQuery ya cargado: los scripts no añadieron ni cambiaron nada en ese contenedor.
+- Los scripts son jQuery, Bootstrap, `oscar/ui.js`, datetimepicker y `oscar.init()`. jQuery se pide por `http://ajax.googleapis.com/…` y el navegador lo bloquea por contenido mixto; la página carga entonces una copia local (`window.jQuery || document.write(…)`). No se observó contenido agregado por scripts.
+- `...more` está escrito en el HTML servido (no lo genera un script) y no se encontró en esa ficha un texto más largo: la etiqueta `meta description` tiene la misma longitud que el párrafo.
+
+**Codificación:** la cabecera es `Content-Type: text/html`, sin `charset`, y `requests` asume `ISO-8859-1`, mientras el HTML declara `charset=UTF-8`. Usar `response.text` sin corregirlo convierte `£` (bytes `C2 A3`) en `Â£`. Se debe parsear `response.content` o fijar la codificación a UTF-8.
+
+### 5.5 Supuestos y fallo probable por cambio de HTML
+
+**Riesgo principal: el bloque `Products you recently viewed`.** Varias fichas incluyen, debajo del libro, otros `article.product_pod` con sus propios precios y ratings. El número de elementos `.price_color` fue 1 en `_1000`, 2 en `_999`, 3 en `_998`, 4 en `_997`, 5 en `_996` y 7 en `alice_5`. `alice_5` dio los mismos 7 con `curl` sin cookies y sin `Set-Cookie` en la respuesta, así que el bloque viene en el HTML del servidor.
+
+- Hoy `select_one(".price_color")` devuelve el valor correcto solo porque el libro principal aparece primero.
+- Si la plantilla cambiara ese orden, o renombrara `product_main` y el extractor recurriera al selector global, se guardaría el precio o rating de **otro libro** sin ningún error visible. Título, precio, disponibilidad y rating deben buscarse dentro de `.product_main`, y la imagen dentro de `#product_gallery`, con un fallo explícito si el contenedor no existe. La tabla, la descripción, la galería y el breadcrumb están fuera de `.product_main`.
+- Un crawler que busque `article.product_pod` en una ficha descubriría también estos enlaces: el descubrimiento debe hacerse sobre páginas de catálogo.
+
+Otros supuestos frágiles: la categoría depende de la posición en el breadcrumb; el rating, del nombre de clase en inglés (`One`…`Five`); UPC y reseñas, del texto de los encabezados de la tabla (mejor buscar por `th` que por número de fila); la descripción, de ser hermano posterior de `#product_description`.
 
 ## 6. Revisión de `robots.txt` y política de solicitudes
 
