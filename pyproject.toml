@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "books_scraping_ri"
+version = "0.1.0"
+description = "Web scraping, LLM vs classical extraction, and information retrieval evaluation on Books to Scrape."
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "requests==2.34.2",
+    "beautifulsoup4==4.15.0",
+    "lxml==6.2.1",
+    "pandas==3.1.2",
+    "pydantic==2.14.4",
+    "rank-bm25==0.2.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.7",
+    "responses==0.26.3",
+]
+llm = [
+    "ollama==0.6.5",
+]
+dense = [
+    "sentence-transformers==6.3.0",
+]
+notebook = [
+    "jupyter==1.1.1",
+    "matplotlib==3.11.2",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/books_scraping_ri"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

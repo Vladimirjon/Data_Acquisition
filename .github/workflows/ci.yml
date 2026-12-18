@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Lint & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      # Actions pinned by major version; review and update via Dependabot PRs.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.5"
+          enable-cache: true
+
+      - name: Install Python 3.12
+        run: uv python install 3.12
+
+      - name: Sync dependencies (default + dev, frozen)
+        run: uv sync --frozen
+
+      - name: Verify lockfile consistency
+        run: uv lock --check
+
+      - name: Lint with ruff
+        run: uv run --frozen ruff check .
+
+      - name: Check formatting with ruff
+        run: uv run --frozen ruff format --check .
+
+      - name: Run unit tests (offline, no real network)
+        run: uv run --frozen pytest -q
+
+  dependency-audit:
+    name: Dependency Audit (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.13.5"
+          enable-cache: true
+
+      - name: Audit locked dependencies via OSV
+        run: uv audit --frozen

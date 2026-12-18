@@ -1,0 +1,12 @@
+# Normalize text files to LF across Windows and Linux
+* text=auto eol=lf
+
+# Preserve exact bytes of raw HTML and any hashed artifacts so sha256 logs stay valid
+data/raw/** -text -eol -diff linguist-generated
+data/gold_standard/robustness/** -text -eol -diff linguist-generated
+
+# Mark lockfile as generated in GitHub diffs
+uv.lock text eol=lf linguist-generated
+
+# Keep notebooks with LF endings (no custom external diff driver required)
+*.ipynb text eol=lf
