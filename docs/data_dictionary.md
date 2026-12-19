@@ -29,9 +29,9 @@
 ### Algoritmo de normalización y cálculo de `doc_id`
 
 1. Resolver el `href` contra `catalogue_url` con `urllib.parse.urljoin(catalogue_url, href)`.
-2. Normalizar el esquema a `https`.
-3. Convertir el host a minúsculas y eliminar el puerto por defecto (`:443` en `https`, o `:80` si venía en `http`). El host normalizado debe ser exactamente `books.toscrape.com` y sin puerto no estándar; en caso contrario, **es un error de validación y no se genera `doc_id`**.
-4. Eliminar query (`?...`) y fragmento (`#...`).
+2. Admitir únicamente `http` y `https` en la URL resuelta. Rechazar credenciales, incluso si solo se indica el usuario.
+3. Convertir el host a minúsculas y exigir que sea exactamente `books.toscrape.com`. Admitir el puerto ausente, `:80` solo con `http` y `:443` solo con `https`. Emitir siempre `https` sin puerto. Esta transformación es local: [CP-1](architecture.md#6-revisión-de-robotstxt-y-política-de-solicitudes) sigue limitando las solicitudes a HTTPS.
+4. Descartar solo los parámetros de seguimiento `utm_*`, `gclid` y `fbclid`. Cualquier otra clave, incluso con valor vacío, es un error. En la exploración ([arquitectura §5](architecture.md#5-exploración-inicial-del-sitio-bookstoscrapecom)) ninguna URL de ficha llevaba parámetros. Descartar siempre el fragmento (`#...`).
 5. Conservar exactamente las mayúsculas y minúsculas de la ruta (`path`).
 6. Validar que la ruta tenga la forma `/catalogue/<slug>_<numero>/index.html` (expresión regular `^/catalogue/[^/]+_\d+/index\.html$`). Si no cumple esta forma, **es un error de validación y no se genera `doc_id`**.
 7. Calcular:
@@ -40,7 +40,7 @@
 doc_id = "book_" + sha256(source_url_normalizada.encode("utf-8")).hexdigest()[:12]
 ```
 
-- Los 12 caracteres hexadecimales en minúscula equivalen a **48 bits**. M1 **debe fallar explícitamente** si detecta una colisión (dos `source_url` normalizadas distintas con el mismo `doc_id`).
+- Ante cualquier error de validación, M1 registra la URL original y la causa, las reporta para revisión y omite el `doc_id`. Los 12 caracteres hexadecimales en minúscula equivalen a **48 bits**. M1 **debe fallar explícitamente** si detecta una colisión (dos `source_url` normalizadas distintas con el mismo `doc_id`).
 - **Vector de prueba (URL real):**
   - `source_url` normalizada: `https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html`
   - `doc_id` calculado: `book_8496bf8dba16`
@@ -50,7 +50,9 @@ doc_id = "book_" + sha256(source_url_normalizada.encode("utf-8")).hexdigest()[:1
 ## 2. Log de adquisición — `data/processed/crawl_log.csv` (M2)
 
 - **Granularidad:** una fila por intento de red en orden de ejecución, más una fila con `status=skipped_existing` cuando se reutiliza un archivo válido ya existente en disco. Los saltos de redirección admitidos no generan fila propia: pertenecen al mismo intento y `final_url` recoge el destino final.
-- **Estado vigente:** no hay clave única por `doc_id` en el log; el estado vigente de un `doc_id` es su **última fila** en el archivo.
+- **Último intento:** última fila del `doc_id` en el log. Solo informa qué ocurrió. El log admite varias filas por `doc_id`.
+- **Captura vigente:** última fila `ok` o `skipped_existing` del `doc_id`, siempre que exista el archivo de `html_path` y coincidan su tamaño y SHA-256 con `bytes` y `sha256`. Un fallo posterior durante una actualización explícita conserva la captura. Si el archivo falta o difiere, M2 debe descargarlo de nuevo. Las filas anteriores comparten ruta y no se consultan para recuperar la captura.
+- **Escritura y cobertura:** M2 escribe en un archivo temporal y reemplaza el destino de forma atómica solo tras validar el HTML. La cobertura se calcula dividiendo el número de capturas vigentes por el número de URLs únicas del manifiesto.
 - **Integridad referencial:** todo `doc_id` debe existir en `data/processed/urls.csv`.
 
 | Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
@@ -74,7 +76,7 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
 | `status` | Definición | Campos vacíos (`""`) |
 |---|---|---|
 | `ok` | Descarga HTTP 200 con HTML válido guardado en disco y verificado. | `error` |
-| `skipped_existing` | Archivo HTML válido ya presente en disco reutilizado sin solicitud de red (`bytes`, `html_path` y `sha256` provienen del archivo local). | `final_url`, `http_status`, `elapsed_ms`, `error` |
+| `skipped_existing` | Reutilización local sin solicitud. Exige que la última fila `ok` anterior del mismo `doc_id` coincida con el archivo local en `html_path`, `bytes` y `sha256`. Sin ese respaldo, M2 descarga la ficha. | `final_url`, `http_status`, `elapsed_ms`, `error` |
 | `http_error` | Respuesta HTTP final distinta de `200` que no corresponda a `blocked` ni a `redirect_rejected` (incluye 4xx, 5xx, 204, 206 u otros códigos inesperados). | `bytes`, `html_path`, `sha256` |
 | `timeout` | La solicitud agotó el tiempo límite antes de completar la respuesta. | `final_url`, `http_status`, `bytes`, `html_path`, `sha256` |
 | `connection_error` | Error de red, DNS o TLS antes de recibir respuesta HTTP. | `final_url`, `http_status`, `bytes`, `html_path`, `sha256` |
@@ -90,7 +92,7 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
 
 - **Clave única:** `doc_id` (sin duplicados). Los duplicados de `book_id` (UPC) se reportan para revisión, nunca se eliminan silenciosamente.
 - **Universo de filas:**
-  - `books_classical.csv`: una fila por cada ficha válida adquirida en M2 (último estado en `crawl_log.csv` igual a `ok` o `skipped_existing`), incluidos registros con extracción parcial.
+  - `books_classical.csv`: una fila por cada captura vigente de M2 (§2), incluidos registros con extracción parcial.
   - `books_llm.csv`: exactamente una fila por cada `doc_id` de `data/gold_standard/sample_50.csv` (50 filas), incluso si falla la extracción (en ese caso los 10 campos extraídos quedan en `""` y `doc_id`, `source_url`, `scraped_at` los asigna el código).
 
 | Orden | Campo | Tipo | Nullable | Procedencia | Formato / Regla | Ejemplo ficticio |
@@ -131,6 +133,8 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
 | `evidence` | object | No | Mapa con los 10 campos extraídos; cada entrada tiene `value`, `quote` (`string\|null`), `present_in_html` (`bool\|null`) y `supports_value` (`bool\|null`) |
 | `errors` | array[string] | No | Lista de errores de validación o ejecución (`[]` si no hubo errores) |
 
+Estados de extracción literal: `valid` si se cumple el esquema y todos los valores emitidos están respaldados, incluidos nulos legítimos; `partial` si se cumple el esquema pero hay valores sin respaldo o se descartaron campos inválidos y queda algún valor; `invalid` si falla el esquema o se descartan todos los valores emitidos; `error` si falla la ejecución. Los valores de tipo válido sin respaldo se conservan en `books_llm.csv` con estado `partial` y `supports_value=false` en el log, para que M5 mida la tasa de valores sin evidencia ([enunciado §11](enunciado.md#11-m5--evaluación-de-calidad-y-robustez)).
+
 Ejemplo ficticio de registro:
 
 ```json
@@ -154,10 +158,21 @@ Ejemplo ficticio de registro:
 | `validation_status` | string (enum) | No | `valid`, `partial`, `invalid` o `error` |
 | `errors` | array[string] | No | Lista de errores de validación o ejecución (`[]` si no hubo errores) |
 
-Ejemplo ficticio de registro:
+Estados del enriquecimiento:
+
+- `valid`: cumple el esquema y todos los valores devueltos están respaldados. `null` y `[]` por falta legítima de evidencia también son válidos.
+- `partial`: cumple el esquema, se descarta al menos un valor inválido o sin respaldo y se conserva al menos uno.
+- `invalid`: no cumple el esquema o se descartan todos los valores devueltos.
+- `error`: falla la ejecución, por ejemplo por timeout.
+
+Solo se guardan valores respaldados. Se reemplaza un escalar descartado por `null` o se quita el elemento descartado de la lista. El motivo queda en `errors`. Con `invalid` o `error`, los cuatro atributos se guardan vacíos.
+
+`evidence` contiene exactamente las claves de los atributos no vacíos. Cada clave contiene una lista de objetos con `value`, `quote` y `source_field`, uno por valor y en el orden del atributo. En un escalar la lista tiene un solo objeto. `quote` es un fragmento literal no vacío del campo `title` o `description` indicado en `source_field`. M4 comprueba que el fragmento está presente y que sustenta el valor.
+
+Ejemplo ficticio para la descripción «A crew explores an orbital station.»:
 
 ```json
-{"doc_id":"book_8496bf8dba16","primary_topic":"Space exploration","secondary_topics":["Artificial intelligence","First contact"],"keywords":["orbital station","crew","signal"],"target_audience":"Adult science fiction readers","evidence":{"primary_topic":"An example description of the book."},"validation_status":"valid","errors":[]}
+{"doc_id":"book_8496bf8dba16","primary_topic":"Space exploration","secondary_topics":[],"keywords":["orbital station","crew"],"target_audience":null,"evidence":{"primary_topic":[{"value":"Space exploration","quote":"A crew explores an orbital station.","source_field":"description"}],"keywords":[{"value":"orbital station","quote":"orbital station","source_field":"description"},{"value":"crew","quote":"crew","source_field":"description"}]},"validation_status":"valid","errors":[]}
 ```
 
 ---
@@ -167,6 +182,7 @@ Ejemplo ficticio de registro:
 ### 5.1 `data/gold_standard/sample_50.csv`
 
 - **Clave única:** `doc_id` (50 filas ordenadas por `doc_id`, seleccionadas con semilla reproducible).
+- El fixture `tests/fixtures/artifacts/sample_50.csv` representa tres de las cuatro fichas sintéticas para verificar la separación entre muestra y catálogo.
 
 | Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
 |---:|---|---|---|---|---|
@@ -191,7 +207,7 @@ Ejemplo ficticio de registro:
 - **Reglas de contenido:**
   - `A` / `A50`: texto visible extraído del `<body>` excluyendo `<script>`, `<style>` y `<noscript>`, con espacios normalizados.
   - `B` / `B50`: concatenación simple (sin pesos) de `title`, `category` y `description` no vacíos de `books_classical.csv`.
-  - `C50`: texto de `B50` más campos semánticos validados y no vacíos (`primary_topic`, `secondary_topics`, `keywords`, `target_audience`) de `books_enriched.jsonl`.
+  - `C50`: texto de `B50` más los valores no vacíos de `books_enriched.jsonl` con estado `valid` o `partial`, en el orden fijo `primary_topic`, `secondary_topics`, `keywords`, `target_audience`. Mantener el orden interno de cada lista y unir los componentes no vacíos con un solo espacio. Con `invalid` o `error`, copiar el texto de `B50`. El libro permanece en el corpus en todos los casos.
   - Prohibido indexar `doc_id`, `book_id`, precios, URLs, logs, timestamps o marcadores artificiales; si faltan todos los campos textuales, `text` es `""` (nunca `null`).
 
 | Clave | Tipo | Nullable | Descripción | Ejemplo ficticio |
