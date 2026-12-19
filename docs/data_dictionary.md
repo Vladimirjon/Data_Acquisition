@@ -34,7 +34,7 @@
 3. Convertir el host a minúsculas y exigir que sea exactamente `books.toscrape.com`. Admitir el puerto ausente, `:80` solo con `http` y `:443` solo con `https`. Emitir siempre `https` sin puerto. Esta transformación es local: [CP-1](architecture.md#6-revisión-de-robotstxt-y-política-de-solicitudes) sigue limitando las solicitudes a HTTPS.
 4. Descartar solo los parámetros de seguimiento `utm_*`, `gclid` y `fbclid`. Cualquier otra clave, incluso con valor vacío, es un error. En la exploración ([arquitectura §5](architecture.md#5-exploración-inicial-del-sitio-bookstoscrapecom)) ninguna URL de ficha llevaba parámetros. Descartar siempre el fragmento (`#...`).
 5. Conservar exactamente las mayúsculas y minúsculas de la ruta (`path`).
-6. Validar la ruta completa con `fullmatch` y la expresión `/catalogue/[A-Za-z0-9_-]+_[0-9]+/index\.html`. Una ruta codificada o no ASCII podría dar otro `doc_id` para la misma ficha, por lo que se rechaza y reporta. El conjunto de caracteres se infiere de las fichas exploradas en [arquitectura §5](architecture.md#5-exploración-inicial-del-sitio-bookstoscrapecom) y queda pendiente de confirmar en la corrida completa de M1.
+6. Validar la ruta completa con `fullmatch` y la expresión `/catalogue/[A-Za-z0-9_-]+_[0-9]+/index\.html`. Una ruta codificada o no ASCII podría dar otro `doc_id` para la misma ficha, por lo que se rechaza y reporta. El conjunto de caracteres se infiere de las fichas exploradas en [arquitectura §5](architecture.md#5-exploración-inicial-del-sitio-bookstoscrapecom) y se confirmó en la corrida completa de M1 del 2026-12-19: las 1000 URLs lo cumplen.
 7. Calcular:
 
 ```text
@@ -45,6 +45,15 @@ doc_id = "book_" + sha256(source_url_normalizada.encode("utf-8")).hexdigest()[:1
 - **Vector de prueba (URL real):**
   - `source_url` normalizada: `https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html`
   - `doc_id` calculado: `book_8496bf8dba16`
+
+### Reporte de recorrido — `data/processed/crawl_report.json`
+
+- JSON UTF-8 sin BOM con LF, reemplazado de forma atómica durante el recorrido. `status` es `incomplete` o `complete`. `stop_cause` y `resume_reason` son texto o `null`. `robots` indica el resultado de la consulta de la corrida y registra su intento si se hizo.
+- `counts` contiene enteros para `pages_visited`, `pages_downloaded`, `pages_reused`, `unique_urls`, `duplicates_discarded`, `rejected_links` y `errors`. `difference` resta `announced_total` de las fichas únicas. Ambos son `null` cuando la portada no anuncia un total.
+- `rejections` lista `catalogue_url`, `position` desde 1 y `cause`. `errors` registra fallos de recorrido o escritura con `url` y `cause`. `attempts` conserva los intentos históricos de red, con `url` de trabajo y los campos de intento de §2, incluidos los fallos recuperados.
+- Cada entrada de `pages` guarda `url`, `final_url`, `html_path`, `sha256`, `bytes` y `fetched_at`. Un reporte incompleto puede conservar capturas de una corrida anterior pendientes de verificar. La reanudación verifica tamaño y hash, y usa `fetched_at` como `discovered_at` para las fichas que aparecen por primera vez en esa página.
+- Cada `html_path` es único en `pages`. Una captura nueva reemplaza cualquier entrada anterior con la misma ruta. Un reporte con rutas repetidas se rechaza.
+- Una página con `next` inválido, sin `href` o que cierra un ciclo queda fuera de `pages`. La causa queda en `errors` y la reanudación vuelve a pedir esa página. Si el recorrido llega al final sin fichas válidas, queda `incomplete` con causa `no_books_found` y conserva el manifiesto previo.
 
 ---
 

@@ -10,11 +10,13 @@ import traceback
 from datetime import datetime, timedelta
 from math import isfinite
 from pathlib import Path
-from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
+from urllib.parse import urljoin
 
 import pytest
 from bs4 import BeautifulSoup
 from lxml import html as lxml_html
+
+from books_scraping_ri.crawler import compute_doc_id, normalize_book_url
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 HTML_DIR = FIXTURES_DIR / "html"
@@ -39,7 +41,6 @@ TELEMETRY_KEYS = {
     "output_tokens",
 }
 
-BOOK_PATH_RE = re.compile(r"/catalogue/[A-Za-z0-9_-]+_[0-9]+/index\.html")
 RATING_WORDS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
 STOCK_RE = re.compile(r"\((\d+)\s+available\)")
 
@@ -129,35 +130,6 @@ EXPECTED_JSONL_KEYS: dict[str, set[str]] = {
     "corpus_b50.jsonl": {"doc_id", "text"},
     "corpus_c50.jsonl": {"doc_id", "text"},
 }
-
-
-def normalize_book_url(base_url: str, href: str) -> str:
-    """Resolve and normalize a book URL according to docs/data_dictionary.md §1."""
-    try:
-        parts = urlsplit(urljoin(base_url, href))
-        port = parts.port
-    except ValueError:
-        raise ValueError("Malformed URL or port") from None
-    host = (parts.hostname or "").lower()
-    default_ports = {"http": 80, "https": 443}
-    if parts.scheme not in default_ports:
-        raise ValueError("Invalid scheme")
-    if host != "books.toscrape.com" or port not in (None, default_ports[parts.scheme]):
-        raise ValueError("Invalid host or port")
-    if parts.username is not None or parts.password is not None:
-        raise ValueError("Credentials are not allowed")
-    for key, _ in parse_qsl(parts.query, keep_blank_values=True):
-        if not (key.startswith("utm_") or key in {"gclid", "fbclid"}):
-            raise ValueError("Unexpected query parameter")
-    if not BOOK_PATH_RE.fullmatch(parts.path):
-        raise ValueError("Invalid book path")
-    return urlunsplit(("https", host, parts.path, "", ""))
-
-
-def compute_doc_id(normalized_url: str) -> str:
-    """Compute deterministic doc_id from a normalized UTF-8 book URL."""
-    digest = hashlib.sha256(normalized_url.encode("utf-8")).hexdigest()[:12]
-    return f"book_{digest}"
 
 
 def read_csv_rows(name: str) -> tuple[list[str], list[dict[str, str]]]:
