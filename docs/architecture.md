@@ -1,7 +1,7 @@
 # Arquitectura del sistema — Books to Scrape (RI)
 
 > Documento vivo de arquitectura y exploración inicial (secciones 2 y 5 de [`docs/enunciado.md`](enunciado.md)).  
-> La sección 5 recoge la exploración real del sitio; la sección 6 sigue `PENDIENTE` hasta cerrar el issue `crawl-policy-robots`.
+> La sección 5 recoge la exploración real del sitio; la sección 6 registra la evidencia observada de `robots.txt` y la propuesta CP-1, que sigue pendiente de aprobación explícita de ambos integrantes antes de cualquier corrida.
 
 ## 1. Flujo general de módulos y artefactos (M1 → M8)
 
@@ -205,7 +205,20 @@ Otros supuestos frágiles: la categoría depende de la posición en el breadcrum
 
 ## 6. Revisión de `robots.txt` y política de solicitudes
 
-> **PENDIENTE (issue `crawl-policy-robots`):** completar con la respuesta real de `robots.txt` y los parámetros acordados por el equipo antes de ejecutar M1 y M2.
+### Evidencia observada
 
-- **Resultado de inspección de `robots.txt`:** `PENDIENTE (issue crawl-policy-robots)`
-- **Política acordada (pausa inicial ≥ 1 s, secuencial, timeout, reintentos con espera creciente, `Retry-After`, `User-Agent`, captura compartida):** `PENDIENTE (issue crawl-policy-robots)`
+El 2026-12-18 a las 17:12:23 UTC se consultó mediante `GET` `https://books.toscrape.com/robots.txt`. Respondió HTTP 404 con una página HTML de error de nginx, sin directivas de `robots.txt`. Esta es toda la evidencia observada aquí: no se atribuyen cabeceras ni hash a la respuesta. Un 404 no proporciona reglas observables ni constituye permiso general para rastrear el sitio. Durante esta comprobación no se descargó el catálogo.
+
+### Política propuesta CP-1 (pendiente de aprobación humana)
+
+Los siguientes parámetros son una propuesta común para M1 y M2; **Johann (A) y Jorge (B) aún deben aprobarla**. No se registra como acuerdo del equipo ni como autorización para iniciar una corrida. Antes de cada corrida, se deben revalidar las indicaciones vigentes del sitio y del profesor; prevalece siempre la regla más estricta. Si la consulta de `robots.txt` da timeout, HTTP 5xx o 403, o una respuesta no interpretable, suspender la corrida hasta revisión humana. Un 404 no trae reglas observables y tampoco habilita por sí solo la adquisición.
+
+- Solicitar solo HTML de la portada/catálogo (M1) y las fichas incluidas en `data/processed/urls.csv` (M2), en el origen HTTPS exacto `https://books.toscrape.com`. No descargar imágenes ni otros recursos externos. No seguir redirecciones a otro origen ni a rutas fuera del alcance del módulo; validar cada destino antes de solicitarlo. Permitir como máximo 3 saltos de redirección (`CRAWL_MAX_REDIRECTS=3`).
+- Ejecutar secuencialmente, con como máximo una solicitud en curso. Toda petición de red (incluidas redirecciones, reintentos y solicitudes que terminan en error) debe esperar al menos 1 s después de que finalice el intento anterior. Solo un integrante ejecuta adquisición a la vez: A coordina M1 y B M2 en turnos, nunca simultáneamente.
+- Identificarse con un `User-Agent` académico que incluya la URL del repositorio y no contenga datos personales.
+- Aplicar timeout explícito de 10 s para conexión y 10 s para lectura. Los únicos errores transitorios reintentables son timeout y HTTP 500, 502, 503 o 504. El presupuesto global de la corrida es de hasta 2 reintentos adicionales (`CRAWL_MAX_RETRIES=2`); cada reintento lo consume. El backoff exponencial propuesto es 2 s y 4 s, con tope de espera de 30 s.
+- Un `Retry-After` válido, expresado en segundos o como fecha HTTP, prevalece sobre el backoff. Esperar el máximo entre la pausa mínima, el backoff que corresponda y `Retry-After` cuando sea válido. Si la espera requerida supera 30 s, detenerse y coordinar; no acortar la espera para reintentar antes.
+- Ante el primer HTTP 429, detener la cola. Solo se puede reintentar esa misma URL una vez, si queda presupuesto global, respetando la espera indicada arriba. Si vuelve a responder 429, detener toda la corrida; no continuar con otras URLs ni cambiar de URL para eludir la limitación. No reintentar HTTP 404. Ante HTTP 403 o cualquier bloqueo, detenerse sin intentar eludirlo.
+- Compartir la captura y sus manifiestos/logs; al reanudar, reutilizar los archivos válidos en lugar de descargarlos otra vez. Las rutas previstas son `data/raw/catalogue/` y `data/processed/urls.csv` para M1; `data/raw/books/` y `data/processed/crawl_log.csv` para M2. La observación de `robots.txt` descrita arriba no afirma que exista una captura archivada en esas rutas.
+
+Ambos integrantes deben aprobar explícitamente la misma versión CP-1 en [el issue #4](https://github.com/Vladimirjon/Data_Acquisition/issues/4) o en el PR que proponga estos mismos cambios, identificando §6 de este documento y los valores de `.env.example`. Hasta que consten ambas aprobaciones, la propuesta no es un acuerdo ni se debe iniciar la corrida. Los valores declarativos de `.env.example` corresponden a CP-1 y están disponibles para las especificaciones de M1/M2; no implican que los módulos actuales ya los apliquen.
