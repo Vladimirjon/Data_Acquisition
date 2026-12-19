@@ -1,0 +1,7 @@
+query_id,doc_id,rank,score,corpus,model
+Q1,book_c6019083101c,1,4.8125,B50,bm25
+Q1,book_214ad77593af,2,1.2500,B50,bm25
+Q1,book_bcff2507e9a5,3,0.0000,B50,bm25
+Q2,book_bcff2507e9a5,1,3.7500,B50,bm25
+Q2,book_214ad77593af,2,0.0000,B50,bm25
+Q2,book_c6019083101c,3,0.0000,B50,bm25

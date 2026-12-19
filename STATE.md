@@ -1,15 +1,14 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-18. Fundación (#1) y exploración del sitio (#3) integradas; ningún módulo implementado.
+- **Última actualización:** 2026-12-18. Iteración 0 integrada salvo #5, en revisión; ningún módulo implementado.
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
   - `REQUISITOS.md` (R1 a R92) y backlog de 36 issues (`docs/planning/`).
-  - Exploración del sitio en `docs/architecture.md` §5.
+  - Documentación base (#2) y exploración del sitio (#3), en `docs/architecture.md` §5.
+  - Política de solicitudes CP-1 (#4), en `docs/architecture.md` §6 y `.env.example`.
 - **Falta, en orden:**
-  - #2 (Johann): corrección de la documentación base, en curso.
-  - #4 (Jorge): `robots.txt` y política de solicitudes, `docs/architecture.md` §6.
-  - #5 (Johann): contratos, selectores y fixtures; espera al #4 y desbloquea M1 (#6, Johann) y M2 (#8, Jorge).
+  - #5 (Johann): contratos, selectores y fixtures, en revisión de Jorge; desbloquea M1 (#6, Johann) y M2 (#8, Jorge).
   - El resto del backlog: M1 a M8, anotaciones manuales, robustez, notebook, informe y entrega.
 - **Aprendido:**
   - `data/raw/**` va con `-text` en `.gitattributes`: en Windows Git alteraría los bytes y los `sha256` dejarían de coincidir.
