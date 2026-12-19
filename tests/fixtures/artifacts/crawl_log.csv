@@ -1,0 +1,10 @@
+doc_id,source_url,final_url,status,http_status,fetched_at,elapsed_ms,bytes,html_path,sha256,error
+book_c6019083101c,https://books.toscrape.com/catalogue/lanterns-of-the-north_101/index.html,,timeout,,2026-01-15T14:21:00Z,10000,,,,Read timed out after 10s
+book_c6019083101c,https://books.toscrape.com/catalogue/lanterns-of-the-north_101/index.html,https://books.toscrape.com/catalogue/lanterns-of-the-north_101/index.html,ok,200,2026-01-15T14:21:12Z,240,2871,data/raw/books/book_c6019083101c.html,130573e15db691ee669f01d71e9a6931c7bebd1617a83c991810b5fb19965ed6,
+book_214ad77593af,https://books.toscrape.com/catalogue/quiet-harbor-notes_102/index.html,https://books.toscrape.com/catalogue/quiet-harbor-notes_102/index.html,ok,200,2026-01-15T14:21:14Z,195,1372,data/raw/books/book_214ad77593af.html,5ce8956f65ca08d69474b8603af5e91b9491c99a2e46aea571e5241b350ebfd1,
+book_bcff2507e9a5,https://books.toscrape.com/catalogue/cafe-et-etoiles_103/index.html,https://books.toscrape.com/catalogue/cafe-et-etoiles_103/index.html,ok,200,2026-01-15T14:21:16Z,220,1645,data/raw/books/book_bcff2507e9a5.html,28a35556ca6d11ce3c988a4520f0d10e6e3305488d36c367ae6ead32611bcdba,
+book_bcff2507e9a5,https://books.toscrape.com/catalogue/cafe-et-etoiles_103/index.html,,skipped_existing,,2026-01-15T14:21:17Z,,1645,data/raw/books/book_bcff2507e9a5.html,28a35556ca6d11ce3c988a4520f0d10e6e3305488d36c367ae6ead32611bcdba,
+book_0d0d5d6e21d0,https://books.toscrape.com/catalogue/river-maps_104/index.html,https://books.toscrape.com/catalogue/river-maps_104/index.html,ok,200,2026-01-15T14:21:18Z,200,1501,data/raw/books/book_0d0d5d6e21d0.html,d9833942bc7af66fac4064d25ff61d7f3a1f97354c454bed448e05e3da88bb53,
+book_c6019083101c,https://books.toscrape.com/catalogue/lanterns-of-the-north_101/index.html,,timeout,,2026-01-15T14:21:20Z,10000,,,,Read timed out after 10s
+book_c6019083101c,https://books.toscrape.com/catalogue/lanterns-of-the-north_101/index.html,,timeout,,2026-01-15T14:21:32Z,10000,,,,Read timed out after 10s
+book_c6019083101c,https://books.toscrape.com/catalogue/lanterns-of-the-north_101/index.html,,timeout,,2026-01-15T14:21:46Z,10000,,,,Read timed out after 10s
