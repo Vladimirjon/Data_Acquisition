@@ -11,6 +11,7 @@
 - **Decimales:** punto (`.`) como separador decimal, sin separador de miles ni símbolo monetario (p. ej. `51.77`, `4.8125`). No se permiten `NaN` ni `Inf`.
 - **Fechas y horas:** **ISO-8601 UTC** con segundos enteros y sufijo `Z` (`YYYY-MM-DDTHH:MM:SSZ`, p. ej. `2026-01-15T14:20:00Z`).
 - **Rutas de archivo:** rutas relativas a la raíz del repositorio con barra POSIX (`/`, p. ej. `data/raw/books/book_8496bf8dba16.html`).
+- **Diagnósticos:** los artefactos, logs y mensajes de error excluyen credenciales, query y fragmentos de URLs rechazadas, y rutas absolutas locales. `error` y `errors` usan causas fijas redactadas por el código y excluyen el texto crudo de las excepciones y los valores devueltos por el LLM. En M4 el formato por campo es `<campo>: <causa>` (p. ej. `rating: unsupported value`).
 
 ---
 
@@ -23,7 +24,7 @@
 |---:|---|---|---|---|---|
 | 1 | `doc_id` | string (`book_<12 hex>`) | No | Identificador estable derivado de `source_url` normalizada | `book_8496bf8dba16` |
 | 2 | `source_url` | string (URL) | No | URL absoluta y normalizada de la ficha individual del libro | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
-| 3 | `catalogue_url` | string (URL) | No | URL absoluta de la página de catálogo donde se descubrió la ficha | `https://books.toscrape.com/catalogue/page-1.html` |
+| 3 | `catalogue_url` | string (URL) | No | URL absoluta de la página de catálogo, sin credenciales, query ni fragmento | `https://books.toscrape.com/catalogue/page-1.html` |
 | 4 | `discovered_at` | string (ISO-8601 UTC) | No | Fecha y hora UTC de descubrimiento | `2026-01-15T14:20:00Z` |
 
 ### Algoritmo de normalización y cálculo de `doc_id`
@@ -33,14 +34,14 @@
 3. Convertir el host a minúsculas y exigir que sea exactamente `books.toscrape.com`. Admitir el puerto ausente, `:80` solo con `http` y `:443` solo con `https`. Emitir siempre `https` sin puerto. Esta transformación es local: [CP-1](architecture.md#6-revisión-de-robotstxt-y-política-de-solicitudes) sigue limitando las solicitudes a HTTPS.
 4. Descartar solo los parámetros de seguimiento `utm_*`, `gclid` y `fbclid`. Cualquier otra clave, incluso con valor vacío, es un error. En la exploración ([arquitectura §5](architecture.md#5-exploración-inicial-del-sitio-bookstoscrapecom)) ninguna URL de ficha llevaba parámetros. Descartar siempre el fragmento (`#...`).
 5. Conservar exactamente las mayúsculas y minúsculas de la ruta (`path`).
-6. Validar que la ruta tenga la forma `/catalogue/<slug>_<numero>/index.html` (expresión regular `^/catalogue/[^/]+_\d+/index\.html$`). Si no cumple esta forma, **es un error de validación y no se genera `doc_id`**.
+6. Validar la ruta completa con `fullmatch` y la expresión `/catalogue/[A-Za-z0-9_-]+_[0-9]+/index\.html`. Una ruta codificada o no ASCII podría dar otro `doc_id` para la misma ficha, por lo que se rechaza y reporta. El conjunto de caracteres se infiere de las fichas exploradas en [arquitectura §5](architecture.md#5-exploración-inicial-del-sitio-bookstoscrapecom) y queda pendiente de confirmar en la corrida completa de M1.
 7. Calcular:
 
 ```text
 doc_id = "book_" + sha256(source_url_normalizada.encode("utf-8")).hexdigest()[:12]
 ```
 
-- Ante cualquier error de validación, M1 registra la URL original y la causa, las reporta para revisión y omite el `doc_id`. Los 12 caracteres hexadecimales en minúscula equivalen a **48 bits**. M1 **debe fallar explícitamente** si detecta una colisión (dos `source_url` normalizadas distintas con el mismo `doc_id`).
+- Ante un rechazo, M1 omite el `doc_id` y reporta solo `catalogue_url` saneada, la posición del enlace en la página (desde 1) y una causa fija. La URL rechazada se excluye incluso en forma redactada. Los 12 caracteres hexadecimales en minúscula equivalen a **48 bits**. M1 **debe fallar explícitamente** si detecta una colisión (dos `source_url` normalizadas distintas con el mismo `doc_id`).
 - **Vector de prueba (URL real):**
   - `source_url` normalizada: `https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html`
   - `doc_id` calculado: `book_8496bf8dba16`
@@ -51,23 +52,24 @@ doc_id = "book_" + sha256(source_url_normalizada.encode("utf-8")).hexdigest()[:1
 
 - **Granularidad:** una fila por intento de red en orden de ejecución, más una fila con `status=skipped_existing` cuando se reutiliza un archivo válido ya existente en disco. Los saltos de redirección admitidos no generan fila propia: pertenecen al mismo intento y `final_url` recoge el destino final.
 - **Último intento:** última fila del `doc_id` en el log. Solo informa qué ocurrió. El log admite varias filas por `doc_id`.
-- **Captura vigente:** última fila `ok` o `skipped_existing` del `doc_id`, siempre que exista el archivo de `html_path` y coincidan su tamaño y SHA-256 con `bytes` y `sha256`. Un fallo posterior durante una actualización explícita conserva la captura. Si el archivo falta o difiere, M2 debe descargarlo de nuevo. Las filas anteriores comparten ruta y no se consultan para recuperar la captura.
-- **Escritura y cobertura:** M2 escribe en un archivo temporal y reemplaza el destino de forma atómica solo tras validar el HTML. La cobertura se calcula dividiendo el número de capturas vigentes por el número de URLs únicas del manifiesto.
+- **Captura vigente:** última fila `ok` o `skipped_existing` del `doc_id`, siempre que exista el archivo de `html_path` y coincidan su tamaño y SHA-256 con `bytes` y `sha256`. Las filas anteriores son historial y quedan fuera de la comparación con el archivo actual. Un fallo posterior conserva la captura. Si el archivo falta o difiere, M2 descarga de nuevo. Esto incluye una interrupción entre el reemplazo y la escritura de la fila del log.
+- **Escritura y cobertura:** M2 valida el HTML, el tamaño y el SHA-256 sobre el archivo temporal antes del reemplazo atómico. Un `write_error` deja intacta la captura anterior. La cobertura se calcula dividiendo el número de capturas vigentes por el número de URLs únicas del manifiesto.
+- **Pausa CP-1:** M2 mide la pausa con un reloj monótono. Como el log guarda `fetched_at` en segundos enteros, la pausa calculada a partir del log puede ser hasta 1 s menor que la real y por sí sola no demuestra un incumplimiento.
 - **Integridad referencial:** todo `doc_id` debe existir en `data/processed/urls.csv`.
 
 | Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
 |---:|---|---|---|---|---|
 | 1 | `doc_id` | string | No | Identificador del manifiesto `urls.csv` | `book_8496bf8dba16` |
 | 2 | `source_url` | string (URL) | No | URL solicitada del manifiesto | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
-| 3 | `final_url` | string (URL) | Sí | URL final tras redirecciones | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
+| 3 | `final_url` | string (URL) | Sí | URL final tras redirecciones, sin credenciales, query ni fragmento. `""` si no se puede analizar | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
 | 4 | `status` | string (enum) | No | Estado lógico del intento (lista cerrada abajo) | `ok` |
 | 5 | `http_status` | integer | Sí | Código de estado HTTP recibido | `200` |
-| 6 | `fetched_at` | string (ISO-8601 UTC) | No | Instante UTC del intento o verificación local | `2026-01-15T14:21:05Z` |
+| 6 | `fetched_at` | string (ISO-8601 UTC) | No | Instante UTC de inicio del intento o de la verificación local | `2026-01-15T14:21:05Z` |
 | 7 | `elapsed_ms` | integer (>= 0) | Sí | Tiempo de respuesta de red en milisegundos | `312` |
 | 8 | `bytes` | integer (>= 0) | Sí | Tamaño exacto en bytes del archivo HTML guardado o reutilizado | `18432` |
 | 9 | `html_path` | string (ruta relativa) | Sí | Ruta relativa al archivo HTML (`data/raw/books/<doc_id>.html`) | `data/raw/books/book_8496bf8dba16.html` |
 | 10 | `sha256` | string (64 hex minúscula) | Sí | Hash SHA-256 de los bytes exactos almacenados | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| 11 | `error` | string | Sí | Detalle breve del error si el intento falló | `""` |
+| 11 | `error` | string | Sí | Causa fija definida por el código y obligatoria en los fallos | `""` |
 
 ### Valores permitidos de `status` y campos vacíos (`""`)
 
@@ -80,7 +82,7 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
 | `http_error` | Respuesta HTTP final distinta de `200` que no corresponda a `blocked` ni a `redirect_rejected` (incluye 4xx, 5xx, 204, 206 u otros códigos inesperados). | `bytes`, `html_path`, `sha256` |
 | `timeout` | La solicitud agotó el tiempo límite antes de completar la respuesta. | `final_url`, `http_status`, `bytes`, `html_path`, `sha256` |
 | `connection_error` | Error de red, DNS o TLS antes de recibir respuesta HTTP. | `final_url`, `http_status`, `bytes`, `html_path`, `sha256` |
-| `redirect_rejected` | Redirección rechazada por salir del dominio/alcance permitido o exceder saltos. | `bytes`, `html_path`, `sha256` (`final_url` y `http_status` se llenan si hubo respuesta) |
+| `redirect_rejected` | Redirección rechazada por salir del dominio/alcance permitido o exceder saltos. `final_url` guarda el destino rechazado saneado si se puede analizar. `http_status` se llena si hubo respuesta. | `bytes`, `html_path`, `sha256` |
 | `non_html` | Respuesta HTTP 200 cuyo `Content-Type` no es `text/html` (con o sin parámetros). | `bytes`, `html_path`, `sha256` |
 | `invalid_html` | Respuesta HTML vacía o truncada/corrupta que no supera la validación mínima de ficha. | `bytes`, `html_path`, `sha256` |
 | `blocked` | Bloqueo o limitación del servidor: HTTP `401`, `403`, `407`, `429`, `451` o página de desafío; el código HTTP queda en `http_status`. | `bytes`, `html_path`, `sha256` |
@@ -93,7 +95,7 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
 - **Clave única:** `doc_id` (sin duplicados). Los duplicados de `book_id` (UPC) se reportan para revisión, nunca se eliminan silenciosamente.
 - **Universo de filas:**
   - `books_classical.csv`: una fila por cada captura vigente de M2 (§2), incluidos registros con extracción parcial.
-  - `books_llm.csv`: exactamente una fila por cada `doc_id` de `data/gold_standard/sample_50.csv` (50 filas), incluso si falla la extracción (en ese caso los 10 campos extraídos quedan en `""` y `doc_id`, `source_url`, `scraped_at` los asigna el código).
+  - `books_llm.csv` tiene exactamente una fila por cada `doc_id` de `data/gold_standard/sample_50.csv` (50 filas). El código asigna `doc_id`, `source_url` y `scraped_at` en todos los casos. Los 10 campos extraídos se guardan según el [estado final tras los reintentos](#41-dataprocessedllm_evidencejsonl).
 
 | Orden | Campo | Tipo | Nullable | Procedencia | Formato / Regla | Ejemplo ficticio |
 |---:|---|---|---|---|---|---|
@@ -133,7 +135,16 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
 | `evidence` | object | No | Mapa con los 10 campos extraídos; cada entrada tiene `value`, `quote` (`string\|null`), `present_in_html` (`bool\|null`) y `supports_value` (`bool\|null`) |
 | `errors` | array[string] | No | Lista de errores de validación o ejecución (`[]` si no hubo errores) |
 
-Estados de extracción literal: `valid` si se cumple el esquema y todos los valores emitidos están respaldados, incluidos nulos legítimos; `partial` si se cumple el esquema pero hay valores sin respaldo o se descartaron campos inválidos y queda algún valor; `invalid` si falla el esquema o se descartan todos los valores emitidos; `error` si falla la ejecución. Los valores de tipo válido sin respaldo se conservan en `books_llm.csv` con estado `partial` y `supports_value=false` en el log, para que M5 mida la tasa de valores sin evidencia ([enunciado §11](enunciado.md#11-m5--evaluación-de-calidad-y-robustez)).
+El estado corresponde al resultado final tras los reintentos. Siempre se escribe una fila en `books_llm.csv` con `doc_id`, `source_url` y `scraped_at` asignados por el código.
+
+| Estado | Resultado | Campos extraídos en el CSV |
+|---|---|---|
+| `valid` | JSON con la estructura requerida y valores respaldados o nulos legítimos. | Valores emitidos y `""` para los nulos. |
+| `partial` | JSON con la estructura requerida y al menos un valor conservado tras detectar valores sin respaldo o con tipo o rango inválido. | Se conservan los valores de tipo y rango válidos, incluidos los que tienen `supports_value=false`. Los descartados quedan en `""` y su causa en `errors`. |
+| `invalid` | JSON ilegible, estructura incorrecta o descarte de todos los valores emitidos. | Los 10 campos en `""`. |
+| `error` | Fallo de ejecución, por ejemplo un timeout. | Los 10 campos en `""`. |
+
+`evidence` siempre contiene las 10 claves. Para un campo sin valor guardado, `value`, `quote`, `present_in_html` y `supports_value` son `null`. `supports_value` es `null` si y solo si `value` es `null`. M5 usa `supports_value=false` para medir los valores sin evidencia ([enunciado §11](enunciado.md#11-m5--evaluación-de-calidad-y-robustez)).
 
 Ejemplo ficticio de registro:
 
@@ -145,14 +156,20 @@ Ejemplo ficticio de registro:
 
 - **Formato:** JSONL (UTF-8, LF). Clave única: `doc_id` (como mínimo los 50 `doc_id` de `sample_50.csv`).
 - **Separación estricta:** nunca mezcla inferencias con los campos explícitos de `books_llm.csv`; si título y descripción no aportan evidencia suficiente, devuelve `null` (en escalares) o `[]` (en listas).
-- **Claves obligatorias de primer nivel (8):**
+- **Claves obligatorias de primer nivel (14):**
 
 | Clave | Tipo | Nullable | Descripción |
 |---|---|---|---|
 | `doc_id` | string | No | Identificador del libro |
+| `model` | string | No | Nombre y etiqueta o versión exacta del modelo |
+| `prompt_version` | string | No | Identificador de versión del prompt |
+| `retries` | integer (>= 0) | No | Número de reintentos tras el intento inicial |
+| `latency_s` | float (>= 0) | Sí | Latencia total en segundos, incluida preparación, validación y reintentos |
+| `input_tokens` | integer (>= 0) | Sí | Tokens de entrada (`null` si no están disponibles) |
+| `output_tokens` | integer (>= 0) | Sí | Tokens de salida (`null` si no están disponibles) |
 | `primary_topic` | string | Sí | Temática principal inferida (`null` sin evidencia) |
-| `secondary_topics` | array[string] | No | Temáticas secundarias inferidas (`[]` sin evidencia) |
-| `keywords` | array[string] | No | Palabras clave inferidas (`[]` sin evidencia) |
+| `secondary_topics` | array[string] | No | Temáticas secundarias con cadenas no vacías (`[]` sin evidencia) |
+| `keywords` | array[string] | No | Palabras clave con cadenas no vacías (`[]` sin evidencia) |
 | `target_audience` | string | Sí | Público objetivo probable (`null` sin evidencia) |
 | `evidence` | object | No | Fragmentos literales de título/descripción que sustentan los campos inferidos (`{}` si todos son nulos/vacíos) |
 | `validation_status` | string (enum) | No | `valid`, `partial`, `invalid` o `error` |
@@ -160,19 +177,19 @@ Ejemplo ficticio de registro:
 
 Estados del enriquecimiento:
 
-- `valid`: cumple el esquema y todos los valores devueltos están respaldados. `null` y `[]` por falta legítima de evidencia también son válidos.
-- `partial`: cumple el esquema, se descarta al menos un valor inválido o sin respaldo y se conserva al menos uno.
-- `invalid`: no cumple el esquema o se descartan todos los valores devueltos.
-- `error`: falla la ejecución, por ejemplo por timeout.
+- `valid` exige JSON con la estructura requerida y valores respaldados. `null` y `[]` por falta legítima de evidencia también son válidos.
+- `partial` exige JSON con la estructura requerida, al menos un valor descartado por tipo, rango o falta de respaldo y al menos un valor conservado.
+- `invalid` se usa si el JSON es ilegible, la estructura es incorrecta o se descartan todos los valores emitidos.
+- `error` se usa si falla la ejecución, por ejemplo por timeout.
 
-Solo se guardan valores respaldados. Se reemplaza un escalar descartado por `null` o se quita el elemento descartado de la lista. El motivo queda en `errors`. Con `invalid` o `error`, los cuatro atributos se guardan vacíos.
+El estado es el del resultado final tras los reintentos. Solo se guardan valores respaldados. Se reemplaza un escalar descartado por `null` o se quita el elemento descartado de la lista. El motivo queda en `errors`. Con `invalid` o `error`, los cuatro atributos se guardan vacíos y `evidence` es `{}`.
 
-`evidence` contiene exactamente las claves de los atributos no vacíos. Cada clave contiene una lista de objetos con `value`, `quote` y `source_field`, uno por valor y en el orden del atributo. En un escalar la lista tiene un solo objeto. `quote` es un fragmento literal no vacío del campo `title` o `description` indicado en `source_field`. M4 comprueba que el fragmento está presente y que sustenta el valor.
+`evidence` contiene exactamente las claves de los atributos no vacíos. Cada clave contiene una lista de objetos con `value`, `quote` y `source_field`, uno por valor y en el orden del atributo. En un escalar la lista tiene un solo objeto. `quote` es un fragmento literal no vacío del texto de `title` o `description` indicado en `source_field`. M4 obtiene ambos textos del HTML local con los selectores de §8 y comprueba que la cita esté presente y sustente el valor. M4 nunca lee `books_classical.csv` ([enunciado §10](enunciado.md), R54).
 
 Ejemplo ficticio para la descripción «A crew explores an orbital station.»:
 
 ```json
-{"doc_id":"book_8496bf8dba16","primary_topic":"Space exploration","secondary_topics":[],"keywords":["orbital station","crew"],"target_audience":null,"evidence":{"primary_topic":[{"value":"Space exploration","quote":"A crew explores an orbital station.","source_field":"description"}],"keywords":[{"value":"orbital station","quote":"orbital station","source_field":"description"},{"value":"crew","quote":"crew","source_field":"description"}]},"validation_status":"valid","errors":[]}
+{"doc_id":"book_8496bf8dba16","model":"llama3.1:8b","prompt_version":"enrich-v1","retries":0,"latency_s":2.15,"input_tokens":640,"output_tokens":185,"primary_topic":"Space exploration","secondary_topics":[],"keywords":["orbital station","crew"],"target_audience":null,"evidence":{"primary_topic":[{"value":"Space exploration","quote":"A crew explores an orbital station.","source_field":"description"}],"keywords":[{"value":"orbital station","quote":"orbital station","source_field":"description"},{"value":"crew","quote":"crew","source_field":"description"}]},"validation_status":"valid","errors":[]}
 ```
 
 ---

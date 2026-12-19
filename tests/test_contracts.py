@@ -6,7 +6,9 @@ import csv
 import hashlib
 import json
 import re
+import traceback
 from datetime import datetime, timedelta
+from math import isfinite
 from pathlib import Path
 from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
 
@@ -28,8 +30,16 @@ ENRICHED_FIELDS = {
 CAPTURE_FIELDS = ("html_path", "bytes", "sha256")
 CAPTURE_STATUSES = {"ok", "skipped_existing"}
 VALIDATION_STATUSES = {"valid", "partial", "invalid", "error"}
+TELEMETRY_KEYS = {
+    "model",
+    "prompt_version",
+    "retries",
+    "latency_s",
+    "input_tokens",
+    "output_tokens",
+}
 
-BOOK_PATH_RE = re.compile(r"^/catalogue/[^/]+_\d+/index\.html$")
+BOOK_PATH_RE = re.compile(r"/catalogue/[A-Za-z0-9_-]+_[0-9]+/index\.html")
 RATING_WORDS = {"One": 1, "Two": 2, "Three": 3, "Four": 4, "Five": 5}
 STOCK_RE = re.compile(r"\((\d+)\s+available\)")
 
@@ -100,18 +110,14 @@ EXPECTED_CSV_COLUMNS: dict[str, list[str]] = {
 EXPECTED_JSONL_KEYS: dict[str, set[str]] = {
     "llm_evidence.jsonl": {
         "doc_id",
-        "model",
-        "prompt_version",
+        *TELEMETRY_KEYS,
         "validation_status",
-        "retries",
-        "latency_s",
-        "input_tokens",
-        "output_tokens",
         "evidence",
         "errors",
     },
     "books_enriched.jsonl": {
         "doc_id",
+        *TELEMETRY_KEYS,
         "primary_topic",
         "secondary_topics",
         "keywords",
@@ -127,20 +133,24 @@ EXPECTED_JSONL_KEYS: dict[str, set[str]] = {
 
 def normalize_book_url(base_url: str, href: str) -> str:
     """Resolve and normalize a book URL according to docs/data_dictionary.md §1."""
-    parts = urlsplit(urljoin(base_url, href))
+    try:
+        parts = urlsplit(urljoin(base_url, href))
+        port = parts.port
+    except ValueError:
+        raise ValueError("Malformed URL or port") from None
     host = (parts.hostname or "").lower()
     default_ports = {"http": 80, "https": 443}
     if parts.scheme not in default_ports:
-        raise ValueError(f"Invalid scheme: {parts.scheme}")
-    if host != "books.toscrape.com" or parts.port not in (None, default_ports[parts.scheme]):
-        raise ValueError(f"Invalid host or port: {parts.netloc}")
+        raise ValueError("Invalid scheme")
+    if host != "books.toscrape.com" or port not in (None, default_ports[parts.scheme]):
+        raise ValueError("Invalid host or port")
     if parts.username is not None or parts.password is not None:
         raise ValueError("Credentials are not allowed")
     for key, _ in parse_qsl(parts.query, keep_blank_values=True):
         if not (key.startswith("utm_") or key in {"gclid", "fbclid"}):
-            raise ValueError(f"Unexpected query parameter: {key}")
-    if not BOOK_PATH_RE.match(parts.path):
-        raise ValueError(f"Invalid book path: {parts.path}")
+            raise ValueError("Unexpected query parameter")
+    if not BOOK_PATH_RE.fullmatch(parts.path):
+        raise ValueError("Invalid book path")
     return urlunsplit(("https", host, parts.path, "", ""))
 
 
@@ -157,8 +167,15 @@ def read_csv_rows(name: str) -> tuple[list[str], list[dict[str, str]]]:
 
 
 def read_jsonl_rows(name: str) -> list[dict]:
-    lines = (ARTIFACTS_DIR / name).read_text(encoding="utf-8").splitlines()
-    return [json.loads(line) for line in lines if line]
+    with (ARTIFACTS_DIR / name).open(encoding="utf-8") as lines:
+        return [json.loads(line) for line in lines]
+
+
+def test_jsonl_rejects_blank_lines(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr("test_contracts.ARTIFACTS_DIR", tmp_path)
+    (tmp_path / "blank.jsonl").write_bytes(b"{}\n\n{}\n")
+    with pytest.raises(json.JSONDecodeError):
+        read_jsonl_rows("blank.jsonl")
 
 
 def test_fixtures_are_utf8_and_lf() -> None:
@@ -210,11 +227,44 @@ def test_normalize_book_url_accepts_local_variants(base: str, href: str) -> None
         BOOK_URL + "?ref=nav",
         BOOK_URL.replace("books.toscrape.com", "example.com"),
         "https://books.toscrape.com/catalogue/category/books/mystery_3/index.html",
+        "/catalogue/x_\u0661/index.html",
+        BOOK_URL.replace("a-light", "%61-light"),
+        "/catalogue/a%2Fb_1/index.html",
+        BOOK_URL + "%0A",
     ],
 )
 def test_normalize_book_url_rejects_invalid_inputs(url: str) -> None:
     with pytest.raises(ValueError):
         compute_doc_id(normalize_book_url(BOOK_URL, url))
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        BOOK_URL.replace("://", "://user:S3CRET@").replace(".com/", ".com:8443/"),
+        BOOK_URL.replace("books.toscrape.com", "user:S3CRET@example.com"),
+        BOOK_URL.replace("://", "://user:S3CRET/x@"),
+        BOOK_URL.replace("://", "://user:S3CRET\u2100@"),
+        BOOK_URL.replace(".com/", ".com:S3CRET/"),
+        "?S3CRET",
+        "?token=S3CRET",
+        "/S3CRET@x",
+        "https://[S3CRET/x",
+    ],
+)
+def test_normalize_book_url_diagnostics_hide_secrets(url: str) -> None:
+    with pytest.raises(ValueError) as caught:
+        normalize_book_url(BOOK_URL, url)
+    error = caught.value
+    assert "S3CRET" not in str(error)
+    messages = [
+        line for line in traceback.format_exception(error) if line.startswith("ValueError:")
+    ]
+    assert messages
+    assert all("S3CRET" not in message for message in messages)
+    assert error.__cause__ is None
+    if error.__context__ is not None:
+        assert error.__suppress_context__
 
 
 def test_normalize_book_url_preserves_path_case() -> None:
@@ -262,6 +312,17 @@ def test_csv_and_jsonl_schemas() -> None:
         assert rows, f"{filename} must not be empty"
         for row in rows:
             assert set(row.keys()) == expected_keys, f"Key mismatch in {filename}"
+            if TELEMETRY_KEYS <= expected_keys:
+                assert isinstance(row["model"], str) and row["model"].strip()
+                assert isinstance(row["prompt_version"], str) and row["prompt_version"].strip()
+                assert type(row["retries"]) is int and row["retries"] >= 0
+                latency = row["latency_s"]
+                assert latency is None or (
+                    type(latency) is float and isfinite(latency) and latency >= 0
+                )
+                for field in ("input_tokens", "output_tokens"):
+                    tokens = row[field]
+                    assert tokens is None or (type(tokens) is int and tokens >= 0)
 
 
 def capture_matches(row: dict[str, str], html_dir: Path) -> bool:
@@ -290,6 +351,12 @@ def assert_reuse_is_backed(rows: list[dict[str, str]]) -> None:
                 assert row[field] == previous[field], f"Mismatched previous ok: {field}"
 
 
+def assert_capture_shape(row: dict[str, str]) -> None:
+    assert row["html_path"] == f"data/raw/books/{row['doc_id']}.html"
+    assert re.fullmatch(r"[0-9]+", row["bytes"])
+    assert re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+
+
 def test_urls_and_crawl_log_coherence() -> None:
     _, url_rows = read_csv_rows("urls.csv")
     url_map = {row["doc_id"]: row["source_url"] for row in url_rows}
@@ -312,23 +379,26 @@ def test_urls_and_crawl_log_coherence() -> None:
             assert row["elapsed_ms"] == ""
             assert row["error"] == ""
         else:
-            assert row["bytes"] == ""
-            assert row["html_path"] == ""
-            assert row["sha256"] == ""
+            assert row["error"].strip()
+            assert all(row[field] == "" for field in CAPTURE_FIELDS)
+            if row["status"] in {"timeout", "connection_error"}:
+                assert row["final_url"] == row["http_status"] == ""
 
         if row["status"] in CAPTURE_STATUSES:
-            assert row["html_path"] == f"data/raw/books/{row['doc_id']}.html"
-            assert capture_matches(row, HTML_DIR)
+            assert_capture_shape(row)
+
+    assert current_captures(log_rows) == set(url_map)
 
 
-def test_crawl_timing_follows_cp1() -> None:
+def test_crawl_timing_is_consistent_with_cp1() -> None:
     _, rows = read_csv_rows("crawl_log.csv")
     requests = [row for row in rows if row["status"] != "skipped_existing"]
     finish = None
     for row in requests:
         start = datetime.fromisoformat(row["fetched_at"])
         if finish is not None:
-            assert start - finish >= timedelta(seconds=1)
+            # Whole-second timestamps can understate the actual pause by up to one second.
+            assert start >= finish
         if row["status"] == "timeout":
             assert row["elapsed_ms"] == "10000"
         finish = start + timedelta(milliseconds=int(row["elapsed_ms"]))
@@ -372,6 +442,29 @@ def test_invalid_latest_capture_does_not_fall_back(field: str) -> None:
     doc_id = previous["doc_id"]
     assert doc_id in current_captures([previous])
     assert doc_id not in current_captures([previous, {**previous, field: bad_values[field]}])
+
+
+def test_new_capture_preserves_history(tmp_path: Path) -> None:
+    doc_id = "book_8496bf8dba16"
+    path = tmp_path / f"{doc_id}.html"
+    rows = [
+        {
+            "doc_id": doc_id,
+            "status": "ok",
+            "html_path": f"data/raw/books/{path.name}",
+            "bytes": str(len(content)),
+            "sha256": hashlib.sha256(content).hexdigest(),
+        }
+        for content in (b"<p>Old</p>", b"<p>New content</p>")
+    ]
+    path.write_bytes(b"<p>New content</p>")
+    with_skips = [entry for row in rows for entry in (row, {**row, "status": "skipped_existing"})]
+    for row in with_skips:
+        assert_capture_shape(row)
+    assert_reuse_is_backed(with_skips)
+    assert current_captures(rows, tmp_path) == {doc_id}
+    assert current_captures(with_skips, tmp_path) == {doc_id}
+    assert not current_captures(rows[::-1], tmp_path)
 
 
 def test_cross_artifact_references_and_null_vs_zero() -> None:
@@ -424,40 +517,92 @@ def test_cross_artifact_references_and_null_vs_zero() -> None:
         assert row["doc_id"] in expected_ids
         assert row["corpus"] == "B50"
         assert row["model"] == "bm25"
+        assert isfinite(float(row["score"]))
         grouped.setdefault(row["query_id"], []).append(row)
 
     for qid, q_rows in grouped.items():
+        assert len(q_rows) <= 10
         ranks = [int(r["rank"]) for r in q_rows]
         assert ranks == list(range(1, len(q_rows) + 1)), f"Non-consecutive ranks for {qid}"
         ordered = sorted(q_rows, key=lambda r: (-float(r["score"]), r["doc_id"]))
         assert [r["doc_id"] for r in q_rows] == [r["doc_id"] for r in ordered]
 
 
+def assert_literal_extraction(csv_row: dict[str, str], row: dict, raw_html: str) -> None:
+    status = row["validation_status"]
+    assert status in VALIDATION_STATUSES
+    assert csv_row["doc_id"] == row["doc_id"]
+    assert csv_row["source_url"] and csv_row["scraped_at"]
+    evidence = row["evidence"]
+    assert set(evidence) == set(EXPECTED_CSV_COLUMNS["books_llm.csv"][1:11])
+    assert isinstance(row["errors"], list)
+    assert all(isinstance(error, str) and error.strip() for error in row["errors"])
+    assert bool(row["errors"]) == (status != "valid")
+    if status == "partial":
+        assert any(csv_row[field] != "" for field in evidence)
+    for field, item in evidence.items():
+        assert set(item) == {"value", "quote", "present_in_html", "supports_value"}
+        value = item["value"]
+        assert (item["supports_value"] is None) == (value is None)
+        if value is None:
+            assert csv_row[field] == ""
+            assert item["quote"] is item["present_in_html"] is None
+            continue
+        assert status in {"valid", "partial"}
+        assert type(item["supports_value"]) is bool
+        assert type(item["present_in_html"]) is bool
+        assert status == "partial" or item["supports_value"] is True
+        assert csv_row[field] == (f"{value:.2f}" if field == "price" else str(value))
+        if item["present_in_html"]:
+            assert isinstance(item["quote"], str) and item["quote"]
+            assert item["quote"] in raw_html, f"Missing literal quote for {row['doc_id']} {field}"
+
+
 def test_literal_extraction_retains_unsupported_value() -> None:
     _, literal = read_csv_rows("books_llm.csv")
     rows = {row["doc_id"]: row for row in literal}
-    statuses = set()
-    for row in read_jsonl_rows("llm_evidence.jsonl"):
-        status = row["validation_status"]
-        statuses.add(status)
-        assert status in VALIDATION_STATUSES
-        assert set(row["evidence"]) == set(EXPECTED_CSV_COLUMNS["books_llm.csv"][1:11])
-        unsupported = [
-            (field, item["value"])
-            for field, item in row["evidence"].items()
-            if item["supports_value"] is False
-        ]
-        if unsupported:
-            assert status == "partial"
-            assert row["errors"]
-            for field, value in unsupported:
-                assert rows[row["doc_id"]][field] == str(value)
+    evidence = read_jsonl_rows("llm_evidence.jsonl")
+    for row in evidence:
+        doc_id = row["doc_id"]
+        raw_html = (HTML_DIR / f"{doc_id}.html").read_bytes().decode("utf-8")
+        assert_literal_extraction(rows[doc_id], row, raw_html)
+    statuses = {row["validation_status"] for row in evidence}
     assert statuses == {"valid", "partial"}
+    assert any(
+        item["supports_value"] is False for row in evidence for item in row["evidence"].values()
+    )
+
+
+@pytest.mark.parametrize("status", ["invalid", "error"])
+def test_failed_literal_extraction_requires_empty_fields(status: str) -> None:
+    _, rows = read_csv_rows("books_llm.csv")
+    fields = EXPECTED_CSV_COLUMNS["books_llm.csv"][1:11]
+    csv_row = {**rows[0], **dict.fromkeys(fields, "")}
+    row = {
+        "doc_id": csv_row["doc_id"],
+        "validation_status": status,
+        "errors": ["Invalid JSON" if status == "invalid" else "Timeout"],
+        "evidence": {
+            field: dict.fromkeys(("value", "quote", "present_in_html", "supports_value"))
+            for field in fields
+        },
+    }
+    assert_literal_extraction(csv_row, row, "")
+    with pytest.raises(AssertionError):
+        assert_literal_extraction({**csv_row, "title": "Unexpected title"}, row, "")
+
+
+def read_book_text(soup: BeautifulSoup) -> dict[str, str]:
+    title = soup.select_one(".product_main h1")
+    assert title is not None
+    description = soup.select_one("#product_description + p")
+    return {
+        "title": title.get_text(strip=True),
+        "description": description.get_text(strip=True) if description else "",
+    }
 
 
 def test_enriched_evidence_quotes_support_values() -> None:
-    _, books = read_csv_rows("books_classical.csv")
-    by_id = {row["doc_id"]: row for row in books}
     expected_status = {
         "book_c6019083101c": "valid",
         "book_214ad77593af": "valid",
@@ -465,6 +610,8 @@ def test_enriched_evidence_quotes_support_values() -> None:
     }
     for row in read_jsonl_rows("books_enriched.jsonl"):
         doc_id = row["doc_id"]
+        raw = (HTML_DIR / f"{doc_id}.html").read_bytes()
+        book_text = read_book_text(BeautifulSoup(raw, "lxml", from_encoding="utf-8"))
         assert row["validation_status"] == expected_status[doc_id]
         assert isinstance(row["errors"], list)
         assert all(isinstance(error, str) and error for error in row["errors"])
@@ -475,6 +622,8 @@ def test_enriched_evidence_quotes_support_values() -> None:
             assert isinstance(value, field_type) or (field_type is str and value is None)
             if field_type is str and value is not None:
                 assert value.strip()
+            if field_type is list:
+                assert all(isinstance(term, str) and term.strip() for term in value)
             if not value:
                 continue
             values = value if field_type is list else [value]
@@ -485,7 +634,7 @@ def test_enriched_evidence_quotes_support_values() -> None:
                 assert set(item) == {"value", "quote", "source_field"}
                 assert item["source_field"] in {"title", "description"}
                 assert isinstance(item["quote"], str) and item["quote"].strip()
-                assert item["quote"] in by_id[doc_id][item["source_field"]]
+                assert item["quote"] in book_text[item["source_field"]]
                 # These fixtures use literal terms as their semantic values.
                 assert item["value"] and item["value"] in item["quote"]
         if doc_id == "book_214ad77593af":
@@ -493,7 +642,7 @@ def test_enriched_evidence_quotes_support_values() -> None:
         if row["validation_status"] == "partial":
             assert row["evidence"]
             assert row["target_audience"] is None
-            assert row["errors"] == ["target_audience: no evidence for children"]
+            assert row["errors"] == ["target_audience: unsupported value"]
 
 
 def enriched_text(base_text: str, row: dict) -> str:
@@ -576,7 +725,7 @@ def test_book_selectors_match_main_book_not_recently_viewed() -> None:
         product_main = soup.select_one(".product_main")
         assert product_main is not None
 
-        title = product_main.select_one("h1").get_text(strip=True)
+        book_text = read_book_text(soup)
         price_text = product_main.select_one(".price_color").get_text(strip=True)
         currency = "GBP" if price_text.startswith("£") else ""
         price = price_text.lstrip("£")
@@ -589,8 +738,6 @@ def test_book_selectors_match_main_book_not_recently_viewed() -> None:
         available_stock = stock_match.group(1) if stock_match else ""
 
         category = soup.select_one("ul.breadcrumb li:nth-of-type(3) a").get_text(strip=True)
-        desc_node = soup.select_one("#product_description + p")
-        description = desc_node.get_text(strip=True) if desc_node else ""
 
         upc = tree.xpath("normalize-space(//table//tr[normalize-space(th)='UPC']/td)")
         reviews = tree.xpath(
@@ -600,13 +747,13 @@ def test_book_selectors_match_main_book_not_recently_viewed() -> None:
         img_src = str(soup.select_one("#product_gallery img")["src"])
         image_url = urljoin(expected["source_url"], img_src)
 
-        assert title == expected["title"]
+        assert book_text["title"] == expected["title"]
         assert price == expected["price"]
         assert currency == expected["currency"]
         assert rating == expected["rating"]
         assert available_stock == expected["available_stock"]
         assert category == expected["category"]
-        assert description == expected["description"]
+        assert book_text["description"] == expected["description"]
         assert upc == expected["book_id"]
         assert reviews == expected["number_of_reviews"]
         assert image_url == expected["image_url"]
