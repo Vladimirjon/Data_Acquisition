@@ -86,7 +86,7 @@ uv run --frozen pytest -q
 | Fase | Estado | Artefactos clave |
 |---|---|---|
 | Iteración 0 — Exploración y contratos | Exploración hecha (`site-exploration-arch`); `PENDIENTE` (`crawl-policy-robots`, `data-contracts-dict`) | `docs/architecture.md`, `docs/data_dictionary.md`, `tests/fixtures/` |
-| Iteración 1 — Adquisición (M1–M2) | M1 implementado y ejecutado, en revisión (`m1-crawler-review`); `PENDIENTE` (`m2-downloader-impl`) | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
+| Iteración 1 — Adquisición (M1–M2) | M1 integrado (#6); `PENDIENTE` M2 (#8) | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
 | Iteración 2 — Gold standard y extractores (M3–M4) | `PENDIENTE` (`sample-50-selection`…`m4-llm-review`) | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
 | Iteración 3 — Validación y corpus (M5–M6) | `PENDIENTE` (`robustness-variants`…`m6-corpus-review`) | Variantes HTML, métricas + $\Delta Accuracy$, Corpus A/B/C |
 | Iteración 4 — Búsqueda y evaluación RI (M7–M8) | `PENDIENTE` (`ir-queries-design`…`integration-e2e-test`) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |

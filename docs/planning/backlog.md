@@ -1,82 +1,80 @@
 # Backlog del proyecto — Books to Scrape (RI)
 
 Fuente estructurada: [`docs/planning/backlog.json`](backlog.json).  
+Project: https://github.com/users/Vladimirjon/projects/5 (privado; Jorge con permiso de escritura).  
 Integrantes: **Johann** (Integrante A, GitHub `Vladimirjon`) y **Jorge Torres** ("Alejandro", Integrante B, GitHub `Almejandro04`).  
-Fechas de milestones (`due`): it0 18-dic, it1 19-dic, it2 21-dic, it3 22-dic, it4 23-dic y entrega interna 24-dic-2026 (fuente: `backlog.json`).
+Fechas de milestones (`due`, plan original): it0 18-dic, it1 19-dic, it2 21-dic, it3 22-dic, it4 23-dic y entrega interna 24-dic-2026 (fuente: `backlog.json`).
 
 ---
 
-## Iteración 0 — Fundación y exploración (`it0`)
+## Reestructuración del 2026-12-20
 
-| Key | Título | Responsable | Revisor | Puntos | Dependencias |
-|---|---|---|---|---:|---|
-| `setup-repo-env` | Configuración del repositorio, entorno uv, CI y seguridad | `Vladimirjon` | `Almejandro04` | 5 | — |
-| `docs-repo-guides` | Documentación base del repositorio (README, CONTRIBUTING, AGENTS, STATE) | `Vladimirjon` | `Almejandro04` | 3 | `setup-repo-env` |
-| `site-exploration-arch` | Exploración inicial de Books to Scrape y completar docs/architecture.md | `Vladimirjon` | `Almejandro04` | 3 | `setup-repo-env` |
-| `crawl-policy-robots` | Revisión de robots.txt y acuerdo de política de solicitudes | `Almejandro04` | `Vladimirjon` | 2 | `setup-repo-env` |
-| `data-contracts-dict` | Contratos de interfaz, selectores descubiertos y fixtures en docs/data_dictionary.md | `Vladimirjon` | `Almejandro04` | 3 | `site-exploration-arch`, `crawl-policy-robots` |
+Para llegar a la meta interna, A y B acordaron condensar los 29 issues abiertos (#8 a #36) en **8 issues**: uno por módulo de M2 a M8 y uno de entrega, como exige `docs/enunciado.md` §16 (ocho issues de módulo y al menos ocho PRs de implementación). Ninguna tarea se elimina:
 
-## Iteración 1 — Crawler y Downloader (M1, M2) (`it1`)
+- Las revisiones y pruebas independientes van dentro del PR de cada módulo, mediante un PR del revisor hacia la rama del módulo que **solo fusiona el dueño de la rama**.
+- El gold standard y las variantes se congelan en un PR previo de #20; las consultas y los qrels, en un PR previo de #30, antes de los rankings de M7.
+- Cada rama sube su especificación en el commit 1, enlazada en su issue antes del código.
 
-| Key | Título | Responsable | Revisor | Puntos | Dependencias |
-|---|---|---|---|---:|---|
-| `m1-crawler-impl` | M1: especificación e implementación del crawler (urls.csv) | `Vladimirjon` | `Almejandro04` | 5 | `data-contracts-dict` |
-| `m1-crawler-review` | M1: revisión y pruebas independientes del crawler | `Almejandro04` | — | 3 | `m1-crawler-impl` |
-| `m2-downloader-impl` | M2: especificación e implementación del downloader (HTML y crawl_log.csv) | `Almejandro04` | `Vladimirjon` | 5 | `data-contracts-dict`, `crawl-policy-robots` |
-| `m2-downloader-review` | M2: revisión, pruebas independientes y verificación de cobertura del downloader | `Vladimirjon` | — | 3 | `m2-downloader-impl`, `m1-crawler-review` |
+Los 21 issues absorbidos se cerraron en GitHub con un comentario que enlaza su destino. Sus claves siguen siendo válidas en `REQUISITOS.md` mediante la tabla de tareas absorbidas.
 
-## Iteración 2 — Extractores y gold standard (M3, M4) (`it2`)
+## Hecho (#1 a #7)
 
-| Key | Título | Responsable | Revisor | Puntos | Dependencias |
-|---|---|---|---|---:|---|
-| `sample-50-selection` | Selección reproducible de sample_50.csv con semilla fija | `Vladimirjon` | `Almejandro04` | 2 | `m2-downloader-review` |
-| `gold-annotate-a` | Anotación manual del gold standard: 25 fichas (Integrante A) | `Vladimirjon` | `Almejandro04` | 3 | `sample-50-selection` |
-| `gold-annotate-b` | Anotación manual del gold standard: 25 fichas (Integrante B) | `Almejandro04` | `Vladimirjon` | 3 | `sample-50-selection` |
-| `gold-verify-freeze` | Verificación cruzada, resolución de desacuerdos y congelado de gold_extraction.csv | `Vladimirjon` | `Almejandro04` | 2 | `gold-annotate-a`, `gold-annotate-b` |
-| `eval-comparison-rules` | Definir reglas de normalización y comparación para la evaluación de extracción | `Vladimirjon` | `Almejandro04` | 2 | `data-contracts-dict`, `sample-50-selection` |
-| `m3-classical-impl` | M3: especificación e implementación del extractor clásico (books_classical.csv) | `Vladimirjon` | `Almejandro04` | 5 | `data-contracts-dict`, `m2-downloader-review` |
-| `m3-classical-review` | M3: revisión y pruebas independientes del extractor clásico | `Almejandro04` | — | 3 | `m3-classical-impl` |
-| `m4-llm-impl` | M4: especificación e implementación del extractor y enriquecedor LLM | `Almejandro04` | `Vladimirjon` | 8 | `data-contracts-dict`, `sample-50-selection` |
-| `m4-llm-review` | M4: revisión y pruebas independientes del extractor LLM | `Vladimirjon` | — | 3 | `m4-llm-impl` |
+| Issue | Clave | Título | Responsable | Revisor |
+|---|---|---|---|---|
+| #1 | `setup-repo-env` | Configuración del repositorio, entorno uv, CI y seguridad | `Vladimirjon` | `Almejandro04` |
+| #2 | `docs-repo-guides` | Documentación base del repositorio (README, CONTRIBUTING, AGENTS, STATE) | `Vladimirjon` | `Almejandro04` |
+| #3 | `site-exploration-arch` | Exploración inicial de Books to Scrape y completar docs/architecture.md | `Vladimirjon` | `Almejandro04` |
+| #4 | `crawl-policy-robots` | Revisión de robots.txt y acuerdo de política de solicitudes | `Almejandro04` | `Vladimirjon` |
+| #5 | `data-contracts-dict` | Contratos de interfaz, selectores descubiertos y fixtures en docs/data_dictionary.md | `Vladimirjon` | `Almejandro04` |
+| #6 | `m1-crawler-impl` | M1: especificación e implementación del crawler (urls.csv) | `Vladimirjon` | `Almejandro04` |
+| #7 | `m1-crawler-review` | M1: revisión y pruebas independientes del crawler | `Almejandro04` | — |
 
-## Iteración 3 — Validación y corpus (M5, M6) (`it3`)
+## Backlog activo (8 issues)
 
-| Key | Título | Responsable | Revisor | Puntos | Dependencias |
-|---|---|---|---|---:|---|
-| `robustness-variants` | Diseño y generación de 10 variantes HTML para el experimento de robustez | `Almejandro04` | `Vladimirjon` | 3 | `gold-verify-freeze` |
-| `m5-validation-impl` | M5: especificación e implementación de evaluación de calidad y robustez | `Vladimirjon` | `Almejandro04` | 5 | `eval-comparison-rules`, `gold-verify-freeze`, `m3-classical-review`, `m4-llm-review`, `robustness-variants` |
-| `m5-validation-review` | M5: revisión y pruebas independientes de validación y robustez | `Almejandro04` | — | 3 | `m5-validation-impl` |
-| `m6-corpus-impl` | M6: especificación e implementación de corpus A, B y C (y A50/B50/C50) | `Almejandro04` | `Vladimirjon` | 5 | `data-contracts-dict`, `m3-classical-review`, `m4-llm-review` |
-| `m6-corpus-review` | M6: revisión y pruebas independientes de construcción del corpus | `Vladimirjon` | — | 3 | `m6-corpus-impl` |
+| Issue | Clave | Título | Responsable | Revisor | Depende de | Absorbe |
+|---|---|---|---|---|---|---|
+| #8 | `m2-downloader-impl` | M2: downloader de las 1000 fichas (crawl_log.csv) y muestra fija sample_50.csv | `Almejandro04` | `Vladimirjon` | #6 | #9, #10 |
+| #15 | `m3-classical-impl` | M3: especificación e implementación del extractor clásico (books_classical.csv) | `Vladimirjon` | `Almejandro04` | #8 | #16 |
+| #17 | `m4-llm-impl` | M4: especificación e implementación del extractor literal y enriquecedor LLM (50 fichas) | `Almejandro04` | `Vladimirjon` | #8 | #18 |
+| #20 | `m5-validation-impl` | Gold standard, variantes de robustez y M5: evaluación de calidad y robustez | `Vladimirjon` | `Almejandro04` | #8, #15, #17 | #11, #12, #13, #14, #19, #21 |
+| #22 | `m6-corpus-impl` | M6: especificación e implementación de los corpus A, B y A50/B50/C50 | `Almejandro04` | `Vladimirjon` | #8, #15, #17 | #23 |
+| #28 | `m7-retrieval-impl` | M7: especificación e implementación del motor de búsqueda (BM25 y Dense Retrieval) | `Vladimirjon` | `Almejandro04` | #22 | #29 |
+| #30 | `m8-evaluation-impl` | Consultas, qrels graduados y M8: evaluación RI (Precision@5 y NDCG@10) | `Almejandro04` | `Vladimirjon` | #20, #28 | #24, #25, #26, #27, #31 |
+| #34 | `notebook-experiments` | Integración E2E, notebook, conclusiones y entrega final | `Vladimirjon` | `Almejandro04` | #20, #22, #28, #30 | #32, #33, #35, #36 |
 
-## Iteración 4 — Búsqueda y evaluación RI (M7, M8) (`it4`)
+El alcance, el «Terminado cuando» y la forma de revisión de cada issue están en GitHub y en el campo `body` de [`backlog.json`](backlog.json).
 
-| Key | Título | Responsable | Revisor | Puntos | Dependencias |
-|---|---|---|---|---:|---|
-| `ir-queries-design` | Definición de necesidades de información y consultas en inglés (queries.csv) | `Vladimirjon` | `Almejandro04` | 2 | `gold-verify-freeze`, `m6-corpus-review` |
-| `qrels-judge-a` | Juicios de relevancia graduada (50 libros × consultas) — Integrante A | `Vladimirjon` | `Almejandro04` | 3 | `ir-queries-design` |
-| `qrels-judge-b` | Juicios de relevancia graduada (50 libros × consultas) — Integrante B | `Almejandro04` | `Vladimirjon` | 3 | `ir-queries-design` |
-| `qrels-reconcile-freeze` | Reconciliación de desacuerdos y congelado de qrels_50.csv | `Almejandro04` | `Vladimirjon` | 2 | `qrels-judge-a`, `qrels-judge-b` |
-| `m7-retrieval-impl` | M7: especificación e implementación del motor de búsqueda (BM25 y Dense Retrieval) | `Vladimirjon` | `Almejandro04` | 5 | `data-contracts-dict` (blanda: corrida final tras `m6-corpus-review` e `ir-queries-design`) |
-| `m7-retrieval-review` | M7: revisión y pruebas independientes del motor de búsqueda | `Almejandro04` | — | 3 | `m7-retrieval-impl` |
-| `m8-evaluation-impl` | M8: especificación e implementación de evaluación RI (Precision@5 y NDCG@10) | `Almejandro04` | `Vladimirjon` | 5 | `data-contracts-dict` (blanda: corrida final tras `qrels-reconcile-freeze` y `m7-retrieval-review`) |
-| `m8-evaluation-review` | M8: revisión y pruebas independientes de evaluación RI | `Vladimirjon` | — | 3 | `m8-evaluation-impl` |
-| `integration-e2e-test` | Prueba de integración local extremo a extremo (manifiesto → ranking y métricas) | `Vladimirjon` | `Almejandro04` | 3 | `m7-retrieval-review`, `m8-evaluation-review` |
+## Tareas absorbidas
 
-## Entrega — Notebook, informe y cierre (`delivery`)
-
-| Key | Título | Responsable | Revisor | Puntos | Dependencias |
-|---|---|---|---|---:|---|
-| `review-log-maintenance` | Consolidación y auditoría de docs/review_log.md (PRs, pruebas y uso de IA) | `Vladimirjon` | `Almejandro04` | 2 | `m8-evaluation-review` |
-| `notebook-experiments` | Ensamblaje y ejecución reproducible de notebooks/experiments.ipynb | `Vladimirjon` | `Almejandro04` | 5 | `m5-validation-review`, `m8-evaluation-review`, `integration-e2e-test` |
-| `report-conclusions` | Redacción del informe de análisis de errores y conclusiones requeridas | `Vladimirjon` | `Almejandro04` | 3 | `notebook-experiments` |
-| `final-delivery-release` | Empaquetado de entrega final (verificación de main, etiqueta/hash y copia de datos) | `Vladimirjon` | `Almejandro04` | 2 | `report-conclusions`, `review-log-maintenance` |
+| Issue cerrado | Clave | Título original | Pasa a |
+|---|---|---|---|
+| #9 | `m2-downloader-review` | M2: revisión, pruebas independientes y verificación de cobertura del downloader | #8 |
+| #10 | `sample-50-selection` | Selección reproducible de sample_50.csv con semilla fija | #8 |
+| #11 | `gold-annotate-a` | Anotación manual del gold standard: 25 fichas (Integrante A) | #20 |
+| #12 | `gold-annotate-b` | Anotación manual del gold standard: 25 fichas (Integrante B) | #20 |
+| #13 | `gold-verify-freeze` | Verificación cruzada, resolución de desacuerdos y congelado de gold_extraction.csv | #20 |
+| #14 | `eval-comparison-rules` | Definir reglas de normalización y comparación para la evaluación de extracción | #20 |
+| #16 | `m3-classical-review` | M3: revisión y pruebas independientes del extractor clásico | #15 |
+| #18 | `m4-llm-review` | M4: revisión y pruebas independientes del extractor LLM | #17 |
+| #19 | `robustness-variants` | Diseño y generación de 10 variantes HTML para el experimento de robustez | #20 |
+| #21 | `m5-validation-review` | M5: revisión y pruebas independientes de validación y robustez | #20 |
+| #23 | `m6-corpus-review` | M6: revisión y pruebas independientes de construcción del corpus | #22 |
+| #24 | `ir-queries-design` | Definición de necesidades de información y consultas en inglés (queries.csv) | #30 |
+| #25 | `qrels-judge-a` | Juicios de relevancia graduada (50 libros × consultas) — Integrante A | #30 |
+| #26 | `qrels-judge-b` | Juicios de relevancia graduada (50 libros × consultas) — Integrante B | #30 |
+| #27 | `qrels-reconcile-freeze` | Reconciliación de desacuerdos y congelado de qrels_50.csv | #30 |
+| #29 | `m7-retrieval-review` | M7: revisión y pruebas independientes del motor de búsqueda | #28 |
+| #31 | `m8-evaluation-review` | M8: revisión y pruebas independientes de evaluación RI | #30 |
+| #32 | `integration-e2e-test` | Prueba de integración local extremo a extremo (manifiesto → ranking y métricas) | #34 |
+| #33 | `review-log-maintenance` | Consolidación y auditoría de docs/review_log.md (PRs, pruebas y uso de IA) | #34 |
+| #35 | `report-conclusions` | Redacción del informe de análisis de errores y conclusiones requeridas | #34 |
+| #36 | `final-delivery-release` | Empaquetado de entrega final (verificación de main, etiqueta/hash y copia de datos) | #34 |
 
 ---
 
 ## Reparto de carga y módulos
 
-Cifras calculadas directamente desde [`backlog.json`](backlog.json) (36 issues, 92 requisitos cubiertos, 0 ciclos, 0 autoaprobaciones):
+Cifras calculadas sobre las 36 tareas del plan original (92 requisitos cubiertos, 0 ciclos, 0 autoaprobaciones). La reestructuración agrupa tareas sin cambiar quién hace cada una, así que el reparto se mantiene:
 
 | Integrante | Rol | Módulos desarrollados | Módulos revisados | Issues asignados | Puntos | % del total |
 |---|---|---|---:|---:|---:|---:|
@@ -87,46 +85,3 @@ Cifras calculadas directamente desde [`backlog.json`](backlog.json) (36 issues, 
 **Justificación del balance (60–65 % objetivo para Johann):**
 - Se respeta estrictamente la regla del enunciado (§2): ambos desarrollan 4 módulos y revisan los 4 módulos del compañero, sin autoaprobaciones.
 - El reparto de 60.98 % / 39.02 % se alcanza exclusivamente mediante tareas transversales asignadas a Johann (infraestructura y CI, guías base, exploración inicial y contratos, muestreo y reglas de comparación, integración extremo a extremo, notebook, informe y cierre), mientras Jorge conserva sus 4 módulos (incluido M4 con sus dos experimentos), la política de solicitudes, sus mitades del gold standard y qrels (más reconciliación de qrels), y el diseño de las 10 variantes HTML de robustez.
-
-## Issues en GitHub (creados el 2026-12-17)
-
-Project: https://github.com/users/Vladimirjon/projects/5 (privado; Jorge con permiso de escritura).
-
-| Issue | Clave | Milestone |
-|---|---|---|
-| #1 | `setup-repo-env` | it0 |
-| #2 | `docs-repo-guides` | it0 |
-| #3 | `site-exploration-arch` | it0 |
-| #4 | `crawl-policy-robots` | it0 |
-| #5 | `data-contracts-dict` | it0 |
-| #6 | `m1-crawler-impl` | it1 |
-| #7 | `m1-crawler-review` | it1 |
-| #8 | `m2-downloader-impl` | it1 |
-| #9 | `m2-downloader-review` | it1 |
-| #10 | `sample-50-selection` | it2 |
-| #11 | `gold-annotate-a` | it2 |
-| #12 | `gold-annotate-b` | it2 |
-| #13 | `gold-verify-freeze` | it2 |
-| #14 | `eval-comparison-rules` | it2 |
-| #15 | `m3-classical-impl` | it2 |
-| #16 | `m3-classical-review` | it2 |
-| #17 | `m4-llm-impl` | it2 |
-| #18 | `m4-llm-review` | it2 |
-| #19 | `robustness-variants` | it3 |
-| #20 | `m5-validation-impl` | it3 |
-| #21 | `m5-validation-review` | it3 |
-| #22 | `m6-corpus-impl` | it3 |
-| #23 | `m6-corpus-review` | it3 |
-| #24 | `ir-queries-design` | it4 |
-| #25 | `qrels-judge-a` | it4 |
-| #26 | `qrels-judge-b` | it4 |
-| #27 | `qrels-reconcile-freeze` | it4 |
-| #28 | `m7-retrieval-impl` | it4 |
-| #29 | `m7-retrieval-review` | it4 |
-| #30 | `m8-evaluation-impl` | it4 |
-| #31 | `m8-evaluation-review` | it4 |
-| #32 | `integration-e2e-test` | it4 |
-| #33 | `review-log-maintenance` | delivery |
-| #34 | `notebook-experiments` | delivery |
-| #35 | `report-conclusions` | delivery |
-| #36 | `final-delivery-release` | delivery |
