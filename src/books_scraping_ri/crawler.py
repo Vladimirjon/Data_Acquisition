@@ -27,6 +27,19 @@ RAW_DIR = Path("data/raw/catalogue")
 REPORT_PATH = Path("data/processed/crawl_report.json")
 MANIFEST_PATH = Path("data/processed/urls.csv")
 CSV_FIELDS = ("doc_id", "source_url", "catalogue_url", "discovered_at")
+DATE_FORMAT = "%Y-%m-%dT%H:%M:%SZ"
+ATTEMPT_KEYS = {"url", "status", "final_url", "http_status", "fetched_at", "elapsed_ms", "error"}
+ATTEMPT_STATUSES = {
+    "ok",
+    "http_error",
+    "timeout",
+    "connection_error",
+    "redirect_rejected",
+    "non_html",
+    "invalid_html",
+    "blocked",
+    "write_error",
+}
 
 
 def _normalize_url(base_url: str, href: str, path_pattern: re.Pattern, path_error: str) -> str:
@@ -89,6 +102,26 @@ def _local_capture(root: Path, path: Path) -> Path:
     return full_path
 
 
+def _valid_date(value: object) -> bool:
+    try:
+        return datetime.strptime(value, DATE_FORMAT).strftime(DATE_FORMAT) == value
+    except (TypeError, ValueError):
+        return False
+
+
+def _check_attempt(attempt: dict) -> None:
+    if (
+        set(attempt) != ATTEMPT_KEYS
+        or attempt["status"] not in ATTEMPT_STATUSES
+        or not _valid_date(attempt["fetched_at"])
+        or type(attempt["elapsed_ms"]) is not int
+        or attempt["elapsed_ms"] < 0
+        or not (attempt["http_status"] == "" or type(attempt["http_status"]) is int)
+        or not all(isinstance(attempt[key], str) for key in ("url", "final_url", "error"))
+    ):
+        raise ValueError("Invalid attempt")
+
+
 def _read_report(root: Path) -> dict:
     try:
         report = json.loads((root / REPORT_PATH).read_text(encoding="utf-8"))
@@ -98,6 +131,8 @@ def _read_report(root: Path) -> dict:
         raise ValueError("Invalid report")
     if not isinstance(report["attempts"], list):
         raise ValueError("Invalid attempts")
+    for attempt in report["attempts"]:
+        _check_attempt(attempt)
     if report.get("resume_reason") is not None and not isinstance(report["resume_reason"], str):
         raise ValueError("Invalid resume reason")
     seen_urls = set()
@@ -114,8 +149,7 @@ def _read_report(root: Path) -> dict:
             raise ValueError("Invalid capture size")
         if not re.fullmatch(r"[0-9a-f]{64}", page["sha256"]):
             raise ValueError("Invalid capture hash")
-        date = datetime.strptime(page["fetched_at"], "%Y-%m-%dT%H:%M:%SZ")
-        if date.strftime("%Y-%m-%dT%H:%M:%SZ") != page["fetched_at"]:
+        if not _valid_date(page["fetched_at"]):
             raise ValueError("Invalid capture date")
         seen_urls.add(url)
         seen_paths.add(path)

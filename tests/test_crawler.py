@@ -283,6 +283,31 @@ def test_report_rejects_duplicate_capture_paths(run, tmp_path):
     assert read_report(tmp_path) == report
 
 
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda a: a.pop("fetched_at"),
+        lambda a: a.update(fetched_at="2026-12-19"),
+        lambda a: a.update(status="unknown"),
+        lambda a: a.update(elapsed_ms="5"),
+        lambda a: a.update(http_status="200"),
+        lambda a: a.update(extra=""),
+    ],
+)
+def test_report_rejects_invalid_attempt_history(run, tmp_path, change):
+    with responses.RequestsMock() as mock:
+        mock.get(fetcher.ROBOTS_URL, status=404)
+        register(mock, HOME, html(f"catalogue/{BOOK1}"))
+        assert run() == 0
+    report = read_report(tmp_path)
+    change(report["attempts"][-1])
+    crawler._save_report(tmp_path, report)
+    with responses.RequestsMock() as mock:
+        assert run() == 2
+        assert not mock.calls
+    assert read_report(tmp_path) == report
+
+
 def test_no_valid_books_preserves_manifest(run, tmp_path):
     manifest = put_previous_manifest(tmp_path)
     with responses.RequestsMock() as mock:

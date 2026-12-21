@@ -483,5 +483,7 @@ def test_truncated_content_length(setup):
     mock.get(ROOT, body=HTML, content_type="text/html", headers={"Content-Length": "100"})
     result = client.fetch(ROOT)
     assert result.response is None
-    assert [attempt.status for attempt in result.attempts] == ["connection_error"]
+    [attempt] = result.attempts
+    assert (attempt.status, attempt.error, attempt.http_status) == ("invalid_html",) * 2 + (200,)
+    assert attempt.final_url == ROOT
     assert len(mock.calls) == 2

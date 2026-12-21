@@ -154,7 +154,7 @@ class Fetcher:
                 self.sleep(remaining)
         started = self.clock()
         timestamp = self.now().astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
-        response = None
+        response = received = None
         status = error = ""
         location = None
 
@@ -170,18 +170,28 @@ class Fetcher:
                 allow_redirects=False,
                 headers={"User-Agent": CRAWL_USER_AGENT},
                 hooks={"response": defer_location},
+                stream=True,
                 timeout=(CRAWL_CONNECT_TIMEOUT_SECONDS, CRAWL_READ_TIMEOUT_SECONDS),
             )
             if location is not None:
                 response.headers["Location"] = location
+            received = response
+            _ = response.content  # read the body here so a truncated one keeps its HTTP status
         except RequestException as exc:
-            status = error = "timeout" if is_timeout(exc) else "connection_error"
+            if is_timeout(exc):
+                status = error = "timeout"
+                received = None
+            else:
+                status = error = "invalid_html" if received is not None else "connection_error"
+            if response is not None:
+                response.close()
+            response = None
         finally:
             self.last_end = self.clock()
         attempt = Attempt(
             status,
-            safe_url(url) if response is not None else "",
-            response.status_code if response is not None else "",
+            safe_url(url) if received is not None else "",
+            received.status_code if received is not None else "",
             timestamp,
             int(round((self.last_end - started) * 1000)),
             error,
