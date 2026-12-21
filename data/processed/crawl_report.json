@@ -1,0 +1,892 @@
+{
+  "status": "complete",
+  "stop_cause": null,
+  "resume_reason": null,
+  "robots": {
+    "status": "not_found",
+    "attempt": {
+      "status": "http_error",
+      "final_url": "https://books.toscrape.com/robots.txt",
+      "http_status": 404,
+      "fetched_at": "2026-12-19T23:06:09Z",
+      "elapsed_ms": 594,
+      "error": "robots_not_found"
+    }
+  },
+  "counts": {
+    "pages_visited": 50,
+    "pages_downloaded": 50,
+    "pages_reused": 0,
+    "unique_urls": 1000,
+    "duplicates_discarded": 0,
+    "rejected_links": 0,
+    "errors": 0
+  },
+  "announced_total": 1000,
+  "difference": 0,
+  "rejections": [],
+  "errors": [],
+  "pages": [
+    {
+      "url": "https://books.toscrape.com/",
+      "final_url": "https://books.toscrape.com/",
+      "html_path": "data/raw/catalogue/index.html",
+      "sha256": "9fdd63da34161ebd13408d7a85105f83ec3c9f351c5d77cd0aa578790e121c1e",
+      "bytes": 51294,
+      "fetched_at": "2026-12-19T23:06:10Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-2.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-2.html",
+      "html_path": "data/raw/catalogue/page-2.html",
+      "sha256": "0965cf9b09b490d30cf971167528ddf31cfebf2ae543027a7632958fc745b57a",
+      "bytes": 50877,
+      "fetched_at": "2026-12-19T23:06:12Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-3.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-3.html",
+      "html_path": "data/raw/catalogue/page-3.html",
+      "sha256": "6885e18a8811d240372d1d7d6dbb7d518c546f15bd347cb6c45bfa6f139678fa",
+      "bytes": 51374,
+      "fetched_at": "2026-12-19T23:06:13Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-4.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-4.html",
+      "html_path": "data/raw/catalogue/page-4.html",
+      "sha256": "2061aa106e22337d5a94a5316b912b963ee4f9a3237a8747e24c7631e5c09a27",
+      "bytes": 52524,
+      "fetched_at": "2026-12-19T23:06:14Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-5.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-5.html",
+      "html_path": "data/raw/catalogue/page-5.html",
+      "sha256": "88cdc9bb434312f9c9c74a187f2a959af05ae22738af62f13d71464777629d96",
+      "bytes": 51829,
+      "fetched_at": "2026-12-19T23:06:15Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-6.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-6.html",
+      "html_path": "data/raw/catalogue/page-6.html",
+      "sha256": "5c7e35b593867f0d7d455e0dbe0d34a374468ff0dd6bf85fc15b0ea82f926a2c",
+      "bytes": 51602,
+      "fetched_at": "2026-12-19T23:06:17Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-7.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-7.html",
+      "html_path": "data/raw/catalogue/page-7.html",
+      "sha256": "f13855b9dfab67450d94fd315133fb90a891cd038de253fe16e8a8e2e0d62864",
+      "bytes": 51173,
+      "fetched_at": "2026-12-19T23:06:18Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-8.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-8.html",
+      "html_path": "data/raw/catalogue/page-8.html",
+      "sha256": "dde25afb9152b7a9b9f1fc8e6a0a960b649a76531b1e236dcd2d860ad047c513",
+      "bytes": 51144,
+      "fetched_at": "2026-12-19T23:06:19Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-9.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-9.html",
+      "html_path": "data/raw/catalogue/page-9.html",
+      "sha256": "2d1e07e88f1daf9cb5ba7e3a82d65d0d5766f847ba25a5d1bf65f4ba41e84595",
+      "bytes": 50799,
+      "fetched_at": "2026-12-19T23:06:20Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-10.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-10.html",
+      "html_path": "data/raw/catalogue/page-10.html",
+      "sha256": "440514340b7de4042998b0553d1a9d94dd634e6232444aa116ef1e6ef9095163",
+      "bytes": 51145,
+      "fetched_at": "2026-12-19T23:06:21Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-11.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-11.html",
+      "html_path": "data/raw/catalogue/page-11.html",
+      "sha256": "956a96e51b2f3e6b56a93ccb1545afd1045acb15ef6b82956d20b4979a512b6f",
+      "bytes": 50534,
+      "fetched_at": "2026-12-19T23:06:23Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-12.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-12.html",
+      "html_path": "data/raw/catalogue/page-12.html",
+      "sha256": "8ac916802758289ab5ea1fe6064f32f2b6f1e34d61c11044052a32a0c0c5a448",
+      "bytes": 50600,
+      "fetched_at": "2026-12-19T23:06:24Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-13.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-13.html",
+      "html_path": "data/raw/catalogue/page-13.html",
+      "sha256": "8ce79a984233338d6410529f4c5fcc37d579517d8582a7f359981f5a57a98b84",
+      "bytes": 51024,
+      "fetched_at": "2026-12-19T23:06:25Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-14.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-14.html",
+      "html_path": "data/raw/catalogue/page-14.html",
+      "sha256": "8974e620a0d0f745cab16d0130e07cb15aa692c81e05f33b3c25f396447b9a3f",
+      "bytes": 50778,
+      "fetched_at": "2026-12-19T23:06:26Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-15.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-15.html",
+      "html_path": "data/raw/catalogue/page-15.html",
+      "sha256": "c3b7a20df171d67422369229a6e2497a5bd50cd36f2a50fb921fd48b53ae4479",
+      "bytes": 51254,
+      "fetched_at": "2026-12-19T23:06:28Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-16.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-16.html",
+      "html_path": "data/raw/catalogue/page-16.html",
+      "sha256": "fb343a6dc8fa932b69bdc31cea724dbe07a8d02762e8adcd3c3f4e6ac9e5f4c1",
+      "bytes": 50812,
+      "fetched_at": "2026-12-19T23:06:29Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-17.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-17.html",
+      "html_path": "data/raw/catalogue/page-17.html",
+      "sha256": "2a7499b960a9b979ee290d3aa784afa1e0b8ce1c279110579d8ed8d1f2d5fd8a",
+      "bytes": 50806,
+      "fetched_at": "2026-12-19T23:06:30Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-18.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-18.html",
+      "html_path": "data/raw/catalogue/page-18.html",
+      "sha256": "617f9ea0ad587378e9885d6ba64410794993b6643286d78f437e1a4bd4c15c9d",
+      "bytes": 50872,
+      "fetched_at": "2026-12-19T23:06:31Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-19.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-19.html",
+      "html_path": "data/raw/catalogue/page-19.html",
+      "sha256": "9c1b94f2fb418c28e1cd481a2fd49a5576aebf840f076ba02e559aa3ec992d47",
+      "bytes": 51116,
+      "fetched_at": "2026-12-19T23:06:33Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-20.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-20.html",
+      "html_path": "data/raw/catalogue/page-20.html",
+      "sha256": "348b7858d097eb7752f5df8a4cd033f95c7568cf107b883121b99c4daa1d367c",
+      "bytes": 51109,
+      "fetched_at": "2026-12-19T23:06:34Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-21.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-21.html",
+      "html_path": "data/raw/catalogue/page-21.html",
+      "sha256": "48dc6831711dd08c54021473e270edc8adb1f58c06752a193278e8d83abb3ee1",
+      "bytes": 50344,
+      "fetched_at": "2026-12-19T23:06:35Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-22.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-22.html",
+      "html_path": "data/raw/catalogue/page-22.html",
+      "sha256": "26c4b5e6501374f0c8535452f63e521c1ea4e5bf660c8216d50798e6faf71960",
+      "bytes": 50674,
+      "fetched_at": "2026-12-19T23:06:36Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-23.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-23.html",
+      "html_path": "data/raw/catalogue/page-23.html",
+      "sha256": "ded14ee7334e48f1c988a991c75cbb99222b1ce2b9881e140e960c054d8e3182",
+      "bytes": 51558,
+      "fetched_at": "2026-12-19T23:06:38Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-24.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-24.html",
+      "html_path": "data/raw/catalogue/page-24.html",
+      "sha256": "9c19827d5bdd135ce7f97c298f81601224a7fb66a346c50bd6fb2e0d0b31b078",
+      "bytes": 50672,
+      "fetched_at": "2026-12-19T23:06:39Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-25.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-25.html",
+      "html_path": "data/raw/catalogue/page-25.html",
+      "sha256": "85f2200c4af4ad7a33d8282c1f61bc8ec122b7b6b1a76baf75be69b9f902c572",
+      "bytes": 51981,
+      "fetched_at": "2026-12-19T23:06:40Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-26.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-26.html",
+      "html_path": "data/raw/catalogue/page-26.html",
+      "sha256": "5a0c2521fd0c59d034801df3b00ae034d2c5f8dd109cc61ad9bd1546d9032fc3",
+      "bytes": 50512,
+      "fetched_at": "2026-12-19T23:06:41Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-27.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-27.html",
+      "html_path": "data/raw/catalogue/page-27.html",
+      "sha256": "5562cd58929bfa5e9a7c947fc9a5c5f13e7391e50b56a2f499c95056ee786837",
+      "bytes": 51098,
+      "fetched_at": "2026-12-19T23:06:43Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-28.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-28.html",
+      "html_path": "data/raw/catalogue/page-28.html",
+      "sha256": "d346a2df9bb6c9c7d8bafdba3afb627fb1c7c8790cf35cde328238676287c52e",
+      "bytes": 51441,
+      "fetched_at": "2026-12-19T23:06:44Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-29.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-29.html",
+      "html_path": "data/raw/catalogue/page-29.html",
+      "sha256": "917deeac6b1a83cbf62239736e1f04519aae537f695ac444d151db7cc1166fb4",
+      "bytes": 50263,
+      "fetched_at": "2026-12-19T23:06:45Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-30.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-30.html",
+      "html_path": "data/raw/catalogue/page-30.html",
+      "sha256": "6384df4d7ba6fb75b7d99d02fcddabeee73e4de9d9a8cbdf30508db6b04937a9",
+      "bytes": 50600,
+      "fetched_at": "2026-12-19T23:06:46Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-31.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-31.html",
+      "html_path": "data/raw/catalogue/page-31.html",
+      "sha256": "62c89256e1bbb08e2c006699ca32cb5c33f9df099a856b4e625584347a44e28f",
+      "bytes": 50478,
+      "fetched_at": "2026-12-19T23:06:47Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-32.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-32.html",
+      "html_path": "data/raw/catalogue/page-32.html",
+      "sha256": "5c4c4a912e4f16e23025b995c2a3c3f9e128ae0d2873eb943fdd20316a207d1a",
+      "bytes": 50631,
+      "fetched_at": "2026-12-19T23:06:49Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-33.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-33.html",
+      "html_path": "data/raw/catalogue/page-33.html",
+      "sha256": "e746c6c95a795c933e987a352168120226aa661a404b4f00bc6e39a1641a555e",
+      "bytes": 51318,
+      "fetched_at": "2026-12-19T23:06:50Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-34.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-34.html",
+      "html_path": "data/raw/catalogue/page-34.html",
+      "sha256": "f5a9130cd9a7439b9b5e56c22ad37fc41082326d0bb3a29c363853d012c233fd",
+      "bytes": 50846,
+      "fetched_at": "2026-12-19T23:06:51Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-35.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-35.html",
+      "html_path": "data/raw/catalogue/page-35.html",
+      "sha256": "2a70cbfbd5bf5dff448271aa3e994c14889aeb49b611309eead0125dfc8b04eb",
+      "bytes": 50549,
+      "fetched_at": "2026-12-19T23:06:52Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-36.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-36.html",
+      "html_path": "data/raw/catalogue/page-36.html",
+      "sha256": "4790a4c956af158c616929ee7078c340424a181ba7cfae87a8b72d65caceb926",
+      "bytes": 50701,
+      "fetched_at": "2026-12-19T23:06:54Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-37.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-37.html",
+      "html_path": "data/raw/catalogue/page-37.html",
+      "sha256": "5ef65d333df1265963a365df52580e31dab753fb3f73b4f24f0741540819e6d6",
+      "bytes": 50793,
+      "fetched_at": "2026-12-19T23:06:55Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-38.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-38.html",
+      "html_path": "data/raw/catalogue/page-38.html",
+      "sha256": "6c8e96c9abbc4f672ef6b21df5762792509bb0f094cd4fae369bf1e805b21a87",
+      "bytes": 51639,
+      "fetched_at": "2026-12-19T23:06:56Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-39.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-39.html",
+      "html_path": "data/raw/catalogue/page-39.html",
+      "sha256": "d12c6e0f1c0ed314c67385a7a9a226b497e8cf482993c124952b98af371a85c4",
+      "bytes": 50913,
+      "fetched_at": "2026-12-19T23:06:57Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-40.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-40.html",
+      "html_path": "data/raw/catalogue/page-40.html",
+      "sha256": "ce1e9a44da329f70a6bce30b6daca0de744adf740951896338be9a4b42c8e1df",
+      "bytes": 50516,
+      "fetched_at": "2026-12-19T23:06:59Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-41.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-41.html",
+      "html_path": "data/raw/catalogue/page-41.html",
+      "sha256": "ab72e80e96a22c5e2a67357ec9868fc61018266ed0b47f6a7b709cdc4b754b26",
+      "bytes": 50615,
+      "fetched_at": "2026-12-19T23:07:00Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-42.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-42.html",
+      "html_path": "data/raw/catalogue/page-42.html",
+      "sha256": "6557ee43ebcef5bdce4fb78924ba4f22727342d7762720c24a5fce1524122ca1",
+      "bytes": 50726,
+      "fetched_at": "2026-12-19T23:07:01Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-43.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-43.html",
+      "html_path": "data/raw/catalogue/page-43.html",
+      "sha256": "bad79fe228214fc8f2fd95072a6977062bb385a995453cc04381e7149b01715b",
+      "bytes": 50139,
+      "fetched_at": "2026-12-19T23:07:02Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-44.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-44.html",
+      "html_path": "data/raw/catalogue/page-44.html",
+      "sha256": "5a5bbdf5b42f41a40855d175dcdf678bd9240e618ff29f4ef2291f3dd952b51b",
+      "bytes": 50142,
+      "fetched_at": "2026-12-19T23:07:04Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-45.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-45.html",
+      "html_path": "data/raw/catalogue/page-45.html",
+      "sha256": "3b32531e877858fcbbfdb8c1ffa000fadc0c8e5e0ca8c29f6ddc6eb349f1a693",
+      "bytes": 50242,
+      "fetched_at": "2026-12-19T23:07:05Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-46.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-46.html",
+      "html_path": "data/raw/catalogue/page-46.html",
+      "sha256": "f2bfbc6d34c9e3b9db538d6a5fb1f1572b6ab926c264ace2171a7f84d8bf7b84",
+      "bytes": 50424,
+      "fetched_at": "2026-12-19T23:07:06Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-47.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-47.html",
+      "html_path": "data/raw/catalogue/page-47.html",
+      "sha256": "b9cb47de4a847aa6d95e65ef1ffe78567eab391fb41ff390e4b4ea0f086d1148",
+      "bytes": 50088,
+      "fetched_at": "2026-12-19T23:07:07Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-48.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-48.html",
+      "html_path": "data/raw/catalogue/page-48.html",
+      "sha256": "6edb9a3537722edca0e6cfd10f2fb24c030dd63bdb11acd2718d05e16e5974b4",
+      "bytes": 50056,
+      "fetched_at": "2026-12-19T23:07:08Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-49.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-49.html",
+      "html_path": "data/raw/catalogue/page-49.html",
+      "sha256": "90a5de78d60092144343325021d7c469e0db2e2958b96a661f209e0d9b3b2805",
+      "bytes": 49909,
+      "fetched_at": "2026-12-19T23:07:10Z"
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-50.html",
+      "final_url": "https://books.toscrape.com/catalogue/page-50.html",
+      "html_path": "data/raw/catalogue/page-50.html",
+      "sha256": "536fcceddc8f2f523719d16be0c3f1912064a3d20bb1f6c17974afd266137565",
+      "bytes": 50427,
+      "fetched_at": "2026-12-19T23:07:11Z"
+    }
+  ],
+  "attempts": [
+    {
+      "url": "https://books.toscrape.com/robots.txt",
+      "status": "http_error",
+      "final_url": "https://books.toscrape.com/robots.txt",
+      "http_status": 404,
+      "fetched_at": "2026-12-19T23:06:09Z",
+      "elapsed_ms": 594,
+      "error": "robots_not_found"
+    },
+    {
+      "url": "https://books.toscrape.com/",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:10Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-2.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-2.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:12Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-3.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-3.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:13Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-4.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-4.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:14Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-5.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-5.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:15Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-6.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-6.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:17Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-7.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-7.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:18Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-8.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-8.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:19Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-9.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-9.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:20Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-10.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-10.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:21Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-11.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-11.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:23Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-12.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-12.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:24Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-13.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-13.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:25Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-14.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-14.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:26Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-15.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-15.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:28Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-16.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-16.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:29Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-17.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-17.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:30Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-18.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-18.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:31Z",
+      "elapsed_ms": 266,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-19.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-19.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:33Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-20.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-20.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:34Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-21.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-21.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:35Z",
+      "elapsed_ms": 219,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-22.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-22.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:36Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-23.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-23.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:38Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-24.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-24.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:39Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-25.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-25.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:40Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-26.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-26.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:41Z",
+      "elapsed_ms": 250,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-27.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-27.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:43Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-28.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-28.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:44Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-29.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-29.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:45Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-30.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-30.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:46Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-31.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-31.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:47Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-32.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-32.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:49Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-33.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-33.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:50Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-34.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-34.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:51Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-35.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-35.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:52Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-36.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-36.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:54Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-37.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-37.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:55Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-38.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-38.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:56Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-39.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-39.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:57Z",
+      "elapsed_ms": 218,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-40.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-40.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:06:59Z",
+      "elapsed_ms": 250,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-41.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-41.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:00Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-42.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-42.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:01Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-43.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-43.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:02Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-44.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-44.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:04Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-45.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-45.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:05Z",
+      "elapsed_ms": 250,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-46.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-46.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:06Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-47.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-47.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:07Z",
+      "elapsed_ms": 235,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-48.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-48.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:08Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-49.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-49.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:10Z",
+      "elapsed_ms": 234,
+      "error": ""
+    },
+    {
+      "url": "https://books.toscrape.com/catalogue/page-50.html",
+      "status": "ok",
+      "final_url": "https://books.toscrape.com/catalogue/page-50.html",
+      "http_status": 200,
+      "fetched_at": "2026-12-19T23:07:11Z",
+      "elapsed_ms": 250,
+      "error": ""
+    }
+  ]
+}
