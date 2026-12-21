@@ -7,7 +7,7 @@
 
 | Módulo | Responsable (Dev) | Revisor | Issue | PR | Decisión y evidencia de revisión | Suite de pruebas independientes | Commit integrado en `main` |
 |---|---|---|---|---|---|---|---|
-| M1 — Crawler | A (`Vladimirjon`) | B (`Almejandro04`) | [#6](https://github.com/Vladimirjon/Data_Acquisition/issues/6) | [#44](https://github.com/Vladimirjon/Data_Acquisition/pull/44) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
+| M1 — Crawler | A (`Vladimirjon`) | B (`Almejandro04`) | [#6](https://github.com/Vladimirjon/Data_Acquisition/issues/6) | [#44](https://github.com/Vladimirjon/Data_Acquisition/pull/44) | `PENDIENTE` | `tests/test_reviewer_m1.py`, 6 pruebas sin red de B, integradas por el [PR #45](https://github.com/Vladimirjon/Data_Acquisition/pull/45) en `cbae3da`; pasan junto con la suite completa (205 pruebas). | `PENDIENTE` |
 | M2 — Downloader | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M3 — Extractor clásico | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M4 — Extractor LLM | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
@@ -19,6 +19,10 @@
 ### Excepciones al flujo SDD
 
 - **M1 (#6):** la especificación `docs/specifications/M1_crawler.md` no se vinculó antes de implementar. Se redactó en la misma ronda que el código y ambos llegaron juntos en el [PR #44](https://github.com/Vladimirjon/Data_Acquisition/pull/44). La causa fue el encargo de A, que pidió especificación e implementación a la vez. B lo señaló en su revisión y se acordó registrarlo como excepción. A partir de M3, la especificación se sube y se vincula al issue antes de empezar el código.
+
+### Incidencias de revisión
+
+- **M1 (#7):** B fusionó su [PR #45](https://github.com/Vladimirjon/Data_Acquisition/pull/45) en `feature/6-crawler` el 2026-12-20 sin la revisión de A, porque esa rama no está protegida. A revisó el contenido después, en `cbae3da`: solo añade `tests/test_reviewer_m1.py`, las 6 pruebas no usan red y pasan. No se revirtió nada. Como el último push a la rama fue de B, `main` no contó su aprobación del [PR #44](https://github.com/Vladimirjon/Data_Acquisition/pull/44); este registro es el commit de A que la habilita de nuevo.
 
 ## 2. Tareas transversales y datos anotados
 
