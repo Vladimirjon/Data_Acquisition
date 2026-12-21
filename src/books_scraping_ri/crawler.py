@@ -38,7 +38,6 @@ ATTEMPT_STATUSES = {
     "non_html",
     "invalid_html",
     "blocked",
-    "write_error",
 }
 
 
@@ -118,8 +117,22 @@ def _check_attempt(attempt: dict) -> None:
         or attempt["elapsed_ms"] < 0
         or not (attempt["http_status"] == "" or type(attempt["http_status"]) is int)
         or not all(isinstance(attempt[key], str) for key in ("url", "final_url", "error"))
+        or not _consistent_attempt(attempt)
     ):
         raise ValueError("Invalid attempt")
+
+
+def _consistent_attempt(attempt: dict) -> bool:
+    status, code, error = attempt["status"], attempt["http_status"], attempt["error"]
+    if status == "ok":
+        return code == 200 and not error and bool(attempt["final_url"])
+    if status in {"timeout", "connection_error"}:
+        return code == "" and not attempt["final_url"] and error == status
+    if not error:
+        return False
+    if status in {"http_error", "blocked", "invalid_html"}:
+        return type(code) is int and (status != "http_error" or code != 200)
+    return status != "non_html" or code == 200
 
 
 def _read_report(root: Path) -> dict:

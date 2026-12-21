@@ -292,6 +292,13 @@ def test_report_rejects_duplicate_capture_paths(run, tmp_path):
         lambda a: a.update(elapsed_ms="5"),
         lambda a: a.update(http_status="200"),
         lambda a: a.update(extra=""),
+        lambda a: a.update(http_status=404),
+        lambda a: a.update(error="http_error"),
+        lambda a: a.update(final_url=""),
+        lambda a: a.update(status="http_error", error="http_error"),
+        lambda a: a.update(status="timeout", error="timeout"),
+        lambda a: a.update(status="non_html", error="non_html", http_status=404),
+        lambda a: a.update(status="blocked", error="", http_status=403),
     ],
 )
 def test_report_rejects_invalid_attempt_history(run, tmp_path, change):
