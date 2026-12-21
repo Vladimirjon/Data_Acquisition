@@ -7,7 +7,7 @@
 
 | Módulo | Responsable (Dev) | Revisor | Issue | PR | Decisión y evidencia de revisión | Suite de pruebas independientes | Commit integrado en `main` |
 |---|---|---|---|---|---|---|---|
-| M1 — Crawler | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
+| M1 — Crawler | A (`Vladimirjon`) | B (`Almejandro04`) | [#6](https://github.com/Vladimirjon/Data_Acquisition/issues/6) | [#44](https://github.com/Vladimirjon/Data_Acquisition/pull/44) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M2 — Downloader | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M3 — Extractor clásico | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M4 — Extractor LLM | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
@@ -15,6 +15,10 @@
 | M6 — Construcción del corpus | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M7 — Motor de búsqueda | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
+
+### Excepciones al flujo SDD
+
+- **M1 (#6):** la especificación `docs/specifications/M1_crawler.md` no se vinculó antes de implementar. Se redactó en la misma ronda que el código y ambos llegaron juntos en el [PR #44](https://github.com/Vladimirjon/Data_Acquisition/pull/44). La causa fue el encargo de A, que pidió especificación e implementación a la vez. B lo señaló en su revisión y se acordó registrarlo como excepción. A partir de M3, la especificación se sube y se vincula al issue antes de empezar el código.
 
 ## 2. Tareas transversales y datos anotados
 
