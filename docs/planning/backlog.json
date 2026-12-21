@@ -153,7 +153,8 @@
         "R85",
         "R88"
       ],
-      "body": "## Contexto\nEstablecer la base reproducible del repositorio público `Vladimirjon/Data_Acquisition` para trabajar en pareja bajo GitHub Flow en Windows 11 y Linux.\n\n## Alcance\n- Configurar `pyproject.toml` (Python 3.12, grupos `dev`, `llm`, `dense`, `notebook`, pines exactos `==`), `.python-version`, `uv.lock` y `requirements.txt`.\n- Configurar `.gitignore`, `.gitattributes` (sin conversión EOL en `data/raw/**`), `.env.example` (Ollama local por defecto, sin secretos) y `SECURITY.md`.\n- Configurar `.github/workflows/ci.yml` (Ubuntu + Windows, `ruff`, `pytest` offline), `.github/dependabot.yml`, plantillas de PR/Issues y `CODEOWNERS`.\n- Crear esqueleto mínimo en `src/books_scraping_ri/`, `tests/test_smoke.py` y carpetas de datos con `.gitkeep`.\n- Documentar en `docs/planning/github_setup.md` la protección de `main` y ajustes recomendados en GitHub.\n\n## Terminado cuando\n- [ ] `uv sync --frozen`, `uv lock --check`, `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan en Windows y Linux.\n- [ ] Todas las dependencias en `pyproject.toml` usan `==` y `requirements.txt` coincide con `uv export --frozen --no-hashes`.\n- [ ] `.gitattributes` preserva bytes exactos en `data/raw/**` (`-text -diff`).\n- [ ] CI y Dependabot tienen YAML válido sin secretos ni dependencias de red en `pytest`.\n- [ ] Ningún archivo contiene secretos, atribución de IA ni rutas absolutas locales.\n\n## Dependencias\n- Ninguna.\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§1, §2, §3, §15, §16)\n- Archivos: `pyproject.toml`, `uv.lock`, `requirements.txt`, `.github/workflows/ci.yml`, `SECURITY.md`"
+      "body": "## Contexto\nEstablecer la base reproducible del repositorio público `Vladimirjon/Data_Acquisition` para trabajar en pareja bajo GitHub Flow en Windows 11 y Linux.\n\n## Alcance\n- Configurar `pyproject.toml` (Python 3.12, grupos `dev`, `llm`, `dense`, `notebook`, pines exactos `==`), `.python-version`, `uv.lock` y `requirements.txt`.\n- Configurar `.gitignore`, `.gitattributes` (sin conversión EOL en `data/raw/**`), `.env.example` (Ollama local por defecto, sin secretos) y `SECURITY.md`.\n- Configurar `.github/workflows/ci.yml` (Ubuntu + Windows, `ruff`, `pytest` offline), `.github/dependabot.yml`, plantillas de PR/Issues y `CODEOWNERS`.\n- Crear esqueleto mínimo en `src/books_scraping_ri/`, `tests/test_smoke.py` y carpetas de datos con `.gitkeep`.\n- Documentar en `docs/planning/github_setup.md` la protección de `main` y ajustes recomendados en GitHub.\n\n## Terminado cuando\n- [ ] `uv sync --frozen`, `uv lock --check`, `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan en Windows y Linux.\n- [ ] Todas las dependencias en `pyproject.toml` usan `==` y `requirements.txt` coincide con `uv export --frozen --no-hashes`.\n- [ ] `.gitattributes` preserva bytes exactos en `data/raw/**` (`-text -diff`).\n- [ ] CI y Dependabot tienen YAML válido sin secretos ni dependencias de red en `pytest`.\n- [ ] Ningún archivo contiene secretos, atribución de IA ni rutas absolutas locales.\n\n## Dependencias\n- Ninguna.\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§1, §2, §3, §15, §16)\n- Archivos: `pyproject.toml`, `uv.lock`, `requirements.txt`, `.github/workflows/ci.yml`, `SECURITY.md`",
+      "issue": 1
     },
     {
       "key": "docs-repo-guides",
@@ -175,7 +176,8 @@
         "R17",
         "R88"
       ],
-      "body": "## Contexto\nProveer guías claras para que ambos integrantes (y el profesor) instalen el entorno, respeten GitHub Flow y SDD, y reproduzcan el flujo completo sin fricción.\n\n## Alcance\n- Crear `README.md` (reemplazando `readme.md` vacío) con objetivo, mapa de módulos, instalación con `uv`, `.env`, ejecución por fase, reproducción y estructura de carpetas.\n- Crear `CONTRIBUTING.md` con GitHub Flow, ramas `tipo/NN-descripcion`, Conventional Commits en inglés, ciclo de PR sin autoaprobación, SDD, uso de IA y seguridad.\n- Crear `AGENTS.md`, `CLAUDE.md`, `STATE.md`, `docs/review_log.md` (plantilla) y `docs/specifications/_TEMPLATE.md`.\n\n## Terminado cuando\n- [ ] `README.md` documenta únicamente comandos ejecutados y verificados.\n- [ ] `CONTRIBUTING.md` cubre el ciclo completo de 7 pasos de §3, SDD de §4 y política de seguridad.\n- [ ] `docs/specifications/_TEMPLATE.md` incluye todos los apartados obligatorios de §4.\n- [ ] `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`) y `STATE.md` (≤ 25 líneas) están consistentes.\n\n## Dependencias\n- `setup-repo-env`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §15, §16)\n- Archivos: `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, `STATE.md`, `docs/specifications/_TEMPLATE.md`"
+      "body": "## Contexto\nProveer guías claras para que ambos integrantes (y el profesor) instalen el entorno, respeten GitHub Flow y SDD, y reproduzcan el flujo completo sin fricción.\n\n## Alcance\n- Crear `README.md` (reemplazando `readme.md` vacío) con objetivo, mapa de módulos, instalación con `uv`, `.env`, ejecución por fase, reproducción y estructura de carpetas.\n- Crear `CONTRIBUTING.md` con GitHub Flow, ramas `tipo/NN-descripcion`, Conventional Commits en inglés, ciclo de PR sin autoaprobación, SDD, uso de IA y seguridad.\n- Crear `AGENTS.md`, `CLAUDE.md`, `STATE.md`, `docs/review_log.md` (plantilla) y `docs/specifications/_TEMPLATE.md`.\n\n## Terminado cuando\n- [ ] `README.md` documenta únicamente comandos ejecutados y verificados.\n- [ ] `CONTRIBUTING.md` cubre el ciclo completo de 7 pasos de §3, SDD de §4 y política de seguridad.\n- [ ] `docs/specifications/_TEMPLATE.md` incluye todos los apartados obligatorios de §4.\n- [ ] `AGENTS.md`, `CLAUDE.md` (`@AGENTS.md`) y `STATE.md` (≤ 25 líneas) están consistentes.\n\n## Dependencias\n- `setup-repo-env`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §15, §16)\n- Archivos: `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, `STATE.md`, `docs/specifications/_TEMPLATE.md`",
+      "issue": 2
     },
     {
       "key": "site-exploration-arch",
@@ -196,7 +198,8 @@
         "R22",
         "R23"
       ],
-      "body": "## Contexto\nAntes de escribir selectores o implementar M1–M3, ambos estudiantes deben inspeccionar el sitio real con DevTools y comparar el HTML HTTP con el DOM renderizado.\n\n## Alcance\n- Inspeccionar la página principal, varias páginas de catálogo y al menos 5 fichas de categorías distintas en `books.toscrape.com`.\n- Comparar el HTML recibido vía HTTP directo frente al DOM en navegador y verificar si se requiere JavaScript.\n- Identificar paginación, enlaces relativos, diferencias entre datos del catálogo y de las fichas, y documentar al menos un escenario probable de fallo por cambio estructural.\n- Completar las secciones marcadas como `PENDIENTE` en `docs/architecture.md` con evidencias reales de inspección.\n\n## Terminado cuando\n- [ ] `docs/architecture.md` documenta la inspección de portada, catálogo y ≥ 5 fichas de distintas categorías.\n- [ ] Queda documentado con evidencia si el contenido está disponible en HTML sin ejecutar JavaScript.\n- [ ] Se describen paginación, enlaces relativos, diferencias catálogo vs. ficha y al menos un ejemplo de fallo probable por cambio HTML.\n- [ ] Revisión cruzada del compañero completada en PR.\n\n## Dependencias\n- `setup-repo-env`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§5)\n- Archivos: `docs/architecture.md`"
+      "body": "## Contexto\nAntes de escribir selectores o implementar M1–M3, ambos estudiantes deben inspeccionar el sitio real con DevTools y comparar el HTML HTTP con el DOM renderizado.\n\n## Alcance\n- Inspeccionar la página principal, varias páginas de catálogo y al menos 5 fichas de categorías distintas en `books.toscrape.com`.\n- Comparar el HTML recibido vía HTTP directo frente al DOM en navegador y verificar si se requiere JavaScript.\n- Identificar paginación, enlaces relativos, diferencias entre datos del catálogo y de las fichas, y documentar al menos un escenario probable de fallo por cambio estructural.\n- Completar las secciones marcadas como `PENDIENTE` en `docs/architecture.md` con evidencias reales de inspección.\n\n## Terminado cuando\n- [ ] `docs/architecture.md` documenta la inspección de portada, catálogo y ≥ 5 fichas de distintas categorías.\n- [ ] Queda documentado con evidencia si el contenido está disponible en HTML sin ejecutar JavaScript.\n- [ ] Se describen paginación, enlaces relativos, diferencias catálogo vs. ficha y al menos un ejemplo de fallo probable por cambio HTML.\n- [ ] Revisión cruzada del compañero completada en PR.\n\n## Dependencias\n- `setup-repo-env`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§5)\n- Archivos: `docs/architecture.md`",
+      "issue": 3
     },
     {
       "key": "crawl-policy-robots",
@@ -217,7 +220,8 @@
         "R24",
         "R34"
       ],
-      "body": "## Contexto\nEl proyecto exige respetar las indicaciones de acceso del sitio y acordar una política responsable antes de iniciar cualquier descarga del catálogo.\n\n## Alcance\n- Consultar `https://books.toscrape.com/robots.txt` y registrar el resultado (código HTTP y contenido si existe).\n- Acordar la política de solicitudes: ejecución secuencial, pausa mínima ≥ 1 s entre solicitudes al mismo host, `User-Agent` identificable académico, timeout, backoff acotado, respeto de `Retry-After`, no descargar imágenes y estrategia de captura única compartida.\n- Documentar el acuerdo en `docs/architecture.md` y reflejar parámetros por defecto en la configuración.\n\n## Terminado cuando\n- [ ] Evidencia de consulta a `robots.txt` registrada en `docs/architecture.md`.\n- [ ] Política de solicitudes (secuencial, pausa ≥ 1 s, reintentos con espera creciente, sin elusión de bloqueos, captura compartida) acordada y aprobada por ambos integrantes.\n- [ ] Parámetros acordados listos para consumo en las especificaciones de M1 y M2.\n\n## Dependencias\n- `setup-repo-env`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§1, §5, §7)\n- Archivos: `docs/architecture.md`, `CONTRIBUTING.md`"
+      "body": "## Contexto\nEl proyecto exige respetar las indicaciones de acceso del sitio y acordar una política responsable antes de iniciar cualquier descarga del catálogo.\n\n## Alcance\n- Consultar `https://books.toscrape.com/robots.txt` y registrar el resultado (código HTTP y contenido si existe).\n- Acordar la política de solicitudes: ejecución secuencial, pausa mínima ≥ 1 s entre solicitudes al mismo host, `User-Agent` identificable académico, timeout, backoff acotado, respeto de `Retry-After`, no descargar imágenes y estrategia de captura única compartida.\n- Documentar el acuerdo en `docs/architecture.md` y reflejar parámetros por defecto en la configuración.\n\n## Terminado cuando\n- [ ] Evidencia de consulta a `robots.txt` registrada en `docs/architecture.md`.\n- [ ] Política de solicitudes (secuencial, pausa ≥ 1 s, reintentos con espera creciente, sin elusión de bloqueos, captura compartida) acordada y aprobada por ambos integrantes.\n- [ ] Parámetros acordados listos para consumo en las especificaciones de M1 y M2.\n\n## Dependencias\n- `setup-repo-env`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§1, §5, §7)\n- Archivos: `docs/architecture.md`, `CONTRIBUTING.md`",
+      "issue": 4
     },
     {
       "key": "data-contracts-dict",
@@ -241,7 +245,8 @@
         "R43",
         "R76"
       ],
-      "body": "## Contexto\nPara que A y B puedan trabajar en paralelo sobre M1–M8 sin incompatibilidades, deben congelarse temprano los esquemas de archivos, la función determinista de `doc_id`, los selectores descubiertos y fixtures mínimos.\n\n## Alcance\n- Completar `docs/data_dictionary.md` con los selectores CSS/XPath descubiertos en la exploración, sus supuestos y casos de fallo.\n- Cerrar contratos exactos de `urls.csv`, `crawl_log.csv`, `books_classical.csv`, `books_llm.csv`, `llm_evidence.jsonl`, `books_enriched.jsonl`, archivos de corpus (`doc_id,text`), `queries.csv`, `qrels_50.csv` y rankings (`query_id,doc_id,rank,score,corpus,model`).\n- Fijar la convención determinista de generación de `doc_id` a partir de la URL normalizada.\n- Añadir fixtures pequeños y sintéticos en `tests/fixtures/` para permitir desarrollo paralelo de M2, M3, M4, M6 y M7.\n\n## Terminado cuando\n- [ ] Todos los apartados `PENDIENTE` de selectores en `docs/data_dictionary.md` están completados con evidencia real.\n- [ ] Los esquemas de los 10 artefactos clave y el algoritmo de `doc_id` están acordados por ambos integrantes.\n- [ ] Existen fixtures mínimos locales en `tests/fixtures/` que permiten probar módulos dependientes sin esperar datos completos.\n\n## Dependencias\n- `site-exploration-arch`\n- `crawl-policy-robots`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§2, §3, §5, §6, §7, §8, §10, §12, §13, §14)\n- Archivos: `docs/data_dictionary.md`, `AGENTS.md`, `tests/fixtures/`"
+      "body": "## Contexto\nPara que A y B puedan trabajar en paralelo sobre M1–M8 sin incompatibilidades, deben congelarse temprano los esquemas de archivos, la función determinista de `doc_id`, los selectores descubiertos y fixtures mínimos.\n\n## Alcance\n- Completar `docs/data_dictionary.md` con los selectores CSS/XPath descubiertos en la exploración, sus supuestos y casos de fallo.\n- Cerrar contratos exactos de `urls.csv`, `crawl_log.csv`, `books_classical.csv`, `books_llm.csv`, `llm_evidence.jsonl`, `books_enriched.jsonl`, archivos de corpus (`doc_id,text`), `queries.csv`, `qrels_50.csv` y rankings (`query_id,doc_id,rank,score,corpus,model`).\n- Fijar la convención determinista de generación de `doc_id` a partir de la URL normalizada.\n- Añadir fixtures pequeños y sintéticos en `tests/fixtures/` para permitir desarrollo paralelo de M2, M3, M4, M6 y M7.\n\n## Terminado cuando\n- [ ] Todos los apartados `PENDIENTE` de selectores en `docs/data_dictionary.md` están completados con evidencia real.\n- [ ] Los esquemas de los 10 artefactos clave y el algoritmo de `doc_id` están acordados por ambos integrantes.\n- [ ] Existen fixtures mínimos locales en `tests/fixtures/` que permiten probar módulos dependientes sin esperar datos completos.\n\n## Dependencias\n- `site-exploration-arch`\n- `crawl-policy-robots`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§2, §3, §5, §6, §7, §8, §10, §12, §13, §14)\n- Archivos: `docs/data_dictionary.md`, `AGENTS.md`, `tests/fixtures/`",
+      "issue": 5
     },
     {
       "key": "m1-crawler-impl",
@@ -273,7 +278,8 @@
         "R30",
         "R31"
       ],
-      "body": "## Contexto\nMódulo M1 (Desarrollador A: `Vladimirjon`, Revisor B: `Almejandro04`). Descubrir las URLs de las fichas de libros recorriendo la paginación real del catálogo.\n\n## Alcance\n- Redactar `docs/specifications/M1_crawler.md` siguiendo `docs/specifications/_TEMPLATE.md`.\n- Implementar `src/books_scraping_ri/crawler.py` con cola de pendientes, conjunto de visitadas, resolución de enlaces relativos, normalización de URLs y generación determinista de `doc_id`.\n- Restringir navegación estrictamente a `books.toscrape.com` y al alcance del catálogo (sin imágenes, externos ni categorías innecesarias).\n- Guardar páginas de catálogo en `data/raw/catalogue/` y manifiesto `data/processed/urls.csv` (`doc_id`, `source_url`, `catalogue_url`, `discovered_at`).\n- Reportar páginas recorridas, URLs encontradas, duplicados descartados, errores y justificar cualquier diferencia frente a 1 000 fichas.\n- Añadir pruebas unitarias propias con mocks/fixtures locales (sin red real).\n\n## Terminado cuando\n- [ ] `docs/specifications/M1_crawler.md` creada y vinculada antes de implementar.\n- [ ] Catálogo recorrido hasta el final; fichas únicas, URLs válidas dentro del alcance y terminación segura ante ciclos.\n- [ ] `urls.csv` y HTML de catálogo generados con `doc_id` estable y reporte de métricas de ejecución.\n- [ ] Pruebas propias pasan en offline (`uv run --frozen pytest -q`) y `ruff` pasa sin errores.\n- [ ] PR abierto en rama `feature/<issue>-crawler` siguiendo la plantilla.\n\n## Dependencias\n- `data-contracts-dict`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§1, §4, §6)\n- Archivos: `docs/specifications/M1_crawler.md`, `src/books_scraping_ri/crawler.py`, `tests/`"
+      "body": "## Contexto\nMódulo M1 (Desarrollador A: `Vladimirjon`, Revisor B: `Almejandro04`). Descubrir las URLs de las fichas de libros recorriendo la paginación real del catálogo.\n\n## Alcance\n- Redactar `docs/specifications/M1_crawler.md` siguiendo `docs/specifications/_TEMPLATE.md`.\n- Implementar `src/books_scraping_ri/crawler.py` con cola de pendientes, conjunto de visitadas, resolución de enlaces relativos, normalización de URLs y generación determinista de `doc_id`.\n- Restringir navegación estrictamente a `books.toscrape.com` y al alcance del catálogo (sin imágenes, externos ni categorías innecesarias).\n- Guardar páginas de catálogo en `data/raw/catalogue/` y manifiesto `data/processed/urls.csv` (`doc_id`, `source_url`, `catalogue_url`, `discovered_at`).\n- Reportar páginas recorridas, URLs encontradas, duplicados descartados, errores y justificar cualquier diferencia frente a 1 000 fichas.\n- Añadir pruebas unitarias propias con mocks/fixtures locales (sin red real).\n\n## Terminado cuando\n- [ ] `docs/specifications/M1_crawler.md` creada y vinculada antes de implementar.\n- [ ] Catálogo recorrido hasta el final; fichas únicas, URLs válidas dentro del alcance y terminación segura ante ciclos.\n- [ ] `urls.csv` y HTML de catálogo generados con `doc_id` estable y reporte de métricas de ejecución.\n- [ ] Pruebas propias pasan en offline (`uv run --frozen pytest -q`) y `ruff` pasa sin errores.\n- [ ] PR abierto en rama `feature/<issue>-crawler` siguiendo la plantilla.\n\n## Dependencias\n- `data-contracts-dict`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§1, §4, §6)\n- Archivos: `docs/specifications/M1_crawler.md`, `src/books_scraping_ri/crawler.py`, `tests/`",
+      "issue": 6
     },
     {
       "key": "m1-crawler-review",
@@ -295,29 +301,35 @@
         "R32",
         "R85"
       ],
-      "body": "## Contexto\nRevisión cruzada obligatoria de M1 por Integrante B (`Almejandro04`) sobre el PR del crawler implementado por A.\n\n## Alcance\n- Revisar diff contra `docs/specifications/M1_crawler.md` y contratos de `urls.csv`.\n- Ejecutar suite de pruebas localmente y verificar resultados.\n- Aportar casos de prueba independientes con mocks/fixtures locales: paginación con enlaces relativos, página final sin enlace siguiente, enlace duplicado, ciclo, enlace externo y respuesta HTTP fallida.\n- Emitir decisión `Approve` o `Request changes` argumentada con criterios y evidencias, y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Los 6 casos de prueba independientes de §6 existen, son reproducibles offline y pasan.\n- [ ] Revisión formal en PR con decisión argumentada citando criterios y evidencias.\n- [ ] `docs/review_log.md` registra Issue, PR, revisión, pruebas y commit integrado de M1.\n\n## Dependencias\n- `m1-crawler-impl`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §6, §15)\n- Archivos: `docs/specifications/M1_crawler.md`, `src/books_scraping_ri/crawler.py`, `docs/review_log.md`"
+      "body": "## Contexto\nRevisión cruzada obligatoria de M1 por Integrante B (`Almejandro04`) sobre el PR del crawler implementado por A.\n\n## Alcance\n- Revisar diff contra `docs/specifications/M1_crawler.md` y contratos de `urls.csv`.\n- Ejecutar suite de pruebas localmente y verificar resultados.\n- Aportar casos de prueba independientes con mocks/fixtures locales: paginación con enlaces relativos, página final sin enlace siguiente, enlace duplicado, ciclo, enlace externo y respuesta HTTP fallida.\n- Emitir decisión `Approve` o `Request changes` argumentada con criterios y evidencias, y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Los 6 casos de prueba independientes de §6 existen, son reproducibles offline y pasan.\n- [ ] Revisión formal en PR con decisión argumentada citando criterios y evidencias.\n- [ ] `docs/review_log.md` registra Issue, PR, revisión, pruebas y commit integrado de M1.\n\n## Dependencias\n- `m1-crawler-impl`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §6, §15)\n- Archivos: `docs/specifications/M1_crawler.md`, `src/books_scraping_ri/crawler.py`, `docs/review_log.md`",
+      "issue": 7
     },
     {
       "key": "m2-downloader-impl",
-      "title": "M2: especificación e implementación del downloader (HTML y crawl_log.csv)",
+      "title": "M2: downloader de las 1000 fichas (crawl_log.csv) y muestra fija sample_50.csv",
       "milestone": "it1",
       "assignee": "Almejandro04",
       "reviewer": "Vladimirjon",
       "labels": [
         "type:spec",
         "type:impl",
-        "module:M2"
+        "module:M2",
+        "type:data"
       ],
-      "points": 5,
+      "points": 10,
       "blocked_by": [
-        "data-contracts-dict",
-        "crawl-policy-robots"
+        "m1-crawler-impl"
       ],
       "requirements": [
+        "R1",
         "R2",
         "R7",
         "R8",
+        "R13",
+        "R15",
         "R17",
+        "R18",
+        "R30",
         "R33",
         "R34",
         "R35",
@@ -325,128 +337,17 @@
         "R37",
         "R38",
         "R39",
-        "R40"
-      ],
-      "body": "## Contexto\nMódulo M2 (Desarrollador B: `Almejandro04`, Revisor A: `Vladimirjon`). Descargar las fichas individuales listadas en `urls.csv` preservando los bytes originales en `data/raw/books/` de forma separada a la extracción. Puede desarrollarse en paralelo usando el fixture de `urls.csv` y ejecutar la captura completa cuando `m1-crawler-review` esté integrado.\n\n## Alcance\n- Redactar `docs/specifications/M2_downloader.md` siguiendo `docs/specifications/_TEMPLATE.md`.\n- Implementar `src/books_scraping_ri/downloader.py`: solicitudes secuenciales, pausa inicial ≥ 1 s al mismo host, timeout, reintentos acotados con espera creciente para errores transitorios, respeto de `Retry-After` y detención/reducción ante limitación sin eludir bloqueos.\n- Verificar código HTTP 2xx, `Content-Type` HTML y éxito de escritura; no guardar páginas de error como libros válidos.\n- Hacer el proceso reanudable (omitir válidos ya registrados salvo flag de actualización explícito) y registrar las 11 columnas requeridas en `data/processed/crawl_log.csv` (incluyendo fallos).\n- Calcular cobertura de adquisición = fichas válidas adquiridas / URLs únicas descubiertas.\n- Añadir pruebas propias offline con mocks.\n\n## Terminado cuando\n- [ ] `docs/specifications/M2_downloader.md` creada y vinculada antes de implementar.\n- [ ] HTML originales guardados en `data/raw/books/` con `sha256` verificable contra `crawl_log.csv`.\n- [ ] `crawl_log.csv` incluye las 11 columnas exactas y conserva registros de fallo.\n- [ ] Proceso reanudable y cálculo de cobertura verificados con pruebas offline.\n- [ ] PR abierto en rama `feature/<issue>-downloader` siguiendo la plantilla.\n\n## Dependencias\n- `data-contracts-dict`\n- `crawl-policy-robots`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§1, §4, §7)\n- Archivos: `docs/specifications/M2_downloader.md`, `src/books_scraping_ri/downloader.py`, `data/raw/books/`, `data/processed/crawl_log.csv`"
-    },
-    {
-      "key": "m2-downloader-review",
-      "title": "M2: revisión, pruebas independientes y verificación de cobertura del downloader",
-      "milestone": "it1",
-      "assignee": "Vladimirjon",
-      "reviewer": null,
-      "labels": [
-        "type:review",
-        "module:M2"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "m2-downloader-impl",
-        "m1-crawler-review"
-      ],
-      "requirements": [
-        "R15",
-        "R18",
         "R40",
         "R41",
+        "R49",
         "R85"
       ],
-      "body": "## Contexto\nRevisión cruzada obligatoria de M2 por Integrante A (`Vladimirjon`) e integración sobre el manifiesto `urls.csv` aprobado en M1.\n\n## Alcance\n- Revisar diff contra `docs/specifications/M2_downloader.md` y la política de solicitudes.\n- Aportar pruebas independientes offline para los 7 escenarios obligatorios: timeout, HTTP 404, HTTP 429 simulado (con `Retry-After`), contenido no HTML, respuesta válida, reanudación y fallo de escritura.\n- Verificar integridad de hashes `sha256` en `crawl_log.csv` y cobertura de adquisición sobre la captura completa.\n- Emitir decisión argumentada en PR y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Los 7 escenarios independientes de §7 pasan sin tráfico masivo a Internet.\n- [ ] Cobertura de adquisición e integridad `sha256` verificadas sobre la captura real.\n- [ ] Decisión formal documentada en PR y `docs/review_log.md` actualizado.\n\n## Dependencias\n- `m2-downloader-impl`\n- `m1-crawler-review`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §7, §15)\n- Archivos: `docs/specifications/M2_downloader.md`, `src/books_scraping_ri/downloader.py`, `docs/review_log.md`"
-    },
-    {
-      "key": "sample-50-selection",
-      "title": "Selección reproducible de sample_50.csv con semilla fija",
-      "milestone": "it2",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
-        "type:data"
-      ],
-      "points": 2,
-      "blocked_by": [
-        "m2-downloader-review"
-      ],
-      "requirements": [
-        "R49"
-      ],
-      "body": "## Contexto\nAntes de ajustar prompts del extractor LLM o evaluar métodos, debe congelarse una muestra reproducible de 50 fichas sobre el listado ordenado por `doc_id`.\n\n## Alcance\n- Generar `data/gold_standard/sample_50.csv` mediante procedimiento determinista con semilla fija sobre las fichas válidas ordenadas por `doc_id`.\n- Garantizar variedad de categorías y presencia de fichas con atributos ausentes (si se usa estratificación, documentar el procedimiento exacto).\n- Documentar la semilla, el script/comando de selección y el subconjunto reservado fuera de las 50 para desarrollo/ajuste de M3 y M4.\n\n## Terminado cuando\n- [ ] `data/gold_standard/sample_50.csv` contiene exactamente 50 `doc_id` únicos y existentes en `data/raw/books/`.\n- [ ] La selección es 100 % reproducible con la semilla documentada.\n- [ ] Incluye categorías variadas y al menos un caso con campo ausente (p. ej., descripción).\n- [ ] Aprobado por el compañero en PR antes de iniciar anotación manual.\n\n## Dependencias\n- `m2-downloader-review`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§9)\n- Archivos: `data/gold_standard/sample_50.csv`"
-    },
-    {
-      "key": "gold-annotate-a",
-      "title": "Anotación manual del gold standard: 25 fichas (Integrante A)",
-      "milestone": "it2",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
-        "type:data"
-      ],
-      "points": 3,
-      "blocked_by": [
+      "body": "## Contexto\nMódulo M2 (Desarrollador B, Revisor A). Descargar las fichas de `urls.csv` preservando los bytes en `data/raw/books/` y, en el mismo PR, congelar la muestra `sample_50.csv` para desbloquear M3, M4 y la anotación manual sin otra ronda de revisión.\n\n## Alcance\n- `docs/specifications/M2_downloader.md` (plantilla `_TEMPLATE.md`).\n- `src/books_scraping_ri/downloader.py` reutilizando `fetcher.py` (CP-1: secuencial, pausa ≥ 1 s, timeouts, reintentos 2/4 s, `Retry-After`, parada ante bloqueo) y reanudación por captura vigente.\n- `data/processed/crawl_log.csv` con las 11 columnas de `docs/data_dictionary.md` §2, incluidos los fallos, y cobertura = fichas válidas / URLs únicas, explicando cualquier diferencia frente a 1000.\n- `data/gold_standard/sample_50.csv` (§5.1): 50 `doc_id` con semilla fija acordada por A y B sobre la lista ordenada, categorías variadas y al menos una ficha sin descripción; 25 `annotator=A` y 25 `B`.\n\n## Fuera de alcance\nExtracción de atributos (M3/M4), descarga de imágenes y anotación manual (#20).\n\n## Terminado cuando\n- [ ] Especificación subida en el commit 1 y enlazada aquí antes del código.\n- [ ] Captura completa desde `urls.csv`; cada HTML coincide en tamaño y `sha256` con su captura vigente en `crawl_log.csv` y la cobertura queda reportada.\n- [ ] `sample_50.csv` con 50 `doc_id` únicos existentes en `data/raw/books/`, regenerable idéntico con la semilla documentada.\n- [ ] `tests/test_reviewer_m2.py` de A cubre sin red: timeout, 404, 429 con `Retry-After`, contenido no HTML, respuesta válida, reanudación y fallo de escritura.\n- [ ] `ruff` y `pytest` verdes en CI, revisión argumentada de A y fila M2 en `docs/review_log.md`.\n\n## Dependencias\n- #6 (PR #44: `urls.csv` y `fetcher.py`)\n\n## Cómo se revisa\n1 PR `Closes #8` de B, aprobado por A. A verifica además que la muestra se regenera igual.\n- Commit 1 de la rama: solo la especificación, enlazada en este issue antes de escribir código.\n- El revisor entrega sus pruebas independientes en un PR hacia la rama del módulo. **Solo el dueño de la rama lo fusiona**; así su último push mantiene válida la aprobación de `main`.\n\n## Referencias\n`docs/enunciado.md` §7 y §9 · `docs/data_dictionary.md` §2 y §5.1\n\n---\n**Responsable:** `Almejandro04` · **Revisor:** `Vladimirjon` · **Clave:** #8 · **Absorbe:** #8, #9, #10 · **Requisitos:** R1, R2, R7, R8, R13, R15, R17, R18, R30, R33–R41, R49, R85 (ver `REQUISITOS.md`)",
+      "absorbs": [
+        "m2-downloader-review",
         "sample-50-selection"
       ],
-      "requirements": [
-        "R50"
-      ],
-      "body": "## Contexto\nConstrucción de la verdad de referencia de extracción (§9): cada estudiante anota manualmente 25 fichas de `sample_50.csv` observando la ficha HTML original, sin copiar resultados de Beautiful Soup ni del LLM.\n\n## Alcance\n- Anotar manualmente las primeras 25 fichas de `sample_50.csv` (10 campos: `book_id`, `title`, `category`, `description`, `price`, `currency`, `rating`, `available_stock`, `number_of_reviews`, `image_url`).\n- Registrar notas de casos ambiguos o campos ausentes.\n- Mantener nulos explícitos (vacío en CSV) diferenciando 0 de ausente y conservar UPC como cadena.\n\n## Terminado cuando\n- [ ] 25 fichas anotadas manualmente por A sin copiar salida de extractores.\n- [ ] Los 10 campos cumplen tipos, formatos y política de nulos acordados.\n- [ ] Notas de anotación listas para verificación cruzada por Integrante B.\n\n## Dependencias\n- `sample-50-selection`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§9)\n- Archivos: `data/gold_standard/`"
-    },
-    {
-      "key": "gold-annotate-b",
-      "title": "Anotación manual del gold standard: 25 fichas (Integrante B)",
-      "milestone": "it2",
-      "assignee": "Almejandro04",
-      "reviewer": "Vladimirjon",
-      "labels": [
-        "type:data"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "sample-50-selection"
-      ],
-      "requirements": [
-        "R50"
-      ],
-      "body": "## Contexto\nConstrucción de la verdad de referencia de extracción (§9): Integrante B anota manualmente las 25 fichas restantes de `sample_50.csv` observando las fichas HTML originales.\n\n## Alcance\n- Anotar manualmente las 25 fichas asignadas a B (10 campos obligatorios de §9) sin utilizar la salida de M3 ni de M4.\n- Documentar casos límite o ausencias detectadas durante la inspección manual.\n- Conservar UPC como cadena y distinguir 0 de nulo.\n\n## Terminado cuando\n- [ ] 25 fichas anotadas manualmente por B sin copiar salida de extractores.\n- [ ] Los 10 campos cumplen tipos, formatos y política de nulos acordados.\n- [ ] Notas de anotación listas para verificación cruzada por Integrante A.\n\n## Dependencias\n- `sample-50-selection`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§9)\n- Archivos: `data/gold_standard/`"
-    },
-    {
-      "key": "gold-verify-freeze",
-      "title": "Verificación cruzada, resolución de desacuerdos y congelado de gold_extraction.csv",
-      "milestone": "it2",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
-        "type:data",
-        "type:review"
-      ],
-      "points": 2,
-      "blocked_by": [
-        "gold-annotate-a",
-        "gold-annotate-b"
-      ],
-      "requirements": [
-        "R50",
-        "R51"
-      ],
-      "body": "## Contexto\nAntes de medir resultados finales de M3 y M4, cada integrante verifica las 25 fichas anotadas por su compañero, se registran desacuerdos y se congela `gold_extraction.csv`.\n\n## Alcance\n- Ejecutar verificación cruzada (A revisa las 25 de B; B revisa las 25 de A).\n- Documentar todos los desacuerdos detectados y su criterio de resolución en notas de anotación.\n- Consolidar y congelar `data/gold_standard/gold_extraction.csv` (50 filas × 10 campos + `doc_id`) con revisión y aprobación en PR.\n\n## Terminado cuando\n- [ ] Las 50 fichas tienen doble verificación humana documentada.\n- [ ] `data/gold_standard/gold_extraction.csv` y las notas de anotación/desacuerdos están congelados en `main` antes de evaluar M5.\n- [ ] Validación automática confirma 50 `doc_id` coincidentes con `sample_50.csv` y cero duplicados.\n\n## Dependencias\n- `gold-annotate-a`\n- `gold-annotate-b`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§9)\n- Archivos: `data/gold_standard/gold_extraction.csv`, `data/gold_standard/sample_50.csv`"
-    },
-    {
-      "key": "eval-comparison-rules",
-      "title": "Definir reglas de normalización y comparación para la evaluación de extracción",
-      "milestone": "it2",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
-        "type:spec",
-        "type:eval"
-      ],
-      "points": 2,
-      "blocked_by": [
-        "data-contracts-dict",
-        "sample-50-selection"
-      ],
-      "requirements": [
-        "R52"
-      ],
-      "body": "## Contexto\nLa comparación entre M3 y M4 contra el gold standard requiere reglas idénticas acordadas antes de ejecutar la evaluación final (§9).\n\n## Alcance\n- Especificar reglas deterministas por campo: normalización de espacios y Unicode, moneda (`GBP`), tolerancia/formato numérico para `price`, enteros para `rating`/`available_stock`/`number_of_reviews`, URL absoluta, sensibilidad a mayúsculas y equivalencia de nulos.\n- Establecer explícitamente que resúmenes o paráfrasis no se aceptan como descripciones literales.\n- Documentar estas reglas en `docs/data_dictionary.md` (o sección de especificación de M5) para aplicarlas idénticamente a M3 y M4.\n\n## Terminado cuando\n- [ ] Reglas exactas de comparación por cada uno de los 10 campos documentadas y aprobadas antes de evaluar M5.\n- [ ] Incluye ejemplos positivos y negativos (incluyendo rechazo de resúmenes en `description` y distinción 0 vs. nulo).\n\n## Dependencias\n- `data-contracts-dict`\n- `sample-50-selection`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§9, §11)\n- Archivos: `docs/data_dictionary.md`"
+      "issue": 8
     },
     {
       "key": "m3-classical-impl",
@@ -459,49 +360,37 @@
         "type:impl",
         "module:M3"
       ],
-      "points": 5,
+      "points": 8,
       "blocked_by": [
-        "data-contracts-dict",
-        "m2-downloader-review"
+        "m2-downloader-impl"
       ],
       "requirements": [
         "R8",
         "R9",
+        "R13",
+        "R15",
         "R17",
+        "R18",
+        "R30",
         "R42",
         "R43",
         "R44",
         "R45",
         "R46",
         "R47",
-        "R53"
+        "R48",
+        "R53",
+        "R85"
       ],
-      "body": "## Contexto\nMódulo M3 (Desarrollador A: `Vladimirjon`, Revisor B: `Almejandro04`). Extractor determinista con Beautiful Soup o lxml sobre los HTML locales de `data/raw/books/`.\n\n## Alcance\n- Redactar `docs/specifications/M3_classical_scraper.md` siguiendo la plantilla.\n- Ajustar selectores exclusivamente con fichas fuera de `sample_50.csv`.\n- Implementar `src/books_scraping_ri/classical_scraper.py` generando `data/processed/books_classical.csv` (UTF-8, `\n`, 13 campos exactos, una fila por ficha válida).\n- Conservar `book_id` (UPC) como cadena, distinguir 0 de nulo (campo vacío), eliminar HTML residual sin recortar `description`, resolver `image_url` absoluta sin descargarla, asignar `doc_id`/`source_url`/`scraped_at` por código.\n- Registrar errores por campo y reportar duplicados de UPC sin borrarlos silenciosamente.\n- Añadir pruebas unitarias propias offline.\n\n## Terminado cuando\n- [ ] `docs/specifications/M3_classical_scraper.md` creada y enlazada antes de implementar.\n- [ ] `books_classical.csv` contiene una fila por cada ficha válida sin `doc_id` duplicados y tipos verificados.\n- [ ] Errores por campo y posibles UPC duplicados reportados explícitamente.\n- [ ] Pruebas propias y `ruff` pasan en offline.\n- [ ] PR abierto en rama `feature/<issue>-classical-scraper`.\n\n## Dependencias\n- `data-contracts-dict`\n- `m2-downloader-review`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§4, §8, §9)\n- Archivos: `docs/specifications/M3_classical_scraper.md`, `src/books_scraping_ri/classical_scraper.py`, `data/processed/books_classical.csv`"
-    },
-    {
-      "key": "m3-classical-review",
-      "title": "M3: revisión y pruebas independientes del extractor clásico",
-      "milestone": "it2",
-      "assignee": "Almejandro04",
-      "reviewer": null,
-      "labels": [
-        "type:review",
-        "module:M3"
+      "body": "## Contexto\nMódulo M3 (Desarrollador A, Revisor B). Extraer de forma determinista los 13 campos del contrato desde las capturas locales, sin red.\n\n## Alcance\n- `docs/specifications/M3_classical_scraper.md`.\n- `src/books_scraping_ri/classical_scraper.py` con Beautiful Soup y `lxml`, selectores limitados a `.product_main` y `#product_gallery` (`docs/data_dictionary.md` §8).\n- `data/processed/books_classical.csv` (§3) y reporte de errores por campo y de UPC duplicados.\n- Ajuste de selectores solo con fichas **fuera** de `sample_50.csv`.\n\n## Fuera de alcance\nLLM, red, descarga de portadas y cambios de selectores tras ver la muestra.\n\n## Terminado cuando\n- [ ] Especificación subida en el commit 1 y enlazada aquí antes del código.\n- [ ] `books_classical.csv` (UTF-8, LF, 13 columnas) con una fila por captura vigente de M2: `book_id` como cadena, nulos `\"\"` distintos de `0`, `image_url` absoluta y `doc_id`, `source_url` y `scraped_at` asignados por código.\n- [ ] El PR deja evidencia de que el ajuste excluyó los 50 `doc_id` de la muestra.\n- [ ] `tests/test_reviewer_m3.py` de B cubre sin red: precio con `£`, título largo, descripción ausente, rating o stock ausente, URL relativa, Unicode y cambio local de etiquetas o clases.\n- [ ] CI verde, aprobación argumentada de B y fila M3 en `docs/review_log.md`.\n\n## Dependencias\n- Desarrollo con fixtures desde ya; corrida real tras #8.\n\n## Cómo se revisa\n1 PR `Closes #15` de A, aprobado por B.\n- Commit 1 de la rama: solo la especificación, enlazada en este issue antes de escribir código.\n- El revisor entrega sus pruebas independientes en un PR hacia la rama del módulo. **Solo el dueño de la rama lo fusiona**; así su último push mantiene válida la aprobación de `main`.\n\n## Referencias\n`docs/enunciado.md` §8 · `docs/data_dictionary.md` §3 y §8\n\n---\n**Responsable:** `Vladimirjon` · **Revisor:** `Almejandro04` · **Clave:** #15 · **Absorbe:** #15, #16 · **Requisitos:** R8, R9, R13, R15, R17, R18, R30, R42–R48, R53, R85 (ver `REQUISITOS.md`)",
+      "absorbs": [
+        "m3-classical-review"
       ],
-      "points": 3,
-      "blocked_by": [
-        "m3-classical-impl"
-      ],
-      "requirements": [
-        "R15",
-        "R18",
-        "R48"
-      ],
-      "body": "## Contexto\nRevisión cruzada obligatoria de M3 por Integrante B (`Almejandro04`).\n\n## Alcance\n- Revisar diff contra `docs/specifications/M3_classical_scraper.md` y `docs/data_dictionary.md`.\n- Aportar pruebas independientes offline para los 7 escenarios obligatorios de §8: precio con símbolo monetario, título largo, descripción ausente, valoración o stock no disponible, URL relativa, texto Unicode y cambios locales de etiquetas o clases.\n- Verificar ausencia de `doc_id` duplicados, preservación de UPC como cadena y manejo de nulos.\n- Documentar decisión argumentada en PR y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Los 7 casos independientes de §8 existen y pasan en `pytest` offline.\n- [ ] Revisión formal en PR con decisión argumentada y `docs/review_log.md` actualizado.\n\n## Dependencias\n- `m3-classical-impl`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §8, §15)\n- Archivos: `docs/specifications/M3_classical_scraper.md`, `src/books_scraping_ri/classical_scraper.py`, `docs/review_log.md`"
+      "issue": 15
     },
     {
       "key": "m4-llm-impl",
-      "title": "M4: especificación e implementación del extractor y enriquecedor LLM",
+      "title": "M4: especificación e implementación del extractor literal y enriquecedor LLM (50 fichas)",
       "milestone": "it2",
       "assignee": "Almejandro04",
       "reviewer": "Vladimirjon",
@@ -510,16 +399,20 @@
         "type:impl",
         "module:M4"
       ],
-      "points": 8,
+      "points": 11,
       "blocked_by": [
-        "data-contracts-dict",
-        "sample-50-selection"
+        "m2-downloader-impl"
       ],
       "requirements": [
         "R3",
         "R5",
         "R9",
+        "R13",
+        "R15",
         "R17",
+        "R18",
+        "R19",
+        "R30",
         "R44",
         "R46",
         "R53",
@@ -529,56 +422,19 @@
         "R57",
         "R58",
         "R59",
-        "R60"
-      ],
-      "body": "## Contexto\nMódulo M4 (Desarrollador B: `Almejandro04`, Revisor A: `Vladimirjon`). Extractor literal y enriquecedor semántico basados en LLM (Ollama local por defecto) sobre las 50 fichas de `sample_50.csv`.\n\n## Alcance\n- Redactar `docs/specifications/M4_llm_scraper.md` siguiendo la plantilla.\n- Ajustar prompts únicamente con fichas fuera de `sample_50.csv`; nunca proporcionar `books_classical.csv` ni el gold standard al LLM.\n- Implementar extracción literal en `src/books_scraping_ri/llm_scraper.py`: prompt versionado, esquema JSON explícito, instrucción de nulo sin evidencia y tratamiento del HTML como datos (mitigación de prompt injection).\n- Solicitar evidencias literales por campo y verificar programáticamente su presencia en el HTML y correspondencia con el valor extraído.\n- Validar JSON, campos obligatorios, tipos y rangos con Pydantic sin inventar valores; reintentos acotados; asignar `doc_id`/`source_url`/`scraped_at` por código.\n- Generar `data/processed/books_llm.csv` (50 filas, incluyendo fallos) y `data/processed/llm_evidence.jsonl`.\n- Implementar enriquecimiento semántico en las 50 fichas (temática principal, temáticas secundarias, palabras clave, público objetivo fundamentados en título y descripción) guardando `data/processed/books_enriched.jsonl`.\n- Registrar modelo/versión, configuración, prompt exacto, tokens (si disponibles), latencia/doc, reintentos y hardware/tiempo local (o costo API si aplica).\n- Añadir pruebas propias con respuestas simuladas offline.\n\n## Terminado cuando\n- [ ] `docs/specifications/M4_llm_scraper.md` creada y enlazada antes de implementar.\n- [ ] `books_llm.csv`, `llm_evidence.jsonl` y `books_enriched.jsonl` generados para las 50 fichas de `sample_50.csv`.\n- [ ] Verificador programático de evidencias y validación Pydantic implementados sin reparar inventando valores.\n- [ ] Metadatos de ejecución (modelo, versión, prompt exacto, latencia, hardware/costo) registrados.\n- [ ] Pruebas unitarias corren 100 % offline con respuestas simuladas.\n- [ ] PR abierto en rama `feature/<issue>-llm-scraper`.\n\n## Dependencias\n- `data-contracts-dict`\n- `sample-50-selection`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§1, §4, §9, §10)\n- Archivos: `docs/specifications/M4_llm_scraper.md`, `src/books_scraping_ri/llm_scraper.py`, `data/processed/books_llm.csv`, `data/processed/llm_evidence.jsonl`, `data/processed/books_enriched.jsonl`"
-    },
-    {
-      "key": "m4-llm-review",
-      "title": "M4: revisión y pruebas independientes del extractor LLM",
-      "milestone": "it2",
-      "assignee": "Vladimirjon",
-      "reviewer": null,
-      "labels": [
-        "type:review",
-        "module:M4"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "m4-llm-impl"
-      ],
-      "requirements": [
-        "R15",
-        "R18",
-        "R19",
-        "R56",
+        "R60",
         "R61",
         "R85"
       ],
-      "body": "## Contexto\nRevisión cruzada obligatoria de M4 por Integrante A (`Vladimirjon`).\n\n## Alcance\n- Revisar diff contra `docs/specifications/M4_llm_scraper.md`, verificar aislamiento respecto a `books_classical.csv` y comprobar la lógica de verificación de evidencias.\n- Aportar pruebas independientes offline (con respuestas simuladas) para los 7 escenarios obligatorios de §10: JSON inválido, tipo incorrecto, valor inventado, evidencia incongruente, campo ausente, timeout y HTML con intento de cambiar instrucciones (*prompt injection*).\n- Verificar que el enriquecimiento semántico no mezcla inferencias con campos explícitos y devuelve nulo sin evidencia.\n- Documentar decisión argumentada en PR y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Los 7 casos independientes de §10 pasan en CI sin depender de Ollama ni APIs externas.\n- [ ] Verificación independiente contrastada con HTML reales y casos límite.\n- [ ] Revisión formal en PR y `docs/review_log.md` actualizado.\n\n## Dependencias\n- `m4-llm-impl`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §10, §15)\n- Archivos: `docs/specifications/M4_llm_scraper.md`, `src/books_scraping_ri/llm_scraper.py`, `docs/review_log.md`"
-    },
-    {
-      "key": "robustness-variants",
-      "title": "Diseño y generación de 10 variantes HTML para el experimento de robustez",
-      "milestone": "it3",
-      "assignee": "Almejandro04",
-      "reviewer": "Vladimirjon",
-      "labels": [
-        "type:data",
-        "module:M5"
+      "body": "## Contexto\nMódulo M4 (Desarrollador B, Revisor A). Extracción literal con verificación programática de evidencias y enriquecimiento semántico de las 50 fichas de la muestra, con Ollama local.\n\n## Alcance\n- `docs/specifications/M4_llm_scraper.md`.\n- `src/books_scraping_ri/llm_scraper.py`: lee solo los HTML locales de `sample_50.csv` (nunca `books_classical.csv` ni `gold_extraction.csv`), prompt versionado resistente a instrucciones dentro del HTML, validación de esquema sin reparar valores, verificación de citas contra el HTML y reintentos acotados.\n- `books_llm.csv`, `llm_evidence.jsonl` y `books_enriched.jsonl` (`docs/data_dictionary.md` §4), con modelo, versión, prompt, tokens, latencia, reintentos y hardware.\n- Ajuste de prompts solo con fichas **fuera** de la muestra.\n\n## Fuera de alcance\nEnriquecer las 1000 fichas, APIs o claves de pago y mezclar inferencias con campos literales.\n\n## Terminado cuando\n- [ ] Especificación subida en el commit 1 y enlazada aquí antes del código.\n- [ ] Los tres archivos cubren los 50 `doc_id` y cumplen sus esquemas y estados `valid|partial|invalid|error`, aun si falla una ficha.\n- [ ] Un valor marcado como respaldado exige que su cita aparezca en el HTML local (prueba dedicada).\n- [ ] `tests/test_reviewer_m4.py` de A cubre sin red, con respuestas simuladas: JSON inválido, tipo incorrecto, valor inventado, evidencia incongruente, campo ausente, timeout e instrucciones dentro del HTML.\n- [ ] CI verde sin servidor Ollama, aprobación argumentada de A y fila M4 en `docs/review_log.md`.\n\n## Dependencias\n- Desarrollo con fixtures desde ya; corrida sobre las 50 fichas tras #8. En paralelo con #15.\n\n## Cómo se revisa\n1 PR `Closes #17` de B, aprobado por A.\n- Commit 1 de la rama: solo la especificación, enlazada en este issue antes de escribir código.\n- El revisor entrega sus pruebas independientes en un PR hacia la rama del módulo. **Solo el dueño de la rama lo fusiona**; así su último push mantiene válida la aprobación de `main`.\n\n## Referencias\n`docs/enunciado.md` §10 · `docs/data_dictionary.md` §4\n\n---\n**Responsable:** `Almejandro04` · **Revisor:** `Vladimirjon` · **Clave:** #17 · **Absorbe:** #17, #18 · **Requisitos:** R3, R5, R9, R13, R15, R17, R18, R19, R30, R44, R46, R53–R61, R85 (ver `REQUISITOS.md`)",
+      "absorbs": [
+        "m4-llm-review"
       ],
-      "points": 3,
-      "blocked_by": [
-        "gold-verify-freeze"
-      ],
-      "requirements": [
-        "R65"
-      ],
-      "body": "## Contexto\nPara medir la fragilidad de selectores frente a un LLM ante cambios de maquetación (§11), se requieren 10 variantes HTML locales controladas sin alterar originales ni hechos.\n\n## Alcance\n- Seleccionar 10 fichas de `sample_50.csv` y copiar sus HTML a `data/gold_standard/robustness/`.\n- Aplicar transformaciones realistas (cambio de clases CSS, reorganización de bloques/etiquetas o inserción de ruido HTML) preservando todos los hechos y atributos semánticos, incluida la valoración.\n- Documentar exactamente cada transformación aplicada por `doc_id` y comprobar manualmente que el `gold_extraction.csv` sigue siendo 100 % válido para las 10 variantes.\n\n## Terminado cuando\n- [ ] Existen 10 archivos HTML modificados localmente en `data/gold_standard/robustness/` sin modificar `data/raw/books/`.\n- [ ] Registro de transformaciones documentado por ficha y validez del gold standard verificada.\n- [ ] Revisado y aprobado por el compañero en PR antes de correr la evaluación congelada de M5.\n\n## Dependencias\n- `gold-verify-freeze`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§11)\n- Archivos: `data/gold_standard/robustness/`, `data/gold_standard/gold_extraction.csv`"
+      "issue": 17
     },
     {
       "key": "m5-validation-impl",
-      "title": "M5: especificación e implementación de evaluación de calidad y robustez",
+      "title": "Gold standard, variantes de robustez y M5: evaluación de calidad y robustez",
       "milestone": "it3",
       "assignee": "Vladimirjon",
       "reviewer": "Almejandro04",
@@ -586,52 +442,48 @@
         "type:spec",
         "type:impl",
         "type:eval",
-        "module:M5"
+        "module:M5",
+        "type:data"
       ],
-      "points": 5,
+      "points": 21,
       "blocked_by": [
-        "eval-comparison-rules",
-        "gold-verify-freeze",
-        "m3-classical-review",
-        "m4-llm-review",
-        "robustness-variants"
+        "m2-downloader-impl",
+        "m3-classical-impl",
+        "m4-llm-impl"
       ],
       "requirements": [
+        "R12",
+        "R13",
+        "R15",
         "R17",
+        "R18",
         "R19",
+        "R30",
+        "R50",
+        "R51",
+        "R52",
         "R62",
         "R63",
         "R64",
+        "R65",
         "R66",
-        "R67"
+        "R67",
+        "R85"
       ],
-      "body": "## Contexto\nMódulo M5 (Desarrollador A: `Vladimirjon`, Revisor B: `Almejandro04`). Evaluar cuantitativamente M3 y M4 frente a `gold_extraction.csv` (50 × 10 = 500 comparaciones) y medir robustez con métodos congelados.\n\n## Alcance\n- Redactar `docs/specifications/M5_validation.md` siguiendo la plantilla.\n- Implementar `src/books_scraping_ri/validation.py` aplicando las reglas acordadas de normalización/comparación a M3 y M4 alineados por `doc_id` (sin excluir fallos del denominador).\n- Calcular por campo y globalmente: exactitud global, exactitud sobre campos presentes, completitud, omisiones, valores erróneos, valores inventados, tasa de valores sin evidencia, errores de ejecución, latencia media/mediana (alcance temporal documentado) y costo por doc cuando aplique.\n- Ejecutar M3 y M4 congelados (sin modificar selectores ni prompts) sobre las 10 fichas originales y sus 10 variantes emparejadas, calculando $\\Delta Accuracy$.\n- Producir tablas por campo, gráficos de exactitud/latencia y análisis de ≥ 5 errores concretos con evidencia del HTML.\n- Incluir prueba unitaria de métricas con ejemplo pequeño calculado a mano.\n\n## Terminado cuando\n- [ ] `docs/specifications/M5_validation.md` creada y enlazada antes de implementar.\n- [ ] Métricas completas (500 comparaciones por método) y $\\Delta Accuracy$ emparejado calculados y exportados.\n- [ ] Análisis de ≥ 5 errores concretos con fragmentos HTML reales documentado.\n- [ ] Prueba con ejemplo calculado a mano pasa en `pytest` offline.\n- [ ] PR abierto en rama `feature/<issue>-validation`.\n\n## Dependencias\n- `eval-comparison-rules`\n- `gold-verify-freeze`\n- `m3-classical-review`\n- `m4-llm-review`\n- `robustness-variants`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§4, §11)\n- Archivos: `docs/specifications/M5_validation.md`, `src/books_scraping_ri/validation.py`"
-    },
-    {
-      "key": "m5-validation-review",
-      "title": "M5: revisión y pruebas independientes de validación y robustez",
-      "milestone": "it3",
-      "assignee": "Almejandro04",
-      "reviewer": null,
-      "labels": [
-        "type:review",
-        "type:eval",
-        "module:M5"
+      "body": "## Contexto\nToda la validación de extracción en un issue: referencia humana, reglas de comparación, variantes de robustez y el módulo M5 (Desarrollador A, Revisor B). El gold standard y las reglas se congelan en `main` **antes** de medir.\n\n## Alcance\n**PR 1, datos humanos (A y B):**\n- A anota a mano sus 25 fichas y B las suyas, desde el HTML crudo, sin copiar salidas de M3 ni del LLM. Cada uno verifica las 25 del otro y se documentan los desacuerdos.\n- `data/gold_standard/gold_extraction.csv` (§5.2) y reglas idénticas de normalización y comparación en `docs/data_dictionary.md` §9, sin aceptar resúmenes como descripciones literales.\n- B crea 10 variantes locales en `data/gold_standard/robustness/` (clases cambiadas, reordenamiento o ruido) que conservan hechos y valoración, con un registro de cambios. A las verifica.\n\n**PR 2, módulo M5 (A):**\n- `docs/specifications/M5_validation.md` y `src/books_scraping_ri/validation.py`: 500 comparaciones por método alineadas por `doc_id`, sin sacar fallos del denominador; exactitud global y sobre presentes, omisiones, errores, inventados, tasa sin evidencia, latencia media y mediana, y costo.\n- M3 y M4 congelados sobre las 10 originales y las 10 variantes (ΔAccuracy); tablas por campo, gráfico y al menos 5 errores reales con su fragmento HTML.\n\n## Fuera de alcance\nReajustar selectores de M3 o prompts de M4 tras ver el gold standard o las variantes.\n\n## Terminado cuando\n- [ ] **PR 1 (`Refs #20`):** gold standard, notas de verificación cruzada, §9 y las 10 variantes fusionados en `main` antes de la corrida final de M5.\n- [ ] **PR 2:** especificación subida en el commit 1 y enlazada aquí antes del código.\n- [ ] **PR 2:** métricas de las 500 comparaciones y ΔAccuracy exportadas, con al menos 5 errores documentados.\n- [ ] **PR 2:** un ejemplo calculado a mano por A y otro independiente de B en `tests/test_reviewer_m5.py` pasan sin red; fila M5 en `docs/review_log.md`.\n\n## Dependencias\n- PR 1: tras #8, en paralelo con #15 y #17.\n- PR 2: tras PR 1, #15 y #17.\n\n## Cómo se revisa\n2 PRs. **PR 1 (`Refs #20`, nunca `Closes`):** A abre la rama con sus 25 fichas y §9; B envía a esa rama sus 25 fichas, su verificación de las de A y las variantes; A lo fusiona y verifica; B aprueba en `main`. **PR 2 (`Closes #20`):** solo código de A, aprobado por B.\n- Commit 1 de la rama: solo la especificación, enlazada en este issue antes de escribir código.\n- El revisor entrega sus pruebas independientes en un PR hacia la rama del módulo. **Solo el dueño de la rama lo fusiona**; así su último push mantiene válida la aprobación de `main`.\n\n## Referencias\n`docs/enunciado.md` §9 y §11 · `docs/data_dictionary.md` §5 y §9\n\n---\n**Responsable:** `Vladimirjon` · **Revisor:** `Almejandro04` · **Clave:** #20 · **Absorbe:** #11, #12, #13, #14, #19, #20, #21 · **Requisitos:** R12, R13, R15, R17, R18, R19, R30, R50–R52, R62–R67, R85 (ver `REQUISITOS.md`)",
+      "absorbs": [
+        "gold-annotate-a",
+        "gold-annotate-b",
+        "gold-verify-freeze",
+        "eval-comparison-rules",
+        "robustness-variants",
+        "m5-validation-review"
       ],
-      "points": 3,
-      "blocked_by": [
-        "m5-validation-impl"
-      ],
-      "requirements": [
-        "R15",
-        "R18",
-        "R67"
-      ],
-      "body": "## Contexto\nRevisión cruzada obligatoria de M5 por Integrante B (`Almejandro04`).\n\n## Alcance\n- Verificar fórmulas de exactitud global, exactitud sobre presentes, omisiones, erróneos, inventados, tasa sin evidencia y $\\Delta Accuracy$.\n- Comprobar que los fallos de extracción no alteran el denominador (500 comparaciones) y que los métodos se ejecutaron congelados sobre las variantes.\n- Aportar pruebas independientes con un segundo ejemplo calculado a mano (incluyendo casos nulo/nulo, 0 vs. nulo, inventado y fallo total).\n- Emitir decisión argumentada en PR y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Pruebas independientes con cálculo manual verifican todas las categorías de error y $\\Delta Accuracy$.\n- [ ] Revisión formal en PR con decisión argumentada y `docs/review_log.md` actualizado.\n\n## Dependencias\n- `m5-validation-impl`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §11, §15)\n- Archivos: `docs/specifications/M5_validation.md`, `src/books_scraping_ri/validation.py`, `docs/review_log.md`"
+      "issue": 20
     },
     {
       "key": "m6-corpus-impl",
-      "title": "M6: especificación e implementación de corpus A, B y C (y A50/B50/C50)",
+      "title": "M6: especificación e implementación de los corpus A, B y A50/B50/C50",
       "milestone": "it3",
       "assignee": "Almejandro04",
       "reviewer": "Vladimirjon",
@@ -640,124 +492,32 @@
         "type:impl",
         "module:M6"
       ],
-      "points": 5,
+      "points": 8,
       "blocked_by": [
-        "data-contracts-dict",
-        "m3-classical-review",
-        "m4-llm-review"
+        "m2-downloader-impl",
+        "m3-classical-impl",
+        "m4-llm-impl"
       ],
       "requirements": [
         "R9",
+        "R13",
+        "R15",
         "R17",
+        "R18",
+        "R30",
         "R68",
         "R69",
         "R70",
         "R71",
         "R72",
-        "R73"
+        "R73",
+        "R85"
       ],
-      "body": "## Contexto\nMódulo M6 (Desarrollador B: `Almejandro04`, Revisor A: `Vladimirjon`). Construir las tres representaciones documentales comparables (A, B y C) garantizando el mismo universo de `doc_id`.\n\n## Alcance\n- Redactar `docs/specifications/M6_corpus.md` siguiendo la plantilla.\n- Implementar `src/books_scraping_ri/corpus.py`:\n  - Corpus A (catálogo completo y A50): texto visible del cuerpo HTML excluyendo `<script>` y `<style>`.\n  - Corpus B (catálogo completo y B50): concatenación documentada sin pesos especiales de título, categoría y descripción de M3.\n  - Corpus C (C50 obligatorio; catálogo completo opcional): Corpus B + atributos semánticos inferidos y validados de M4.\n- Excluir IDs, precios, URLs, logs y timestamps del texto indexable; guardar metadatos por separado; no añadir marcadores artificiales para atributos faltantes.\n- Conservar registros parciales/vacíos e igualdad exacta de conjuntos de `doc_id` en cada comparación (A50=B50=C50 y A=B).\n- Generar reporte de tamaño, cobertura, nulos, textos vacíos, duplicados y distribución de longitudes.\n- Añadir pruebas unitarias propias offline.\n\n## Terminado cuando\n- [ ] `docs/specifications/M6_corpus.md` creada y enlazada antes de implementar.\n- [ ] Archivos de corpus (`doc_id,text`), metadatos separados y reporte estadístico generados.\n- [ ] Verificación programática confirma igualdad exacta de `doc_id` entre A50/B50/C50 y entre A/B completos.\n- [ ] Pruebas propias y `ruff` pasan en offline.\n- [ ] PR abierto en rama `feature/<issue>-corpus`.\n\n## Dependencias\n- `data-contracts-dict`\n- `m3-classical-review`\n- `m4-llm-review`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§4, §12)\n- Archivos: `docs/specifications/M6_corpus.md`, `src/books_scraping_ri/corpus.py`, `data/processed/`"
-    },
-    {
-      "key": "m6-corpus-review",
-      "title": "M6: revisión y pruebas independientes de construcción del corpus",
-      "milestone": "it3",
-      "assignee": "Vladimirjon",
-      "reviewer": null,
-      "labels": [
-        "type:review",
-        "module:M6"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "m6-corpus-impl"
-      ],
-      "requirements": [
-        "R15",
-        "R18",
-        "R71",
-        "R73"
-      ],
-      "body": "## Contexto\nRevisión cruzada obligatoria de M6 por Integrante A (`Vladimirjon`).\n\n## Alcance\n- Revisar diff contra `docs/specifications/M6_corpus.md` y §12.\n- Aportar pruebas independientes offline verificando: exclusión de `<script>`/`<style>` en A, ausencia de precios/URLs/IDs/timestamps en el texto indexado, ausencia de marcadores artificiales por nulos, preservación de documentos vacíos e igualdad estricta de `doc_id` en A50/B50/C50 y A/B.\n- Revisar las estadísticas de longitud, cobertura y duplicados.\n- Documentar decisión argumentada en PR y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Pruebas independientes pasan en `pytest` offline validando invariantes de A, B y C.\n- [ ] Revisión formal en PR y `docs/review_log.md` actualizado.\n\n## Dependencias\n- `m6-corpus-impl`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §12, §15)\n- Archivos: `docs/specifications/M6_corpus.md`, `src/books_scraping_ri/corpus.py`, `docs/review_log.md`"
-    },
-    {
-      "key": "ir-queries-design",
-      "title": "Definición de necesidades de información y consultas en inglés (queries.csv)",
-      "milestone": "it4",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
-        "type:data",
-        "type:eval",
-        "module:M8"
-      ],
-      "points": 2,
-      "blocked_by": [
-        "gold-verify-freeze",
+      "body": "## Contexto\nMódulo M6 (Desarrollador B, Revisor A). Construir corpus comparables con el mismo conjunto de `doc_id` y metadatos aparte.\n\n## Alcance\n- `docs/specifications/M6_corpus.md` y `src/books_scraping_ri/corpus.py`.\n- `corpus_a.jsonl` y `corpus_b.jsonl` (catálogo completo), `corpus_a50.jsonl`, `corpus_b50.jsonl` y `corpus_c50.jsonl` (muestra), `corpus_metadata.csv` y reporte de tamaño, cobertura, nulos, vacíos, duplicados y longitudes (`docs/data_dictionary.md` §6).\n\n## Fuera de alcance\nIndexar o rankear (M7), quitar documentos vacíos y poner precio, IDs, URLs o fechas en `text`.\n\n## Terminado cuando\n- [ ] Especificación subida en el commit 1 y enlazada aquí antes del código.\n- [ ] A y A50 sin `<script>`, `<style>` ni `<noscript>`; B y B50 con título, categoría y descripción sin marcadores; C50 solo con inferencias respaldadas (`valid|partial`).\n- [ ] Comprobación automática de que {A, B} y {A50, B50, C50} tienen exactamente los mismos `doc_id`, conservando textos vacíos, más el reporte completo.\n- [ ] `tests/test_reviewer_m6.py` de A valida sin red las reglas de §12; CI verde, aprobación de A y fila M6 en `docs/review_log.md`.\n\n## Dependencias\n- Desarrollo con fixtures desde ya; corrida real tras #8, #15 y #17. En paralelo con el PR 2 de #20.\n\n## Cómo se revisa\n1 PR `Closes #22` de B, aprobado por A.\n- Commit 1 de la rama: solo la especificación, enlazada en este issue antes de escribir código.\n- El revisor entrega sus pruebas independientes en un PR hacia la rama del módulo. **Solo el dueño de la rama lo fusiona**; así su último push mantiene válida la aprobación de `main`.\n\n## Referencias\n`docs/enunciado.md` §12 · `docs/data_dictionary.md` §6\n\n---\n**Responsable:** `Almejandro04` · **Revisor:** `Vladimirjon` · **Clave:** #22 · **Absorbe:** #22, #23 · **Requisitos:** R9, R13, R15, R17, R18, R30, R68–R73, R85 (ver `REQUISITOS.md`)",
+      "absorbs": [
         "m6-corpus-review"
       ],
-      "requirements": [
-        "R79"
-      ],
-      "body": "## Contexto\nPara evaluar la recuperación de información sin sesgo (§14), deben definirse al menos 5 necesidades de información en inglés conociendo las temáticas de los 50 libros, pero estrictamente ANTES de examinar rankings.\n\n## Alcance\n- Diseñar ≥ 5 necesidades de información en inglés con `query_id`, `query_text`, `information_need` y criterios específicos de relevancia (0, 1, 2).\n- Evitar consultas de título exacto, temas inexistentes en la muestra de 50 libros y criterios basados en precio o valoraciones ficticias.\n- Guardar `data/gold_standard/queries.csv` y criterios de relevancia antes de ejecutar M7 sobre los corpus.\n\n## Terminado cuando\n- [ ] `data/gold_standard/queries.csv` contiene ≥ 5 consultas temáticas válidas en inglés con intención y criterios 0/1/2.\n- [ ] Ninguna consulta usa título exacto ni criterios de precio/rating.\n- [ ] Congelado y aprobado por ambos integrantes en PR antes de observar rankings.\n\n## Dependencias\n- `gold-verify-freeze`\n- `m6-corpus-review`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§14)\n- Archivos: `data/gold_standard/queries.csv`"
-    },
-    {
-      "key": "qrels-judge-a",
-      "title": "Juicios de relevancia graduada (50 libros × consultas) — Integrante A",
-      "milestone": "it4",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
-        "type:data",
-        "module:M8"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "ir-queries-design"
-      ],
-      "requirements": [
-        "R80"
-      ],
-      "body": "## Contexto\nAmbos estudiantes deben juzgar independientemente los 50 libros para cada consulta definida en `queries.csv` usando escala graduada 0/1/2 (§14).\n\n## Alcance\n- Evaluar los 50 libros de `sample_50.csv` frente a todas las consultas de `queries.csv` (0 = no relevante, 1 = parcialmente relevante, 2 = muy relevante) siguiendo los criterios acordados.\n- Guardar los juicios individuales de A sin consultar los de B para mantener independencia.\n\n## Terminado cuando\n- [ ] Matriz completa (50 × número de consultas) juzgada por A sin valores faltantes.\n- [ ] Todos los valores pertenecen al conjunto `{0, 1, 2}` y están listos para reconciliación.\n\n## Dependencias\n- `ir-queries-design`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§14)\n- Archivos: `data/gold_standard/queries.csv`, `data/gold_standard/`"
-    },
-    {
-      "key": "qrels-judge-b",
-      "title": "Juicios de relevancia graduada (50 libros × consultas) — Integrante B",
-      "milestone": "it4",
-      "assignee": "Almejandro04",
-      "reviewer": "Vladimirjon",
-      "labels": [
-        "type:data",
-        "module:M8"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "ir-queries-design"
-      ],
-      "requirements": [
-        "R80"
-      ],
-      "body": "## Contexto\nJuicio independiente del Integrante B sobre los 50 libros para cada consulta de `queries.csv` en escala graduada 0/1/2 (§14).\n\n## Alcance\n- Evaluar los 50 libros de `sample_50.csv` para todas las consultas en escala 0/1/2 según los criterios acordados.\n- Guardar los juicios individuales de B de forma independiente a los de A.\n\n## Terminado cuando\n- [ ] Matriz completa (50 × número de consultas) juzgada por B sin valores faltantes.\n- [ ] Todos los valores pertenecen al conjunto `{0, 1, 2}` y están listos para reconciliación.\n\n## Dependencias\n- `ir-queries-design`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§14)\n- Archivos: `data/gold_standard/queries.csv`, `data/gold_standard/`"
-    },
-    {
-      "key": "qrels-reconcile-freeze",
-      "title": "Reconciliación de desacuerdos y congelado de qrels_50.csv",
-      "milestone": "it4",
-      "assignee": "Almejandro04",
-      "reviewer": "Vladimirjon",
-      "labels": [
-        "type:data",
-        "module:M8"
-      ],
-      "points": 2,
-      "blocked_by": [
-        "qrels-judge-a",
-        "qrels-judge-b"
-      ],
-      "requirements": [
-        "R80"
-      ],
-      "body": "## Contexto\nConsolidar los juicios independientes de A y B, resolver desacuerdos y congelar `qrels_50.csv` antes de evaluar los rankings de M7.\n\n## Alcance\n- Comparar juicios de A y B, calcular acuerdo inicial y resolver cada desacuerdo documentando el criterio aplicado.\n- Generar y congelar `data/gold_standard/qrels_50.csv` con columnas `query_id,doc_id,relevance`.\n\n## Terminado cuando\n- [ ] `data/gold_standard/qrels_50.csv` cubre exactamente `|queries| × 50` pares sin duplicados ni nulos.\n- [ ] Desacuerdos y su resolución quedan documentados y aprobados en PR por ambos integrantes.\n\n## Dependencias\n- `qrels-judge-a`\n- `qrels-judge-b`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§14)\n- Archivos: `data/gold_standard/qrels_50.csv`"
+      "issue": 22
     },
     {
       "key": "m7-retrieval-impl",
@@ -770,43 +530,32 @@
         "type:impl",
         "module:M7"
       ],
-      "points": 5,
+      "points": 8,
       "blocked_by": [
-        "data-contracts-dict"
+        "m6-corpus-impl"
       ],
       "requirements": [
+        "R13",
+        "R15",
         "R17",
+        "R18",
+        "R30",
         "R74",
         "R75",
         "R76",
-        "R77"
+        "R77",
+        "R78",
+        "R85"
       ],
-      "body": "## Contexto\nMódulo M7 (Desarrollador A: `Vladimirjon`, Revisor B: `Almejandro04`). Construir pipelines reproducibles de BM25 y Dense Retrieval para medir el impacto de las representaciones A, B y C.\n\n## Alcance\n- Redactar `docs/specifications/M7_retrieval.md` siguiendo la plantilla.\n- Implementar `src/books_scraping_ri/retrieval.py`:\n  - BM25 con tokenización, normalización y parámetros idénticos entre corpus (estadísticas calculadas por índice).\n  - Dense Retrieval con un único modelo de embeddings documentado (manejo de textos largos, normalización L2 y similitud coseno exacta o índice fijo documentado).\n  - Recuperación top-10 con desempate determinista (p. ej. por `doc_id` ascendente) exportando `query_id,doc_id,rank,score,corpus,model`.\n- Ejecutar experimento principal: BM25 y Dense Retrieval sobre A50, B50 y C50; experimento complementario obligatorio: BM25 sobre A y B del catálogo completo.\n- Añadir pruebas unitarias propias offline (con encoder determinista simulado para pruebas de Dense Retrieval en CI).\n\n## Terminado cuando\n- [ ] `docs/specifications/M7_retrieval.md` creada y enlazada antes de implementar.\n- [ ] Rankings reproducibles generados para BM25 (A50, B50, C50, A_full, B_full) y Dense (A50, B50, C50).\n- [ ] Formato exacto `query_id,doc_id,rank,score,corpus,model` y desempate determinista verificados.\n- [ ] Pruebas propias y `ruff` pasan en CI sin descargar modelos pesados.\n- [ ] PR abierto en rama `feature/<issue>-retrieval`.\n\n## Dependencias\n- `data-contracts-dict`\n- `m6-corpus-review`\n- `ir-queries-design`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§4, §13)\n- Archivos: `docs/specifications/M7_retrieval.md`, `src/books_scraping_ri/retrieval.py`\n\n> Dependencia blanda: se puede desarrollar y probar con fixtures y el contrato de `data-contracts-dict`; la corrida final con datos reales requiere `m6-corpus-review` e `ir-queries-design`."
-    },
-    {
-      "key": "m7-retrieval-review",
-      "title": "M7: revisión y pruebas independientes del motor de búsqueda",
-      "milestone": "it4",
-      "assignee": "Almejandro04",
-      "reviewer": null,
-      "labels": [
-        "type:review",
-        "module:M7"
+      "body": "## Contexto\nMódulo M7 (Desarrollador A, Revisor B). Rankings reproducibles para medir el efecto de las representaciones A, B y C.\n\n## Alcance\n- `docs/specifications/M7_retrieval.md` y `src/books_scraping_ri/retrieval.py`.\n- BM25 con la misma tokenización y parámetros en todos los corpus, y estadísticas por índice.\n- Dense Retrieval con un modelo fijo de `sentence-transformers` documentado, tratamiento de textos largos, similitud coseno y desempate `(-score, doc_id)`.\n- Top 10 por consulta en 8 rankings: BM25 y Dense sobre A50, B50 y C50, y BM25 sobre A y B completos (`docs/data_dictionary.md` §7).\n\n## Fuera de alcance\nMétricas (M8) y cambiar `queries.csv` tras ver resultados.\n\n## Terminado cuando\n- [ ] Especificación subida en el commit 1 y enlazada aquí antes del código.\n- [ ] Los 8 `data/processed/rankings_<model>_<corpus>.csv` con `query_id,doc_id,rank,score,corpus,model`, generados sobre `queries.csv` ya congelado.\n- [ ] `tests/test_reviewer_m7.py` de B cubre sin red ni descarga de modelos: colección pequeña con resultado conocido, consulta sin coincidencias, empates, alineación de `doc_id`, documentos vacíos y reproducibilidad.\n- [ ] CI verde, aprobación argumentada de B y fila M7 en `docs/review_log.md`.\n\n## Dependencias\n- Desarrollo con fixtures desde ya; rankings reales tras #22 y el PR 1 de #30.\n\n## Cómo se revisa\n1 PR `Closes #28` de A, aprobado por B.\n- Commit 1 de la rama: solo la especificación, enlazada en este issue antes de escribir código.\n- El revisor entrega sus pruebas independientes en un PR hacia la rama del módulo. **Solo el dueño de la rama lo fusiona**; así su último push mantiene válida la aprobación de `main`.\n\n## Referencias\n`docs/enunciado.md` §13 · `docs/data_dictionary.md` §7\n\n---\n**Responsable:** `Vladimirjon` · **Revisor:** `Almejandro04` · **Clave:** #28 · **Absorbe:** #28, #29 · **Requisitos:** R13, R15, R17, R18, R30, R74–R78, R85 (ver `REQUISITOS.md`)",
+      "absorbs": [
+        "m7-retrieval-review"
       ],
-      "points": 3,
-      "blocked_by": [
-        "m7-retrieval-impl"
-      ],
-      "requirements": [
-        "R15",
-        "R18",
-        "R78"
-      ],
-      "body": "## Contexto\nRevisión cruzada obligatoria de M7 por Integrante B (`Almejandro04`).\n\n## Alcance\n- Revisar diff contra `docs/specifications/M7_retrieval.md` verificando consistencia de parámetros BM25 y configuración fija de embeddings.\n- Aportar pruebas independientes offline para los 6 escenarios obligatorios de §13: colección pequeña con resultados conocidos, consulta sin coincidencias, empates, alineación de identificadores, documentos vacíos y reproducibilidad de rankings.\n- Emitir decisión argumentada en PR y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Los 6 casos independientes de §13 pasan en `pytest` offline.\n- [ ] Revisión formal en PR y `docs/review_log.md` actualizado.\n\n## Dependencias\n- `m7-retrieval-impl`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §13, §15)\n- Archivos: `docs/specifications/M7_retrieval.md`, `src/books_scraping_ri/retrieval.py`, `docs/review_log.md`"
+      "issue": 28
     },
     {
       "key": "m8-evaluation-impl",
-      "title": "M8: especificación e implementación de evaluación RI (Precision@5 y NDCG@10)",
+      "title": "Consultas, qrels graduados y M8: evaluación RI (Precision@5 y NDCG@10)",
       "milestone": "it4",
       "assignee": "Almejandro04",
       "reviewer": "Vladimirjon",
@@ -814,147 +563,203 @@
         "type:spec",
         "type:impl",
         "type:eval",
-        "module:M8"
+        "module:M8",
+        "type:data"
       ],
-      "points": 5,
+      "points": 18,
       "blocked_by": [
-        "data-contracts-dict"
+        "m5-validation-impl",
+        "m7-retrieval-impl"
       ],
       "requirements": [
+        "R13",
+        "R15",
         "R17",
+        "R18",
         "R19",
+        "R30",
+        "R79",
+        "R80",
         "R81",
         "R82",
-        "R83"
+        "R83",
+        "R85"
       ],
-      "body": "## Contexto\nMódulo M8 (Desarrollador B: `Almejandro04`, Revisor A: `Vladimirjon`). Evaluar todos los rankings de M7 usando los mismos `qrels_50.csv` con Precision@5 y NDCG@10.\n\n## Alcance\n- Redactar `docs/specifications/M8_evaluation.md` siguiendo la plantilla.\n- Implementar `src/books_scraping_ri/evaluation.py`:\n  - `Precision@5` considerando relevante cualquier documento con grado 1 o 2.\n  - `NDCG@10` con ganancia $2^{rel}-1$ y descuento $\\log_2(i+1)$.\n  - Reporte por consulta y media macro para cada combinación `(corpus, model)`.\n- Incluir pruebas unitarias que validen ambas fórmulas contra ejemplos pequeños calculados a mano (incluyendo casos con IDCG=0 y rankings con menos de k resultados).\n\n## Terminado cuando\n- [ ] `docs/specifications/M8_evaluation.md` creada y enlazada antes de implementar.\n- [ ] Métricas por consulta y media macro generadas usando exactamente los mismos `qrels_50.csv` para todos los sistemas.\n- [ ] Pruebas unitarias con ejemplos calculados a mano pasan en `pytest` offline.\n- [ ] PR abierto en rama `feature/<issue>-evaluation`.\n\n## Dependencias\n- `qrels-reconcile-freeze`\n- `m7-retrieval-review`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§4, §14)\n- Archivos: `docs/specifications/M8_evaluation.md`, `src/books_scraping_ri/evaluation.py`\n\n> Dependencia blanda: se puede desarrollar y probar con fixtures y el contrato de `data-contracts-dict`; la corrida final con datos reales requiere `qrels-reconcile-freeze` y `m7-retrieval-review`."
-    },
-    {
-      "key": "m8-evaluation-review",
-      "title": "M8: revisión y pruebas independientes de evaluación RI",
-      "milestone": "it4",
-      "assignee": "Vladimirjon",
-      "reviewer": null,
-      "labels": [
-        "type:review",
-        "type:eval",
-        "module:M8"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "m8-evaluation-impl"
-      ],
-      "requirements": [
-        "R15",
-        "R18",
-        "R83"
-      ],
-      "body": "## Contexto\nRevisión cruzada obligatoria de M8 por Integrante A (`Vladimirjon`).\n\n## Alcance\n- Verificar las fórmulas de Precision@5 (relevancia binaria ≥ 1) y NDCG@10 ($2^{rel}-1$ / $\\log_2(i+1)$) y la consistencia de qrels entre sistemas.\n- Aportar pruebas independientes con nuevos ejemplos calculados a mano (ranking perfecto, invertido, sin relevantes, longitud < 10 y media macro).\n- Emitir decisión argumentada en PR y actualizar `docs/review_log.md`.\n\n## Terminado cuando\n- [ ] Pruebas independientes con cálculos manuales verificados pasan en `pytest` offline.\n- [ ] Revisión formal en PR y `docs/review_log.md` actualizado.\n\n## Dependencias\n- `m8-evaluation-impl`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§3, §4, §14, §15)\n- Archivos: `docs/specifications/M8_evaluation.md`, `src/books_scraping_ri/evaluation.py`, `docs/review_log.md`"
-    },
-    {
-      "key": "integration-e2e-test",
-      "title": "Prueba de integración local extremo a extremo (manifiesto → ranking y métricas)",
-      "milestone": "it4",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
-        "type:impl",
-        "type:infra"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "m7-retrieval-review",
+      "body": "## Contexto\nMódulo M8 (Desarrollador B, Revisor A) con su protocolo humano. Según `docs/enunciado.md` §14, las consultas las define B y se formulan después de conocer las temáticas, pero **antes** de examinar rankings; por eso se congelan en `main` antes de los rankings reales de M7.\n\n## Alcance\n**PR 1, datos humanos (A y B):**\n- `data/gold_standard/queries.csv`: al menos 5 necesidades de información en inglés con su intención y criterios 0/1/2, sin títulos exactos, temas inexistentes, precio ni valoración.\n- Juicio independiente de A y de B sobre los 50 × 5 = 250 pares, registro de acuerdo inicial, resolución de desacuerdos y `data/gold_standard/qrels_50.csv`.\n\n**PR 2, módulo M8 (B):**\n- `docs/specifications/M8_evaluation.md` y `src/books_scraping_ri/evaluation.py`: Precision@5 (relevante si `relevance >= 1`) y NDCG@10 con ganancia `2^rel − 1` y descuento `log2(i + 1)`, por consulta y media macro, con los mismos qrels para todos los sistemas. En A y B completos se reporta la cobertura juzgada del top 10.\n\n## Fuera de alcance\nReformular consultas o cambiar qrels tras ver rankings; juzgar el catálogo completo.\n\n## Terminado cuando\n- [ ] **PR 1 (`Refs #30`):** `queries.csv` y `qrels_50.csv` (consultas × 50 filas, sin nulos ni duplicados) con registro de acuerdo y desacuerdos, fusionados en `main` antes del PR de rankings de #28.\n- [ ] **PR 2:** especificación subida en el commit 1 y enlazada aquí antes del código.\n- [ ] **PR 2:** Precision@5 y NDCG@10 por consulta y media macro sobre todos los rankings de M7.\n- [ ] **PR 2:** pruebas de B y `tests/test_reviewer_m8.py` de A comparan ambas fórmulas con cálculos a mano, incluidos IDCG = 0, menos de 10 resultados y rankings perfecto e invertido; fila M8 en `docs/review_log.md`.\n\n## Dependencias\n- PR 1: tras el PR 1 de #20, cuando ambos ya conocen las 50 fichas.\n- PR 2: código con fixtures desde ya; corrida final tras PR 1 y #28.\n\n## Cómo se revisa\n2 PRs. **PR 1 (`Refs #30`):** B abre la rama con las consultas, sus juicios y la reconciliación; A envía sus juicios a esa rama y B lo fusiona; A aprueba en `main`. **PR 2 (`Closes #30`):** solo código de B, aprobado por A.\n- Commit 1 de la rama: solo la especificación, enlazada en este issue antes de escribir código.\n- El revisor entrega sus pruebas independientes en un PR hacia la rama del módulo. **Solo el dueño de la rama lo fusiona**; así su último push mantiene válida la aprobación de `main`.\n\n## Referencias\n`docs/enunciado.md` §14 · `docs/data_dictionary.md` §5 y §7\n\n---\n**Responsable:** `Almejandro04` · **Revisor:** `Vladimirjon` · **Clave:** #30 · **Absorbe:** #24, #25, #26, #27, #30, #31 · **Requisitos:** R13, R15, R17, R18, R19, R30, R79–R83, R85 (ver `REQUISITOS.md`)",
+      "absorbs": [
+        "ir-queries-design",
+        "qrels-judge-a",
+        "qrels-judge-b",
+        "qrels-reconcile-freeze",
         "m8-evaluation-review"
       ],
-      "requirements": [
-        "R86"
-      ],
-      "body": "## Contexto\nLa sección 15 del enunciado exige una prueba de integración automatizada sobre una colección local pequeña desde el manifiesto hasta el ranking sin acceso a Internet.\n\n## Alcance\n- Crear `tests/test_integration_pipeline.py` usando un conjunto pequeño de fixtures HTML locales y respuestas LLM/embeddings simuladas.\n- Encadenar los módulos reales desde manifiesto `urls.csv` y HTML locales → M3/M4 → M5 → M6 (A/B/C) → M7 (rankings reproducibles) → M8 (Precision@5 y NDCG@10).\n- Confirmar ejecución rápida y determinista en CI (Windows y Ubuntu).\n\n## Terminado cuando\n- [ ] `tests/test_integration_pipeline.py` ejecuta de punta a punta sin red ni modelo real y pasa en CI.\n- [ ] Valida alineación de `doc_id`, contratos entre etapas y reproducibilidad de métricas.\n- [ ] Revisado y aprobado por el compañero en PR.\n\n## Dependencias\n- `m7-retrieval-review`\n- `m8-evaluation-review`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§15)\n- Archivos: `tests/`, `src/books_scraping_ri/`"
-    },
-    {
-      "key": "review-log-maintenance",
-      "title": "Consolidación y auditoría de docs/review_log.md (PRs, pruebas y uso de IA)",
-      "milestone": "delivery",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
-        "type:docs",
-        "type:chore"
-      ],
-      "points": 2,
-      "blocked_by": [
-        "m8-evaluation-review"
-      ],
-      "requirements": [
-        "R10",
-        "R14",
-        "R16",
-        "R20",
-        "R87"
-      ],
-      "body": "## Contexto\nMantener y auditar el registro completo de revisiones, pruebas independientes, contribuciones individuales y uso de IA exigido en §4, §15 y §16.\n\n## Alcance\n- Verificar que los 8 módulos (M1–M8) tengan en `docs/review_log.md` enlaces válidos a Issue, PR aprobado, revisión argumentada, suite de pruebas independientes, commit integrado en `main` y responsable.\n- Verificar cumplimiento 4/4 (desarrollo y revisión) y cero autoaprobaciones.\n- Auditar el registro de uso de IA (prompts, sugerencias aceptadas/rechazadas, errores detectados y evidencia de verificación) asegurando ausencia de secretos y conversaciones completas innecesarias.\n\n## Terminado cuando\n- [ ] Tabla completa de M1–M8 con ≥ 8 Issues, ≥ 8 PRs revisados y ≥ 8 suites independientes trazables.\n- [ ] Registro de uso de IA y contribuciones individuales completo y libre de secretos.\n- [ ] Revisado y aprobado por ambos integrantes.\n\n## Dependencias\n- `m8-evaluation-review`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§2, §3, §4, §15, §16)\n- Archivos: `docs/review_log.md`"
+      "issue": 30
     },
     {
       "key": "notebook-experiments",
-      "title": "Ensamblaje y ejecución reproducible de notebooks/experiments.ipynb",
+      "title": "Integración E2E, notebook, conclusiones y entrega final",
       "milestone": "delivery",
       "assignee": "Vladimirjon",
       "reviewer": "Almejandro04",
       "labels": [
         "type:eval",
-        "type:docs"
-      ],
-      "points": 5,
-      "blocked_by": [
-        "m5-validation-review",
-        "m8-evaluation-review",
-        "integration-e2e-test"
-      ],
-      "requirements": [
-        "R89"
-      ],
-      "body": "## Contexto\nEntregar un notebook ejecutable que integre todos los experimentos y visualizaciones invocando los módulos del repositorio sin duplicar su implementación (§16).\n\n## Alcance\n- Construir `notebooks/experiments.ipynb` importando `books_scraping_ri.*` para cargar/procesar cobertura (M1–M2), comparación clásico vs. LLM y robustez (M3–M5), estadísticas de corpus A/B/C (M6) y evaluación RI (M7–M8).\n- Incluir tablas comparativas, gráficos (exactitud vs. latencia, ΔAccuracy, distribución de longitudes, Precision@5 y NDCG@10 por consulta y macro) y análisis de errores.\n- Ejecutar el notebook de principio a fin en un kernel limpio para verificar reproducibilidad.\n\n## Terminado cuando\n- [ ] `notebooks/experiments.ipynb` se ejecuta sin errores de celda 1 a la última en kernel limpio.\n- [ ] Invoca módulos de `src/books_scraping_ri/` sin duplicar su lógica.\n- [ ] Todas las tablas y gráficos corresponden a datos reales del repositorio.\n- [ ] Revisado y aprobado por el compañero en PR.\n\n## Dependencias\n- `m5-validation-review`\n- `m8-evaluation-review`\n- `integration-e2e-test`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§11, §12, §13, §14, §16)\n- Archivos: `notebooks/experiments.ipynb`, `src/books_scraping_ri/`"
-    },
-    {
-      "key": "report-conclusions",
-      "title": "Redacción del informe de análisis de errores y conclusiones requeridas",
-      "milestone": "delivery",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
         "type:docs",
-        "type:eval"
-      ],
-      "points": 3,
-      "blocked_by": [
-        "notebook-experiments"
-      ],
-      "requirements": [
-        "R90",
-        "R91"
-      ],
-      "body": "## Contexto\nLa sección 16 exige responder cinco conclusiones concretas respaldadas únicamente por resultados experimentales reales y evidencia verificable.\n\n## Alcance\n- Responder en `notebooks/experiments.ipynb` (y enlazar desde `README.md`) las cinco preguntas obligatorias:\n  1. ¿Qué se ganó y qué se perdió al extraer selectivamente?\n  2. ¿En qué condiciones conviene un LLM frente a reglas?\n  3. ¿Cómo afectó la representación al ranking?\n  4. ¿Qué errores descubrió la revisión humana que las pruebas iniciales no detectaron?\n  5. ¿Qué limitaciones tiene su experimento?\n- Verificar honestidad técnica: ningún resultado ficticio; cualquier falla o recurso no disponible documentado con su evidencia e impacto.\n- Justificar cualquier dependencia añadida respecto al núcleo inicial.\n\n## Terminado cuando\n- [ ] Las 5 conclusiones obligatorias están respondidas con cifras y ejemplos trazables a ejecuciones reales.\n- [ ] No existen resultados ficticios ni afirmaciones sin respaldo experimental.\n- [ ] Revisado y aprobado por el compañero en PR.\n\n## Dependencias\n- `notebook-experiments`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§16)\n- Archivos: `notebooks/experiments.ipynb`, `docs/review_log.md`"
-    },
-    {
-      "key": "final-delivery-release",
-      "title": "Empaquetado de entrega final (verificación de main, etiqueta/hash y copia de datos)",
-      "milestone": "delivery",
-      "assignee": "Vladimirjon",
-      "reviewer": "Almejandro04",
-      "labels": [
+        "type:impl",
         "type:chore"
       ],
-      "points": 2,
+      "points": 15,
       "blocked_by": [
-        "report-conclusions",
-        "review-log-maintenance"
+        "m5-validation-impl",
+        "m6-corpus-impl",
+        "m7-retrieval-impl",
+        "m8-evaluation-impl"
       ],
       "requirements": [
+        "R1",
+        "R4",
+        "R6",
+        "R10",
         "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R16",
+        "R20",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "R31",
+        "R32",
+        "R84",
+        "R85",
+        "R86",
+        "R87",
+        "R88",
+        "R89",
+        "R90",
         "R91",
         "R92"
       ],
-      "body": "## Contexto\nCerrar el proyecto verificando que `main` cumple todos los entregables de §16 y preparar el enlace, hash/etiqueta de entrega y copia de datos según indicaciones del profesor.\n\n## Alcance\n- Auditar `REQUISITOS.md` confirmando estado y evidencia para `R1`–`R92`.\n- Verificar en clon limpio que `uv sync --frozen`, `ruff`, `pytest` y la reproducción documentada en `README.md` funcionan.\n- Confirmar presencia de los 7 bloques de entregables de §16 (README y pines, docs/8 specs/8 PRs, HTML/manifiesto/log, CSVs/evidencias/gold/variantes, corpus/queries/qrels/rankings/métricas, `experiments.ipynb`, `review_log.md`).\n- Registrar el hash final de `main` (o etiqueta de entrega) y preparar el paquete/captura de datos solicitado en clase.\n\n## Terminado cuando\n- [ ] Todos los requisitos de `REQUISITOS.md` tienen estado y evidencia verificable.\n- [ ] CI en verde sobre el commit final de `main` y cero archivos temporales o secretos en el repo.\n- [ ] Enlace al repositorio, hash/etiqueta final y copia de datos verificados por ambos integrantes.\n\n## Dependencias\n- `report-conclusions`\n- `review-log-maintenance`\n\n## Referencias\n- Enunciado: `docs/enunciado.md` (§16, §17)\n- Archivos: `REQUISITOS.md`, `README.md`, `STATE.md`"
+      "body": "## Contexto\nCierre verificable del proyecto (Desarrollador A, Revisor B): prueba de extremo a extremo, notebook con las conclusiones, auditoría del registro y de los requisitos, y paquete de entrega.\n\n## Alcance\n- `tests/test_integration_pipeline.py`: flujo local sin red desde manifiesto y HTML de prueba hasta rankings y métricas, con LLM y embeddings simulados.\n- `notebooks/experiments.ipynb`: invoca `books_scraping_ri` sin duplicar su lógica, corre en kernel limpio y reúne tablas, gráficos, análisis de errores y las 5 conclusiones de §16.\n- `README.md` con los comandos de reproducción verificados.\n- Cierre de `docs/review_log.md` (filas M1 a M8, uso de IA, contribuciones individuales) y de `REQUISITOS.md` (R1 a R92 con estado y evidencia).\n- Hash o etiqueta final y copia de datos según las indicaciones del profesor.\n\n## Fuera de alcance\nNuevas descargas del sitio y cambios en M1 a M8 que no respondan a un fallo real encontrado aquí.\n\n## Terminado cuando\n- [ ] `tests/test_integration_pipeline.py` recorre manifiesto → extracción → validación → corpus → rankings → métricas sin red y pasa en CI (Ubuntu y Windows).\n- [ ] `notebooks/experiments.ipynb` corre de principio a fin en kernel limpio con datos reales y responde con evidencia las 5 preguntas de §16.\n- [ ] `docs/review_log.md` enlaza los 8 issues de módulo, los 8 PRs de implementación aprobados, las 8 suites independientes y el registro de IA, sin secretos.\n- [ ] `REQUISITOS.md` con los 92 requisitos y su evidencia; `README.md` reproduce todo desde un clon limpio.\n- [ ] PR aprobado por B e integrado en `main`; hash o etiqueta y copia de datos registrados.\n\n## Dependencias\n- #20, #22, #28 y #30. La prueba de integración puede empezar cuando existan las interfaces de M7 y M8.\n\n## Cómo se revisa\n1 PR `Closes #34` de A, aprobado por B tras correr `pytest` y el notebook en un clon limpio.\n\n## Referencias\n`docs/enunciado.md` §15 y §16\n\n---\n**Responsable:** `Vladimirjon` · **Revisor:** `Almejandro04` · **Clave:** #34 · **Absorbe:** #32, #33, #34, #35, #36 · **Requisitos:** R1, R4, R6, R10–R14, R16, R20, R23–R32, R84–R92 (ver `REQUISITOS.md`)",
+      "absorbs": [
+        "integration-e2e-test",
+        "review-log-maintenance",
+        "report-conclusions",
+        "final-delivery-release"
+      ],
+      "issue": 34
+    }
+  ],
+  "absorbed": [
+    {
+      "key": "m2-downloader-review",
+      "issue": 9,
+      "into": 8
+    },
+    {
+      "key": "sample-50-selection",
+      "issue": 10,
+      "into": 8
+    },
+    {
+      "key": "gold-annotate-a",
+      "issue": 11,
+      "into": 20
+    },
+    {
+      "key": "gold-annotate-b",
+      "issue": 12,
+      "into": 20
+    },
+    {
+      "key": "gold-verify-freeze",
+      "issue": 13,
+      "into": 20
+    },
+    {
+      "key": "eval-comparison-rules",
+      "issue": 14,
+      "into": 20
+    },
+    {
+      "key": "m3-classical-review",
+      "issue": 16,
+      "into": 15
+    },
+    {
+      "key": "m4-llm-review",
+      "issue": 18,
+      "into": 17
+    },
+    {
+      "key": "robustness-variants",
+      "issue": 19,
+      "into": 20
+    },
+    {
+      "key": "m5-validation-review",
+      "issue": 21,
+      "into": 20
+    },
+    {
+      "key": "m6-corpus-review",
+      "issue": 23,
+      "into": 22
+    },
+    {
+      "key": "ir-queries-design",
+      "issue": 24,
+      "into": 30
+    },
+    {
+      "key": "qrels-judge-a",
+      "issue": 25,
+      "into": 30
+    },
+    {
+      "key": "qrels-judge-b",
+      "issue": 26,
+      "into": 30
+    },
+    {
+      "key": "qrels-reconcile-freeze",
+      "issue": 27,
+      "into": 30
+    },
+    {
+      "key": "m7-retrieval-review",
+      "issue": 29,
+      "into": 28
+    },
+    {
+      "key": "m8-evaluation-review",
+      "issue": 31,
+      "into": 30
+    },
+    {
+      "key": "integration-e2e-test",
+      "issue": 32,
+      "into": 34
+    },
+    {
+      "key": "review-log-maintenance",
+      "issue": 33,
+      "into": 34
+    },
+    {
+      "key": "report-conclusions",
+      "issue": 35,
+      "into": 34
+    },
+    {
+      "key": "final-delivery-release",
+      "issue": 36,
+      "into": 34
     }
   ]
 }
