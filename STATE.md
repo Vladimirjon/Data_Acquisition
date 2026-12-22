@@ -11,7 +11,7 @@
   - M1 (#6, #7): `urls.csv` con 1000 fichas, `fetcher.py` (CP-1) y pruebas independientes de Jorge.
   - M2 (#8): 1000 HTML verificados, `crawl_log.csv` y `sample_50.csv` con la semilla `20261220`.
 - **Falta, en orden:**
-  - M3 (#15, Johann): pruebas independientes y aprobación de Jorge. El extractor está congelado: no cambiar selectores por lo observado en la muestra.
+  - M3 (#15, Johann): aprobación de Jorge en el PR #52; sus pruebas ya están integradas. El extractor está congelado: no cambiar selectores por lo observado en la muestra.
   - M4 (#17), gold standard y M5 (#20), M6 (#22), M7 (#28), consultas, qrels y M8 (#30), entrega (#34).
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**
