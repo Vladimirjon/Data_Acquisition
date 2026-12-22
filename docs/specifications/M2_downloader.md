@@ -5,7 +5,7 @@
 - **Responsable (desarrollador):** B (`Almejandro04`)
 - **Revisor:** A (`Vladimirjon`)
 - **Requisitos cubiertos:** R1, R2, R7, R8, R13, R15, R17, R18, R30, R33–R41, R49 y R85 de [REQUISITOS.md](../../REQUISITOS.md).
-- **Estado:** borrador para revisión. Semilla propuesta: `20261220`, pendiente de acuerdo entre A y B.
+- **Estado:** para revisión. Semilla fija `20261220` y regla v1 [acordadas en #8](https://github.com/Vladimirjon/Data_Acquisition/issues/8#issuecomment-7935131588).
 
 ## 1. Propósito
 
@@ -54,10 +54,10 @@ build_sample(project_root: Path, *, seed: int) -> list[SampleRow]
 - **Cobertura:** con tres URLs únicas, dos capturas verificadas y una ficha con 404 sin respaldo, la cobertura es 2/3 y queda una pendiente. Si esa ficha conserva una captura anterior verificable pese al 404, quedan 3/3 y ninguna pendiente.
 - **Log:** timeout seguido de descarga guardada → `timeout, ok`. HTTP 429 recuperado tras la espera → `blocked, ok`. HTTP 200 con fallo de escritura → una fila `write_error`, no una `ok` adicional.
 
-### Regla de selección propuesta (versión `v1`)
+### Regla de selección (versión `v1`)
 
 1. Usar solo capturas vigentes, ordenadas por `doc_id`. Leer del HTML local la categoría del enlace `ul.breadcrumb li:nth-of-type(3) a` solo si respeta la estructura `Home > Books > categoría > título`. Normalizar espacios y comparar sin distinguir mayúsculas. Un enlace ausente o vacío no cuenta como categoría conocida. Para la reserva «sin descripción», exigir ausencia de `#product_description` en una ficha válida. Si el encabezado existe pero su párrafo no se puede leer, no inferir ausencia. Estos criterios se apoyan en los [selectores observados del diccionario](../data_dictionary.md#L293-L304) y no dependen de M3/M4.
-2. Barajar la lista ordenada con un generador local `random.Random(seed)`. Reservar la primera ficha sin descripción en el orden barajado y contabilizar su categoría si es conocida. Recorrer el resto, tomando la primera ficha por categoría conocida aún no representada hasta llegar a 50; después completar con las no seleccionadas, en el mismo orden barajado. Validar 50 IDs únicos, al menos dos categorías y la ficha reservada.
+2. Barajar la lista ordenada con un generador local `random.Random(seed)`. Reservar la primera ficha sin descripción en el orden barajado y contabilizar su categoría si es conocida. Recorrer el resto, tomando la primera ficha por categoría conocida aún no representada hasta representar 25 categorías distintas, incluida la de la ficha reservada si es conocida, o agotar las categorías conocidas. Después completar hasta 50 fichas con las no seleccionadas, en el mismo orden barajado y sin filtrar por categoría. En el universo oficial, esto reserva 25 plazas para categorías distintas y deja 25 para el relleno; el resultado final puede incluir más de 25 categorías. Validar 50 IDs únicos, al menos dos categorías y la ficha reservada.
 3. Asignar A a las primeras 25 fichas seleccionadas y B a las 25 siguientes, **antes** de ordenar por `doc_id`. La operación explícita de congelación verifica los 50 registros y persiste el CSV de tres columnas con temporal y reemplazo atómico. En caso de fallo no sustituye la muestra anterior.
 4. Documentar en la especificación final y en la evidencia del PR la semilla acordada, versión exacta de Python, versión de la regla y huella del universo. La huella es el SHA-256 de un listado CSV UTF-8/LF ordenado por `doc_id`, con encabezado `doc_id,source_url,sha256` y una fila por captura vigente. Enlazar en el PR el commit inmutable que contiene el manifiesto, el log y los HTML utilizados. A verificará esa huella y regenerará la muestra para comparar el **CSV completo byte a byte**, incluidas las asignaciones.
 
@@ -79,7 +79,7 @@ build_sample(project_root: Path, *, seed: int) -> list[SampleRow]
 - Una sola fila `ok` verificable permite reutilizar sin solicitar la ficha.
 - Historial con `ok`, `skipped_existing` y fallos: no usar filas históricas como sustituto de la última candidata. Un log corrupto detiene la corrida antes de la red.
 - Hash o tamaño distinto: nueva descarga; fallo posterior con archivo intacto: la captura válida se conserva.
-- Muestra reproducible aunque cambie el orden de entrada, con 50 IDs, categorías variadas y balance A/B. Universo insuficiente: diagnóstico y ningún CSV parcial.
+- Muestra reproducible aunque cambie el orden de entrada, con 50 IDs, tope de 25 categorías en la pasada de diversidad, relleno sin filtro y balance A/B. Universo insuficiente: diagnóstico y ningún CSV parcial.
 
 ### Pruebas independientes previstas para el revisor
 
