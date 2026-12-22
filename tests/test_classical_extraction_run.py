@@ -128,6 +128,27 @@ def test_missing_and_altered_captures_are_reported(tmp_path, project, capsys):
     ]
 
 
+@pytest.mark.parametrize("prefix", [b"!", b"!!"], ids=["same-size", "different-size"])
+def test_capture_changed_after_loading_is_reported(tmp_path, project, monkeypatch, prefix):
+    manifest, _ = project
+    altered = manifest[0]["doc_id"]
+    load_current_captures = downloader.load_current_captures
+
+    def load_then_alter(root):
+        captures = load_current_captures(root)
+        path = capture_path(root, altered)
+        content = path.read_bytes()
+        path.write_bytes(prefix + content[1:])
+        return captures
+
+    monkeypatch.setattr(downloader, "load_current_captures", load_then_alter)
+    assert classical_scraper.extract_all(tmp_path) == 0
+    assert [row["doc_id"] for row in read_csv(tmp_path / OUTPUT)] == [
+        entry["doc_id"] for entry in manifest[1:]
+    ]
+    assert report(tmp_path)["missing_captures"] == [altered]
+
+
 def test_duplicate_upc_keeps_rows_and_ignores_empty_upcs(tmp_path, project):
     manifest, log = project
     original = capture_path(tmp_path, manifest[0]["doc_id"]).read_bytes()

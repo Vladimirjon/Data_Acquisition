@@ -231,6 +231,8 @@ def _extract_rows(
             content = path.read_bytes()
         except FileNotFoundError:
             continue
+        if len(content) != capture.size or downloader._digest(content) != capture.sha256:
+            continue
         values, errors = extract_book(content, capture.source_url)
         rows.append(
             dict(
