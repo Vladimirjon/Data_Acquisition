@@ -63,4 +63,5 @@ jobs:
           enable-cache: true
 
       - name: Audit locked dependencies via OSV
-        run: uv audit --frozen
+        # Pillow (via matplotlib): no fixed release yet; the exception expires when one exists.
+        run: uv audit --frozen --ignore-until-fixed GHSA-rr9w-vmjp-9cg9

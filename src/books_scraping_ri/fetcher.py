@@ -178,7 +178,14 @@ class Fetcher:
             received = response
             _ = response.content  # read the body here so a truncated one keeps its HTTP status
         except RequestException as exc:
-            if is_timeout(exc):
+            if received is not None and (
+                received.status_code in BLOCKED_CODES
+                or received.headers.get("cf-mitigated", "").strip().lower() == "challenge"
+            ):
+                # A failed body read must not hide a denial already present in headers.
+                status = "blocked"
+                error = "rate_limited" if received.status_code == 429 else "blocked"
+            elif is_timeout(exc):
                 status = error = "timeout"
                 received = None
             else:
@@ -342,6 +349,10 @@ class Fetcher:
             if self.stop_cause is not None:
                 break
             rate_limited = attempt.error == "rate_limited"
+            if response is None and attempt.status == "blocked":
+                # With no readable response, stop rather than attempting recovery.
+                self.stop_cause = "blocked"
+                break
             if recovering_429 or (rate_limited and self.seen_429):
                 self.stop_cause = "repeated_429" if rate_limited else "failed_429_recovery"
                 break
@@ -350,7 +361,10 @@ class Fetcher:
             elif attempt.status == "blocked":
                 self.stop_cause = "blocked"
                 break
-            elif attempt.status != "timeout" and attempt.http_status not in RETRY_CODES:
+            elif attempt.status != "timeout" and (
+                # A truncated body is final even when its status code is retryable.
+                attempt.status != "http_error" or attempt.http_status not in RETRY_CODES
+            ):
                 break
             if retry == CRAWL_MAX_RETRIES_PER_URL:
                 if rate_limited:

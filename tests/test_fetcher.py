@@ -460,6 +460,20 @@ def test_retryable_http_codes(setup, code):
     assert clock.sleeps == [1, 2]
 
 
+@pytest.mark.parametrize("code", sorted(policy.RETRY_CODES))
+def test_truncated_server_error_is_not_retried(setup, code):
+    mock, clock, client = setup
+    robots_missing(mock)
+    headers = {"Content-Length": "1000", "Retry-After": "31"}
+    mock.get(ROOT, status=code, body=HTML, headers=headers)
+    result = client.fetch(ROOT)
+    assert [(a.status, a.http_status, a.final_url) for a in result.attempts] == [
+        ("invalid_html", code, ROOT)
+    ]
+    assert result.response is None
+    assert clock.sleeps == [1]
+
+
 @pytest.mark.parametrize("header", ["31", "5"])
 def test_429_after_internal_redirect(setup, header):
     mock, clock, client = setup
@@ -487,3 +501,25 @@ def test_truncated_content_length(setup):
     assert (attempt.status, attempt.error, attempt.http_status) == ("invalid_html",) * 2 + (200,)
     assert attempt.final_url == ROOT
     assert len(mock.calls) == 2
+
+
+@pytest.mark.parametrize(
+    ("code", "extra_headers", "error"),
+    [
+        (403, {}, "blocked"),
+        (429, {"Retry-After": "31"}, "rate_limited"),
+        (503, {"CF-Mitigated": "challenge"}, "blocked"),
+    ],
+)
+def test_unreadable_block_response_stops_even_when_headers_were_received(
+    setup, code, extra_headers, error
+):
+    mock, _, client = setup
+    robots_missing(mock)
+    mock.get(ROOT, body=HTML, status=code, headers={"Content-Length": "100", **extra_headers})
+    result = client.fetch(ROOT)
+    assert result.response is None and result.stop_cause == "blocked"
+    [attempt] = result.attempts
+    assert (attempt.status, attempt.http_status, attempt.error) == ("blocked", code, error)
+    assert client.fetch(PAGE).attempts == []
+    assert [call.request.url for call in mock.calls] == [policy.ROBOTS_URL, ROOT]
