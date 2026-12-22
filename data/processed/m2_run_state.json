@@ -1,0 +1,21 @@
+{
+  "state": "complete",
+  "stop_cause": null,
+  "started_at": "2026-12-21T23:35:18Z",
+  "previous_state": "incomplete",
+  "previous_stop_cause": "crawl_log_write_error",
+  "resume_reason": "local_failure_resolved",
+  "resume_decision": "confirmed",
+  "finished_at": "2026-12-21T23:53:55Z",
+  "robots_status": "not_found",
+  "summary": {
+    "unique_urls": 1000,
+    "valid_captures": 1000,
+    "manifest_difference": 0,
+    "pending": 0,
+    "coverage": 1.0,
+    "unattempted_pending": 0,
+    "attempted_pending": 0,
+    "stop_cause": null
+  }
+}
