@@ -50,17 +50,17 @@ Los selectores son los del [diccionario §8](../data_dictionary.md#8-selectores-
 | `book_id` | Texto del `td` de `UPC`, siempre cadena. Conserva los ceros iniciales. |
 | `title` | Texto del `h1` de `.product_main`. |
 | `category` | Tercer elemento del breadcrumb, solo si tiene cuatro niveles y el segundo es `Books`. `Default` es un valor válido. |
-| `description` | Párrafo inmediato a `#product_description`. |
-| `price` | Decimal no negativo con dos decimales. Admite comas de millares. Más de dos decimales es `invalid_value`; no se redondea. |
-| `currency` | `£` se convierte en `GBP`. Otro símbolo, o ninguno, deja `currency` vacía con `invalid_value` y conserva el precio. |
+| `description` | Párrafo inmediato a `#product_description`. Si falta ese `id` pero hay un `h2` con el texto `Product Description`, es un cambio de plantilla y no una ausencia: `missing_element`. |
+| `price` | Decimal no negativo, escrito siempre con dos decimales. Admite comas de millares y hasta dos decimales en el origen (`£20` da `20.00`). Un signo, una coma decimal, más de dos decimales o texto adicional es `invalid_value`; no se redondea ni se repara. |
+| `currency` | `£` se convierte en `GBP`. Otro símbolo monetario, o ninguno, deja `currency` vacía con `invalid_value` y conserva el precio. |
 | `rating` | Única clase entre `One` y `Five` del elemento `.star-rating`, convertida a 1–5. |
-| `available_stock` | Entero de `(<N> available)`. `In stock` u `Out of stock` sin cantidad quedan vacíos: no se deduce `0`. |
+| `available_stock` | Entero de `(<N> available)`. `In stock` u `Out of stock` sin cantidad quedan vacíos: no se deduce `0`. Una cantidad con otro formato es `invalid_value`. |
 | `number_of_reviews` | Entero no negativo del `td` de `Number of reviews`. `0` es un valor observado. |
 | `image_url` | `src` resuelto con `urljoin(source_url, src)`. El resultado debe ser una URL absoluta `https://`. |
 
 ### Nulos y causas
 
-Todo campo vacío lleva una causa en el reporte, con una excepción: si no existe `#product_description`, la ausencia es legítima y solo se suma en `null_counts`.
+Todo campo vacío lleva una causa en el reporte, con una excepción: si no existen ni `#product_description` ni su encabezado visible, la ausencia es legítima y solo se suma en `null_counts`.
 
 | Causa | Cuándo |
 |---|---|
