@@ -217,6 +217,12 @@ Ejemplo ficticio para la descripción «A crew explores an orbital station.»:
 {"doc_id":"book_8496bf8dba16","model":"llama3.1:8b","prompt_version":"enrich-v1","retries":0,"latency_s":2.15,"input_tokens":640,"output_tokens":185,"primary_topic":"Space exploration","secondary_topics":[],"keywords":["orbital station","crew"],"target_audience":null,"evidence":{"primary_topic":[{"value":"Space exploration","quote":"A crew explores an orbital station.","source_field":"description"}],"keywords":[{"value":"orbital station","quote":"orbital station","source_field":"description"},{"value":"crew","quote":"crew","source_field":"description"}]},"validation_status":"valid","errors":[]}
 ```
 
+### 4.3 Reporte reproducible — `data/processed/llm_run_report.json`
+
+Objeto JSON UTF-8 y LF, escrito después de los tres resultados. Incluye la etiqueta/digest del modelo, versión del servidor local y cliente, hardware declarado al ejecutar, configuración de inferencia y límites, versiones y texto exacto de ambos prompts, sus esquemas JSON, fecha UTC, duración global, conteos por estado, UPC duplicados y `artifact_sha256` para los tres resultados. `api_cost: null` indica que no hubo tarifa por API; no implica ausencia de costo computacional. La corrida no es íntegra si falta el reporte o si una huella no coincide con el archivo correspondiente. Se excluyen rutas personales, credenciales y valores de excepciones.
+
+La validación del enriquecimiento es conservadora: verifica que cada cita literal pertenezca al campo fuente y que las palabras informativas del atributo estén contenidas en la cita. No equivale a una comprobación semántica general, puede descartar inferencias válidas expresadas mediante sinónimos y requiere discusión en M5. No se usan valores de M3 ni del gold standard para corregir las salidas.
+
 ---
 
 ## 5. Gold standard de extracción (sección 9 del enunciado)
