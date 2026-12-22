@@ -138,6 +138,8 @@ def test_invalid_prices_are_not_repaired(text: str) -> None:
         ("\n  In stock\n (3   available) ", "3", None),
         ("In stock", "", "quantity_not_shown"),
         ("Out of stock", "", "quantity_not_shown"),
+        ("In stock ()", "", "quantity_not_shown"),
+        ("In stock (five available)", "", "invalid_value"),
         ("In stock (1,000 available)", "", "invalid_value"),
         ("In stock (-3 available)", "", "invalid_value"),
         ("In stock (½ available)", "", "invalid_value"),
@@ -160,6 +162,11 @@ def test_stock_distinguishes_zero_from_unknown(text: str, stock: str, cause: str
         ("https://[bad/a.jpg", "", "invalid_value"),
         ("https://books.toscrape.com:abc/a.jpg", "", "invalid_value"),
         ("https://foo bar/a.jpg", "", "invalid_value"),
+        ("https://foo\u00a0bar/a.jpg", "", "invalid_value"),
+        ("https://foo\u000bbar/a.jpg", "", "invalid_value"),
+        ("/media/a b.jpg", "", "invalid_value"),
+        ("/media/a\tb.jpg", "", "invalid_value"),
+        (" \u00a0/media/a.jpg\t ", "https://books.toscrape.com/media/a.jpg", None),
     ],
 )
 def test_image_url_is_absolute_https_or_empty(src: str, expected: str, cause: str | None) -> None:

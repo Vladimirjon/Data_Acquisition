@@ -131,6 +131,13 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
 | 12 | `source_url` | string (URL) | No | Código (manifiesto) | URL normalizada tomada de `urls.csv` | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
 | 13 | `scraped_at` | string (ISO-8601 UTC) | No | Código | Fecha y hora UTC del procesamiento local | `2026-01-16T09:00:00Z` |
 
+### 3.1 Reporte de extracción - `data/processed/classical_report.json` (M3)
+
+- **Formato:** objeto JSON UTF-8/LF, reemplazado de forma atómica después del CSV. `scraped_at` (string ISO-8601 UTC) coincide con el valor de todas las filas de la corrida.
+- **Conteos:** `counts` contiene los enteros `manifest` (fichas del manifiesto), `rows` (filas del CSV), `missing_captures` (fichas sin captura vigente) y `partial_rows` (filas con al menos un error de campo).
+- **Nulos:** `null_counts` contiene el número de valores vacíos de cada uno de los diez campos extraídos, incluso si el conteo es cero.
+- **Detalle:** `missing_captures` (lista de `doc_id` en orden del manifiesto), `field_errors` (lista de objetos con `doc_id`, `field` y `cause`, en orden de fila y columna) y `duplicate_book_ids` (lista de objetos con `book_id` y `doc_ids`, en orden de primera aparición del UPC, con sus identificadores en orden del manifiesto). Los UPC vacíos se excluyen de los duplicados. Las listas sin entradas se guardan como `[]`.
+
 ---
 
 ## 4. Evidencias y enriquecimiento LLM (M4)

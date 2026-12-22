@@ -56,7 +56,7 @@ Los selectores son los del [diccionario §8](../data_dictionary.md#8-selectores-
 | `rating` | Única clase entre `One` y `Five` del elemento `.star-rating`, convertida a 1–5. |
 | `available_stock` | Entero de `(<N> available)`. `In stock` u `Out of stock` sin cantidad quedan vacíos: no se deduce `0`. Una cantidad con otro formato es `invalid_value`. |
 | `number_of_reviews` | Entero no negativo del `td` de `Number of reviews`. `0` es un valor observado. |
-| `image_url` | `src` resuelto con `urljoin(source_url, src)`. El resultado debe ser una URL absoluta `https://`. |
+| `image_url` | `src` resuelto con `urljoin(source_url, src)`. El resultado debe ser una URL absoluta `https://` sin caracteres de espacio. |
 
 ### Nulos y causas
 
@@ -78,7 +78,7 @@ El reporte no incluye el valor rechazado, texto de excepciones ni rutas absoluta
 ### Errores de la corrida
 
 - Manifiesto o log ausente, ilegible, vacío o que incumpla su esquema del diccionario, incluido un `doc_id` duplicado en el manifiesto: causa `invalid_input` y código 2, sin escribir nada.
-- Ninguna captura vigente: causa `no_current_captures` y código 2, sin sustituir la salida anterior.
+- Ninguna captura vigente, incluido un log con solo el encabezado: causa `no_current_captures` y código 2, sin sustituir la salida anterior.
 - Con `--exclude-sample`, muestra ausente, ilegible o que incumpla su esquema: causa `invalid_sample` y código 2.
 - Si hay al menos una captura vigente, las que faltan o ya no coinciden con el log se omiten de la tabla y se listan en `missing_captures`. La corrida termina con 0, porque la cobertura corresponde a M2.
 - CSV y reporte se escriben con temporal en el mismo directorio y `os.replace`, primero el CSV. Un fallo de escritura informa `write_error`, devuelve 1 y el archivo que falló conserva su versión anterior. Si solo falla el reporte, su `scraped_at` no coincide con el del CSV y hay que repetir la corrida.
@@ -86,7 +86,7 @@ El reporte no incluye el valor rechazado, texto de excepciones ni rutas absoluta
 ### Separación entre desarrollo y evaluación (R53)
 
 1. El código se desarrolla con los fixtures sintéticos de `tests/fixtures/`.
-2. Con `sample_50.csv` ya congelado, `--exclude-sample` procesa las demás capturas, imprime el resumen y no escribe la tabla ni el reporte. Cualquier ajuste se decide solo con esa salida.
+2. Con `sample_50.csv` ya congelado, `--exclude-sample` imprime en la salida estándar el reporte completo de §2 en JSON, limitado a las fichas fuera de la muestra, y no escribe la tabla ni el reporte. Cualquier ajuste se decide solo con esa salida.
 3. Se registra en el PR el commit que congela el extractor y después se hace la corrida completa. Desde ahí no se cambian selectores ni reglas por lo observado en la muestra.
 
 **Limitación conocida:** los selectores se fijaron antes de existir la muestra, inspeccionando las siete fichas reales que constan en [`architecture.md` §5](../architecture.md). Dos de ellas no tienen descripción, y la [regla de selección propuesta en M2](https://github.com/Vladimirjon/Data_Acquisition/blob/c02a895f148ee3602dbfb66a45a84ee86082822a/docs/specifications/M2_downloader.md) reserva una ficha de ese tipo, así que alguna puede salir en `sample_50.csv`. El PR cruzará las siete con la muestra, declarará las que coincidan y no cambiará la muestra para evitarlo.
@@ -102,7 +102,7 @@ extract_all(project_root: Path, *, exclude_sample: bool = False) -> int
 
 - `extract_book` es pura. Devuelve los diez campos extraídos, ya en formato CSV, y las causas por campo. M5 puede usarla con las variantes de robustez sin tocar archivos del proyecto.
 - `extract_all` devuelve el código de salida. Comando: `uv run --frozen python -m books_scraping_ri.classical_scraper [--exclude-sample]`, desde la raíz.
-- **Punto por acordar con B:** la regla de captura vigente pertenece a M2 y también la necesita M4. Se propone que `downloader.py` exponga `current_captures(project_root: Path) -> dict[str, Path]`, con `doc_id` y ruta verificada, para no implementarla dos veces.
+- M2 expone `load_current_captures(project_root: Path) -> tuple[Capture, ...]` en `downloader.py`. M3 la usa para obtener las capturas vigentes en el orden del manifiesto.
 
 ## 5. Ejemplos de entrada y salida
 
