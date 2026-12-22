@@ -435,3 +435,25 @@ def test_atomic_write_retries_a_temporary_windows_lock(tmp_path, monkeypatch, wi
     downloader._atomic_write(path, b"updated")
     assert path.read_bytes() == b"updated"
     assert len(calls) == 3 and waits == [0.05, 0.1]
+
+
+@pytest.mark.parametrize("status", [600, 799, 999])
+def test_unexpected_three_digit_http_status_keeps_log_readable(tmp_path, status):
+    url = _url(1)
+    _manifest(tmp_path, [url])
+    with responses.RequestsMock() as mock:
+        _robots(mock)
+        _get(mock, url, status=status)
+        assert not _run(tmp_path).complete
+    row = _log(tmp_path)[0]
+    assert (row["status"], row["http_status"], row["error"]) == (
+        "http_error",
+        str(status),
+        "http_error",
+    )
+    assert load_current_captures(tmp_path) == ()
+    with responses.RequestsMock() as mock:
+        _robots(mock)
+        _get(mock, url)
+        assert _run(tmp_path, resume_reason="retry_pending").complete
+    assert _log(tmp_path)[0] == row

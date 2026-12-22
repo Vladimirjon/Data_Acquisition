@@ -253,7 +253,7 @@ def _check_log_row(row: dict[str, str], manifest: dict[str, str]) -> None:
         valid = not (final or code) and error == status
     elif not code:
         valid = status == "redirect_rejected"
-    elif not re.fullmatch(r"[1-5][0-9]{2}", code):
+    elif not re.fullmatch(r"[1-9][0-9]{2}", code):
         valid = False
     elif status in {"ok", "non_html", "write_error"}:
         valid = code == "200" and bool(final)

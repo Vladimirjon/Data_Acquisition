@@ -72,7 +72,7 @@ doc_id = "book_" + sha256(source_url_normalizada.encode("utf-8")).hexdigest()[:1
 | 2 | `source_url` | string (URL) | No | URL solicitada del manifiesto | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
 | 3 | `final_url` | string (URL) | Sí | URL final tras redirecciones, sin credenciales, query ni fragmento. `""` si no se puede analizar | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
 | 4 | `status` | string (enum) | No | Estado lógico del intento (lista cerrada abajo) | `ok` |
-| 5 | `http_status` | integer | Sí | Código de estado HTTP recibido | `200` |
+| 5 | `http_status` | integer | Sí | Código recibido de tres dígitos (100–999); los 600–999 se conservan como fallos inesperados, no como éxitos | `200` |
 | 6 | `fetched_at` | string (ISO-8601 UTC) | No | Instante UTC de inicio del intento o de la verificación local | `2026-01-15T14:21:05Z` |
 | 7 | `elapsed_ms` | integer (>= 0) | Sí | Tiempo de respuesta de red en milisegundos | `312` |
 | 8 | `bytes` | integer (>= 0) | Sí | Tamaño exacto en bytes del archivo HTML guardado o reutilizado | `18432` |
@@ -96,6 +96,15 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
 | `invalid_html` | Respuesta HTML vacía o truncada/corrupta que no supera la validación mínima de ficha. | `bytes`, `html_path`, `sha256` |
 | `blocked` | Bloqueo o limitación del servidor: HTTP `401`, `403`, `407`, `429`, `451` o página de desafío; el código HTTP queda en `http_status`. | `bytes`, `html_path`, `sha256` |
 | `write_error` | HTML válido recibido por red, pero falló la escritura o verificación en disco. | `bytes`, `html_path`, `sha256` |
+
+---
+
+### 2.1 Estado de ejecución - `data/processed/m2_run_state.json` (M2)
+
+- **Formato:** objeto JSON UTF-8/LF, reemplazo atómico. Una sola corrida coordinada; cada ejecución guarda `in_progress` antes de la adquisición y el resultado después. No sustituye `crawl_log.csv` ni determina la vigencia de un HTML.
+- **Campos iniciales:** `state` (enum: `in_progress`, `complete`, `incomplete`); `stop_cause` (string o null); `started_at` (ISO-8601 UTC); `previous_state` (enum anterior o null); `previous_stop_cause` (string o null); `resume_reason` (enum: `reviewed_policy`, `local_failure_resolved`, `interruption_recovered`, `retry_pending` o null); `resume_decision` (`confirmed` si se proporcionó un motivo, `not_required` en otro caso).
+- **Campos al finalizar o detenerse:** `finished_at` (ISO-8601 UTC), `robots_status` (estado de robots del fetcher), `summary` (objeto con `unique_urls`, `valid_captures`, `manifest_difference`, `pending`, `coverage`, `unattempted_pending`, `attempted_pending` y `stop_cause`). `coverage` es número entre 0 y 1; los contadores son enteros (la diferencia frente a 1000 puede ser negativa). `complete` requiere cero pendientes y ninguna causa de parada.
+- **Reanudación:** una corrida previa `in_progress` o `incomplete` exige `--resume-reason`. Si la causa no es null, `write_error` o `crawl_log_write_error`, exige `reviewed_policy`; la decisión no elude CP-1. Si el estado es ilegible o inválido, abortar antes de la red. Un archivo ausente representa ausencia de estado previo.
 
 ---
 
