@@ -460,6 +460,20 @@ def test_retryable_http_codes(setup, code):
     assert clock.sleeps == [1, 2]
 
 
+@pytest.mark.parametrize("code", sorted(policy.RETRY_CODES))
+def test_truncated_server_error_is_not_retried(setup, code):
+    mock, clock, client = setup
+    robots_missing(mock)
+    headers = {"Content-Length": "1000", "Retry-After": "31"}
+    mock.get(ROOT, status=code, body=HTML, headers=headers)
+    result = client.fetch(ROOT)
+    assert [(a.status, a.http_status, a.final_url) for a in result.attempts] == [
+        ("invalid_html", code, ROOT)
+    ]
+    assert result.response is None
+    assert clock.sleeps == [1]
+
+
 @pytest.mark.parametrize("header", ["31", "5"])
 def test_429_after_internal_redirect(setup, header):
     mock, clock, client = setup
