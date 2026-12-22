@@ -61,6 +61,15 @@ build_sample(project_root: Path, *, seed: int) -> list[SampleRow]
 3. Asignar A a las primeras 25 fichas seleccionadas y B a las 25 siguientes, **antes** de ordenar por `doc_id`. La operación explícita de congelación verifica los 50 registros y persiste el CSV de tres columnas con temporal y reemplazo atómico. En caso de fallo no sustituye la muestra anterior.
 4. Documentar en la especificación final y en la evidencia del PR la semilla acordada, versión exacta de Python, versión de la regla y huella del universo. La huella es el SHA-256 de un listado CSV UTF-8/LF ordenado por `doc_id`, con encabezado `doc_id,source_url,sha256` y una fila por captura vigente. Enlazar en el PR el commit inmutable que contiene el manifiesto, el log y los HTML utilizados. A verificará esa huella y regenerará la muestra para comparar el **CSV completo byte a byte**, incluidas las asignaciones.
 
+### Evidencia de la muestra congelada
+
+- Captura y muestra: [commit 8b85aa6](https://github.com/Vladimirjon/Data_Acquisition/commit/8b85aa672a0c72316f36ce16e05c50a877bfd948).
+- Universo: 1 000 URLs y 1 000 HTML vigentes verificados; 0 pendientes. Fin de la captura: 2026-12-21 23:53:55 UTC.
+- Reproducción local sin red: `uv run --frozen python -m books_scraping_ri.downloader --freeze-sample 20261220`. Python `3.12.13`; regla `v1`.
+- SHA-256 del universo: `65a6a365ca394780dc13f0a706b21a430b13695c2eb0c84ae683ac3f23f518da`.
+- SHA-256 del CSV: `1884e1418aed97132eec809f34704d625583a04fdf3fbdac8f428447bfebd118`.
+- Resultado: 50 fichas distintas, 25 para A y 25 para B, 25 categorías en total (10 aparecen más de una vez) y una ficha sin descripción. Dos generaciones locales produjeron el mismo CSV; la reproducción independiente de A sigue pendiente.
+
 ## 6. Criterios de aceptación verificables
 
 - [ ] El primer commit de la rama contiene únicamente esta especificación y queda enlazado en #8 antes de escribir código.
