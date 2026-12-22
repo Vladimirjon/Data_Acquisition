@@ -361,7 +361,10 @@ class Fetcher:
             elif attempt.status == "blocked":
                 self.stop_cause = "blocked"
                 break
-            elif attempt.status != "timeout" and attempt.http_status not in RETRY_CODES:
+            elif attempt.status != "timeout" and (
+                # A truncated body is final even when its status code is retryable.
+                attempt.status != "http_error" or attempt.http_status not in RETRY_CODES
+            ):
                 break
             if retry == CRAWL_MAX_RETRIES_PER_URL:
                 if rate_limited:
