@@ -501,3 +501,25 @@ def test_truncated_content_length(setup):
     assert (attempt.status, attempt.error, attempt.http_status) == ("invalid_html",) * 2 + (200,)
     assert attempt.final_url == ROOT
     assert len(mock.calls) == 2
+
+
+@pytest.mark.parametrize(
+    ("code", "extra_headers", "error"),
+    [
+        (403, {}, "blocked"),
+        (429, {"Retry-After": "31"}, "rate_limited"),
+        (503, {"CF-Mitigated": "challenge"}, "blocked"),
+    ],
+)
+def test_unreadable_block_response_stops_even_when_headers_were_received(
+    setup, code, extra_headers, error
+):
+    mock, _, client = setup
+    robots_missing(mock)
+    mock.get(ROOT, body=HTML, status=code, headers={"Content-Length": "100", **extra_headers})
+    result = client.fetch(ROOT)
+    assert result.response is None and result.stop_cause == "blocked"
+    [attempt] = result.attempts
+    assert (attempt.status, attempt.http_status, attempt.error) == ("blocked", code, error)
+    assert client.fetch(PAGE).attempts == []
+    assert [call.request.url for call in mock.calls] == [policy.ROBOTS_URL, ROOT]
