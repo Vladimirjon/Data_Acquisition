@@ -94,6 +94,37 @@ uv run --frozen pytest -q
 
 Comando de M1: `uv run --frozen python -m books_scraping_ri.crawler [--resume-reason TEXTO]`.
 
+## M2: descarga y muestra
+
+Pruebas sin red sobre datos sintéticos:
+
+```bash
+uv run --frozen pytest -q tests/test_downloader.py tests/test_m2_sample.py tests/test_m2_pipeline.py
+```
+
+Solamente cuando el equipo haya coordinado un único ejecutor y verificado las
+condiciones de CP-1, ejecutar desde la raíz:
+
+```bash
+uv run --frozen python -m books_scraping_ri.downloader --execute
+```
+
+El resumen y la decisión de reanudación se guardan en
+`data/processed/m2_run_state.json`. Si hubo una parada por política, no
+reanudar automáticamente: revisar la causa antes de usar
+`--resume-reason reviewed_policy`. Sin un motivo de reanudación explícito,
+una corrida incompleta no se reinicia.
+
+Una vez validada la captura y acordada la semilla, sustituir `SEMILLA_ACORDADA`
+por el entero correspondiente y generar la muestra **sin red**:
+
+```bash
+uv run --frozen python -m books_scraping_ri.downloader --freeze-sample SEMILLA_ACORDADA
+```
+
+El comando devuelve la huella del universo, la versión de Python, la versión
+de la regla y la semilla para documentar la reproducción de `sample_50.csv`.
+
 ## Política de solicitudes
 
 - Únicamente se accede a `books.toscrape.com` durante M1 y M2; todo el procesamiento posterior usa los HTML locales en `data/raw/books/`.
