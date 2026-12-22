@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-20. M1 integrado en `main` (PR #44). Backlog condensado de 29 a 8 issues abiertos.
+- **Última actualización:** 2026-12-22. M1 y M2 integrados en `main` (PR #44 y #49). M3 completo en su rama, pendiente de la revisión de Jorge.
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -9,8 +9,9 @@
   - Política de solicitudes CP-1 (#4), en `docs/architecture.md` §6 y `.env.example`.
   - Contratos, selectores y fixtures (#5), en `docs/data_dictionary.md` y `tests/test_contracts.py`.
   - M1 (#6, #7): `urls.csv` con 1000 fichas, `fetcher.py` (CP-1) y pruebas independientes de Jorge.
+  - M2 (#8): 1000 HTML verificados, `crawl_log.csv` y `sample_50.csv` con la semilla `20261220`.
 - **Falta, en orden:**
-  - M2 y muestra (#8, Jorge), reutilizando `fetcher.py`. En paralelo, M3 (#15, Johann) con fixtures.
+  - M3 (#15, Johann): pruebas independientes y aprobación de Jorge. El extractor está congelado: no cambiar selectores por lo observado en la muestra.
   - M4 (#17), gold standard y M5 (#20), M6 (#22), M7 (#28), consultas, qrels y M8 (#30), entrega (#34).
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**
