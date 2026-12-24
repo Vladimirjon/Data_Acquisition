@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-23. M1, M2 y M3 integrados en `main` (PR #44, #49 y #52). Gold standard (#20) en curso y M4 (#17) en revisión (PR #54).
+- **Última actualización:** 2026-12-23. M1 a M4 integrados en `main` (PR #44, #49, #52 y #54). Gold standard (#20) a la espera de la aprobación de Jorge.
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -11,12 +11,10 @@
   - M1 (#6, #7): `urls.csv` con 1000 fichas, `fetcher.py` (CP-1) y pruebas independientes de Jorge.
   - M2 (#8): 1000 HTML verificados, `crawl_log.csv` y `sample_50.csv` con la semilla `20261220`.
   - M3 (#15): `books_classical.csv` con 1000 filas. Extractor congelado: no cambiar selectores por lo observado en la muestra.
+  - M4 (#17): 50 fichas con `literal-v3` y `enrich-v3`, congelados. `enrich-v4` se descartó en una prueba fuera de la muestra: el corpus C añadirá poco vocabulario sobre el B (declarar en M6 y M8).
 - **Falta, en orden:**
-  - Gold standard (#20, PR 1): 50 fichas anotadas y verificadas de forma cruzada en `gold_extraction.csv`, con pruebas. Rama `data/20-gold-standard`. Falta:
-    - **Jorge:** 10 variantes HTML de 10 fichas de la muestra en `data/gold_standard/robustness/`, con clases cambiadas, elementos reordenados o ruido. Conservan todos los datos, también las estrellas, y no tocan `data/raw/`. Con un registro de qué cambió en cada una. Se envían en un PR hacia esta rama.
-    - **Johann:** verificar las variantes contra `gold_extraction.csv`, fusionarlas y abrir el PR a `main` (`Refs #20`).
-    - **Jorge:** aprobar ese PR, que congela el gold standard y las reglas de `data_dictionary.md` §9 antes de medir.
-  - M4 (#17): revisión y pruebas independientes de Johann en el PR #54.
+  - Gold standard (#20, PR 1): 50 fichas y 10 variantes de robustez verificadas. Falta que Jorge apruebe el PR a `main`, que congela el gold standard y las reglas de `data_dictionary.md` §9 antes de medir.
+  - M5: ejecutar en el equipo de A las 10 fichas originales y sus 10 variantes con M3 y M4 (`extract_document`). `qwen3:4b-instruct` y Ollama 0.40.25 ya instalados.
   - M5 (#20, PR 2), M6 (#22), M7 (#28), consultas, qrels y M8 (#30), entrega (#34).
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**

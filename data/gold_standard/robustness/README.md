@@ -6,3 +6,4 @@ El registro change_log.json contiene el identificador, URL de origen, rutas, tra
 
 No se ejecutaron M3/M4 ni se compararon sus salidas. No hay medicion de exactitud ni cambios a extractores. Esta comprobacion de conservacion de hechos no sustituye la verificacion humana de A, que permanece pendiente.
 
+Verificación de A (2026-12-23): los diez campos de las diez variantes se compararon automáticamente con el gold standard, sin selectores de M3 ni M4, y tres variantes (b4a2d0025e64, e53d291c747c y 0d83a3e4414c) se revisaron además a la vista.

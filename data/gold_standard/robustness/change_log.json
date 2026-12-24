@@ -23,7 +23,7 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática, 2026-12-23; sin revisión visual"
   },
   {
     "doc_id": "book_e53d291c747c",
@@ -49,7 +49,7 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática y revisión visual, 2026-12-23"
   },
   {
     "doc_id": "book_471d15d2b7c3",
@@ -75,7 +75,7 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática, 2026-12-23; sin revisión visual"
   },
   {
     "doc_id": "book_124b714ad533",
@@ -101,7 +101,7 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática, 2026-12-23; sin revisión visual"
   },
   {
     "doc_id": "book_b4a2d0025e64",
@@ -127,7 +127,7 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática y revisión visual, 2026-12-23"
   },
   {
     "doc_id": "book_f8e15b2dd641",
@@ -155,7 +155,7 @@
     "null_fields": [
       "description"
     ],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática, 2026-12-23; sin revisión visual"
   },
   {
     "doc_id": "book_0d83a3e4414c",
@@ -181,7 +181,7 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática y revisión visual, 2026-12-23"
   },
   {
     "doc_id": "book_fff8dbcf4ed0",
@@ -207,7 +207,7 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática, 2026-12-23; sin revisión visual"
   },
   {
     "doc_id": "book_899ccc2a0612",
@@ -233,7 +233,7 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática, 2026-12-23; sin revisión visual"
   },
   {
     "doc_id": "book_7e8475a63feb",
@@ -259,6 +259,6 @@
       "image_url"
     ],
     "null_fields": [],
-    "human_verifier": "A: pending"
+    "human_verifier": "A: comprobación automática, 2026-12-23; sin revisión visual"
   }
 ]

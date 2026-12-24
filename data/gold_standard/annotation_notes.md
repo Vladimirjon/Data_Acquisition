@@ -21,8 +21,8 @@ Se anota en una página local que muestra la captura junto a los diez campos. La
 | Anotación de las 25 fichas `B` | B (`Almejandro04`) | 2026-12-22 | 25 fichas, 250 valores |
 | Verificación de las fichas `B` | A (`Vladimirjon`) | 2026-12-23 | 250 valores revisados; 5 desacuerdos, resueltos en §3 |
 | Verificación de las fichas `A` | B (`Almejandro04`) | 2026-12-23 | 250 valores revisados; sin desacuerdos |
-| 10 variantes HTML de robustez y su registro de cambios | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` |
-| Verificación de las 10 variantes | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` |
+| 10 variantes HTML de robustez y su registro de cambios | B (`Almejandro04`) | 2026-12-23 | 10 variantes, [PR #56](https://github.com/Vladimirjon/Data_Acquisition/pull/56) |
+| Verificación de las 10 variantes | A (`Vladimirjon`) | 2026-12-23 | 10 de 10 con los diez campos iguales al gold (comprobación automática); 3 revisadas a la vista |
 
 Las fechas de anotación y verificación son las de recepción de cada archivo.
 
