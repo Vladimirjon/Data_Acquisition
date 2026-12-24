@@ -242,6 +242,7 @@ La validación del enriquecimiento es conservadora: verifica que cada cita liter
 
 - **Clave única:** `doc_id` (exactamente los mismos 50 `doc_id` que `sample_50.csv`).
 - **Columnas (11, orden exacto):** `doc_id`, `book_id`, `title`, `category`, `description`, `price`, `currency`, `rating`, `available_stock`, `number_of_reviews`, `image_url`. Mismos tipos, formatos y política de nulos que §3.
+- **Origen:** anotación manual. El procedimiento y los desacuerdos están en [`annotation_notes.md`](../data/gold_standard/annotation_notes.md).
 
 ---
 
@@ -334,4 +335,33 @@ La validación del enriquecimiento es conservadora: verifica que cada cita liter
 
 ## 9. Reglas de normalización y comparación (M5)
 
-> **PENDIENTE (issue `eval-comparison-rules`):** definir y congelar antes de evaluar M3 y M4 contra `gold_extraction.csv`.
+Se aplican por igual a `books_classical.csv` y `books_llm.csv` frente a `gold_extraction.csv`, y se congelan al integrarse en `main`, antes de medir. La normalización solo existe durante la comparación: no modifica ningún archivo.
+
+**Alineación.** Por `doc_id`, sobre las 50 fichas y los 10 campos: 500 comparaciones por método. `books_classical.csv` tiene las 1.000 fichas, así que primero se filtra a los 50 `doc_id` de `sample_50.csv`; `books_llm.csv` ya debe traer solo la muestra. Sobre la salida restringida a la muestra, una fila ausente equivale a 10 salidas nulas y no sale del denominador, y un `doc_id` duplicado o ajeno detiene la evaluación.
+
+**Nulos.** Solo `""` es nulo. `0`, `N/A` o `null` son valores.
+
+| Campos | Normalización en ambos lados | Son iguales si |
+|---|---|---|
+| Todos los de texto | Unicode NFC; cada secuencia de espacios, saltos o espacios duros pasa a un espacio; sin espacios en los extremos | Según la fila de cada campo |
+| `book_id` | Texto, conserva ceros iniciales | Coincidencia exacta |
+| `title` | Texto | Coincidencia exacta, con mayúsculas, tildes y puntuación |
+| `category`, `currency` | Texto, sin distinguir mayúsculas | Coincidencia exacta tras normalizar |
+| `description` | Texto; se quita un único `...more` final, que es un control de la página y no parte de la descripción | Coincidencia exacta del texto completo. Un resumen, un recorte o una paráfrasis es un error |
+| `price` | Decimal con punto, sin símbolo ni separador de miles | Igualdad numérica exacta, sin tolerancia (`24.5` = `24.50`) |
+| `rating`, `available_stock`, `number_of_reviews` | Entero escrito solo con dígitos | Igualdad numérica |
+| `image_url` | Esquema y host en minúsculas | Coincidencia exacta. Una URL relativa no se completa: el contrato de §3 exige una absoluta |
+
+Una salida no nula que no se puede interpretar con el formato de su campo es un valor no nulo que no coincide; no se repara ni se trata como nula.
+
+**Clasificación de cada comparación:**
+
+| Gold standard | Salida | Resultado |
+|---|---|---|
+| Nulo | Nula | Correcta |
+| Presente | Igual | Correcta |
+| Presente | Nula | Omisión |
+| Presente | Distinta | Valor erróneo |
+| Nulo | No nula | Valor inventado |
+
+Las correctas nulo/nulo cuentan en la exactitud global y se excluyen de la exactitud sobre campos presentes. Los valores sin evidencia (`supports_value=false`, §4.1) se miden aparte y no cambian esta clasificación.

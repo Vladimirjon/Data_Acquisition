@@ -87,7 +87,7 @@ uv run --frozen pytest -q
 |---|---|---|
 | Iteración 0 — Exploración y contratos | Exploración hecha (`site-exploration-arch`); `PENDIENTE` (`crawl-policy-robots`, `data-contracts-dict`) | `docs/architecture.md`, `docs/data_dictionary.md`, `tests/fixtures/` |
 | Iteración 1 — Adquisición (M1–M2) | M1 (#6) y M2 (#8) integrados | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
-| Iteración 2 — Gold standard y extractores (M3–M4) | M3 en revisión (#15); `PENDIENTE` M4 (#17) y gold standard (#20) | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
+| Iteración 2 — Gold standard y extractores (M3–M4) | M3 (#15) y M4 (#17) integrados; gold standard y 10 variantes verificados, `PENDIENTE` integrarlos en `main` (#20) | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
 | Iteración 3 — Validación y corpus (M5–M6) | `PENDIENTE` (`robustness-variants`…`m6-corpus-review`) | Variantes HTML, métricas + $\Delta Accuracy$, Corpus A/B/C |
 | Iteración 4 — Búsqueda y evaluación RI (M7–M8) | `PENDIENTE` (`ir-queries-design`…`integration-e2e-test`) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
 | Entrega — Notebook e informe | `PENDIENTE` (`notebook-experiments`…`final-delivery-release`) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
