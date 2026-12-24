@@ -158,7 +158,7 @@ def test_timeout_retries_and_final_error():
         URL,
         "2026-01-01T00:00:00Z",
         HTML,
-        m4.Config(),
+        m4.Config(max_retries=2),
         timeout,
     )
     assert len(calls) == 6
@@ -314,3 +314,69 @@ def test_paired_model_evidence_normalizes_without_inventing_values():
     status, values, _, _ = m4.validate_enrichment(json.dumps(paired), source)
     assert status == "partial"
     assert values["keywords"] == []
+
+
+def test_frozen_config_defaults():
+    config = m4.Config()
+    assert (config.max_retries, config.temperature, config.think) == (1, 0.0, False)
+
+
+def test_html_entity_whitespace_does_not_match_empty_substring():
+    data = payload()
+    data["title"]["quote"] = "&nbsp;"
+    status, evidence, _ = m4.validate_literal(json.dumps(data), HTML, URL)
+    assert status == "partial"
+    assert not evidence["title"]["present_in_html"]
+    assert not evidence["title"]["supports_value"]
+
+
+def test_revalidation_preserves_non_citation_errors_and_pairs():
+    from books_scraping_ri.m4_review import revalidate_record
+
+    html = HTML.replace("<h1>Example Atlas</h1>", "<h1>Example&#39;s Atlas</h1>")
+    data = payload()
+    data["title"] = {"value": "Example's Atlas", "quote": "Example&#39;s Atlas"}
+    data["rating"]["value"] = "4"
+    status, evidence, errors = m4.validate_literal(json.dumps(data), html, URL)
+    evidence["title"].update(present_in_html=False, supports_value=False)
+    record = dict(
+        validation_status=status,
+        errors=errors + ["title: unsupported_value"],
+        evidence=evidence,
+        retries=1,
+        latency_s=4.5,
+    )
+    revised = revalidate_record(record, html, URL)
+    assert revised["validation_status"] == "partial"
+    assert revised["errors"] == ["rating: invalid_type_or_range"]
+    assert revised["retries"] == record["retries"]
+    assert revised["latency_s"] == record["latency_s"]
+    assert revised["evidence"]["title"]["supports_value"] is True
+    assert revalidate_record(revised, html, URL) == revised
+    assert revised["evidence"]["title"]["quote"] == data["title"]["quote"]
+    assert revised["evidence"]["title"]["value"] == data["title"]["value"]
+    assert record["evidence"]["title"]["supports_value"] is False
+
+
+def test_revalidation_never_converts_timeout_into_omission():
+    from books_scraping_ri.m4_review import revalidate_record
+
+    record = dict(validation_status="error", errors=["timeout"], evidence=m4._empty_evidence())
+    assert revalidate_record(record, HTML, URL) == record
+
+
+def test_candidate_v4_allows_abstract_topics_but_not_unrelated_keywords():
+    sources = {"title": "", "description": "A crew explores an orbital station."}
+    item = {
+        "value": "Space exploration",
+        "quote": sources["description"],
+        "source_field": "description",
+    }
+    data = dict(primary_topic=[item], secondary_topics=[], keywords=[item], target_audience=[])
+    status, values, _, errors = m4.validate_enrichment(
+        json.dumps(data), sources, version="enrich-v4"
+    )
+    assert status == "partial"
+    assert values["primary_topic"] == "Space exploration"
+    assert values["keywords"] == []
+    assert errors == ["keywords: unsupported_value"]
