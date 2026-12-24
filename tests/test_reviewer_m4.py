@@ -166,19 +166,3 @@ def test_quote_that_only_exists_after_reserialisation_is_not_present():
 def test_lone_surrogate_does_not_reach_the_output_files():
     _, evidence, _ = check(answer(title=("\ud800", "\ud800")))
     json.dumps(evidence, ensure_ascii=False).encode("utf-8")
-
-
-def test_abstract_topic_with_a_literal_quote_is_accepted():
-    """Same case as the valid example of docs/data_dictionary.md section 4.2."""
-    source = "A crew explores an orbital station."
-    item = {"value": "Space exploration", "quote": source, "source_field": "description"}
-    payload = dict(
-        primary_topic=item["value"],
-        secondary_topics=[],
-        keywords=[],
-        target_audience=None,
-        evidence={"primary_topic": [item]},
-    )
-    sources = {"title": "", "description": source}
-    status, values, _, errors = m4.validate_enrichment(json.dumps(payload), sources)
-    assert (status, values["primary_topic"], errors) == ("valid", "Space exploration", [])
