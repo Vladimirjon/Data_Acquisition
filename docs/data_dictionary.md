@@ -365,3 +365,39 @@ Una salida no nula que no se puede interpretar con el formato de su campo es un 
 | Nulo | No nula | Valor inventado |
 
 Las correctas nulo/nulo cuentan en la exactitud global y se excluyen de la exactitud sobre campos presentes. Los valores sin evidencia (`supports_value=false`, §4.1) se miden aparte y no cambian esta clasificación.
+
+---
+
+## 10. Salidas de evaluación y robustez — `m5_*` (M5)
+
+Todas las salidas de M5 se escriben en `data/processed/` en UTF-8 sin BOM y fin de línea LF (`\n`).
+
+### 10.1 `data/processed/m5_robustness.jsonl`
+
+- **Granularidad:** 40 líneas (10 fichas × 2 versiones × 2 métodos). Clave única compuesta: `(method, version, doc_id)`.
+- **Claves obligatorias (10):** `method` (`classical` | `llm`), `version` (`original` | `variant`), `doc_id` (string), `html_sha256` (64 hex minúscula), `values` (objeto con los 10 campos en formato CSV texto; `""` = nulo), `supports_value` (`null` en `classical`; objeto de 10 campos con `bool | null` en `llm`), `status` (`valid` | `partial` | `invalid` | `error`), `errors` (`array[string]`), `retries` (entero `>= 0`) y `latency_s` (número `>= 0`).
+
+### 10.2 `data/processed/m5_robustness_run.json`
+
+- **Formato:** objeto JSON escrito antes de la corrida de robustez y verificado al reanudar o evaluar.
+- **Claves principales:** `model_metadata` (`model`, `model_digest`, `ollama_version`, `client_version`, `hardware`), `config` (parámetros congelados de M4), `file_sha256` (mapa `original` y `variant` con el SHA-256 esperado por `doc_id`), `classical_sample` (`csv_sha256` de `books_classical.csv`, `latency_s` como mapa `doc_id` a segundos solo para las fichas de la muestra con fila en `books_classical.csv`, e `invalid_encoding` como conteo entero) y `run_at` (ISO-8601 UTC).
+
+### 10.3 `data/processed/m5_comparisons.csv`
+
+- **Granularidad:** 1.400 filas (1.000 de `sample`, 200 de `original` y 200 de `variant`). Clave única compuesta: `(dataset, method, doc_id, field)`.
+
+| Orden | Campo | Tipo | Nullable | Descripción |
+|---:|---|---|---|---|
+| 1 | `dataset` | string (enum) | No | `sample`, `original` o `variant` |
+| 2 | `method` | string (enum) | No | `classical` o `llm` |
+| 3 | `doc_id` | string | No | Identificador del libro en `sample_50.csv` |
+| 4 | `field` | string | No | Uno de los 10 campos extraídos de §3 |
+| 5 | `gold` | string | Sí | Valor de referencia en formato CSV (`""` si es nulo) |
+| 6 | `output` | string | Sí | Salida del método en formato CSV (`""` si es nulo) |
+| 7 | `outcome` | string (enum) | No | `correct`, `omission`, `wrong` o `invented` |
+| 8 | `supports_value` | string (`true`\|`false`\|`""`) | Sí | Evidencia de M4 (`""` en `classical` o cuando `output` es `""`) |
+
+### 10.4 `data/processed/m5_metrics.json` y `data/processed/m5_accuracy_latency.png`
+
+- `m5_metrics.json`: objeto JSON con `sample_size`, `robustness_size`, `sample` (por método: `summary` con `overall` y `by_field`, donde cada proporción guarda `numerator`, `denominator` y `value` —`null` si `denominator == 0`—; `execution_errors`; `latency_s` con `mean`, `median`, `count` y `hardware`; y `api_cost: null`) y `robustness` (`hardware`, `doc_ids`, y por método: `original`, `variant`, `delta_accuracy`, `transitions` y `repeatability_vs_sample`). `unsupported_by_outcome` reparte los valores sin evidencia en `correct`, `wrong` e `invented`. En `classical`, `unsupported_rate` y `unsupported_by_outcome` son `null`.
+- `m5_accuracy_latency.png`: gráfico PNG generado por `plot` con la exactitud por campo de ambos métodos y la latencia mediana por ficha en escala logarítmica indicando el equipo de cada medición.
