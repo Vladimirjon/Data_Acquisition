@@ -850,7 +850,7 @@ def plot(project_root: Path) -> int:
     ax1.bar([p + 0.19 for p in pos], acc_m4, 0.38, label="M4 (LLM)")
     ax1.set(ylim=(0.0, 1.08), ylabel="Exactitud", title=f"Exactitud por campo ({sn} fichas)")
     ax1.set_xticks(pos, es_labels.split(), rotation=30, ha="right")
-    ax1.legend()
+    ax1.legend(loc="lower right", framealpha=1.0)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
     lat_vals = [float(val) for _, val in latencies]
     ax2.bar(range(4), lat_vals, color=["#1f77b4", "#ff7f0e", "#1f77b4", "#ff7f0e"])
