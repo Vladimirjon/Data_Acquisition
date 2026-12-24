@@ -376,6 +376,7 @@ Todas las salidas de M5 se escriben en `data/processed/` en UTF-8 sin BOM y fin 
 
 - **Granularidad:** 40 líneas (10 fichas × 2 versiones × 2 métodos). Clave única compuesta: `(method, version, doc_id)`.
 - **Claves obligatorias (10):** `method` (`classical` | `llm`), `version` (`original` | `variant`), `doc_id` (string), `html_sha256` (64 hex minúscula), `values` (objeto con los 10 campos en formato CSV texto; `""` = nulo), `supports_value` (`null` en `classical`; objeto de 10 campos con `bool | null` en `llm`), `status` (`valid` | `partial` | `invalid` | `error`), `errors` (`array[string]`), `retries` (entero `>= 0`) y `latency_s` (número `>= 0`).
+- **Coherencia:** `evaluate` y la reanudación rechazan un registro cuyo `status`, `errors`, `supports_value` y `retries` no concuerden con sus `values`. En `llm` rigen los estados de §4.1 y el máximo de reintentos congelado. En `classical`, `retries` es `0` y `status` es `error` solo con `invalid_encoding`. `evaluate` aplica las mismas reglas a `llm_evidence.jsonl` y exige que sus valores coincidan con `books_llm.csv`.
 
 ### 10.2 `data/processed/m5_robustness_run.json`
 

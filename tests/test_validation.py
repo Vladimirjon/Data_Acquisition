@@ -271,6 +271,8 @@ def _build_project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict:
     )
     llm_ev_bytes = ("\n".join(llm_ev_lines) + "\n").encode("utf-8")
     (tmp_path / validation.LLM_EVIDENCE_PATH).write_bytes(llm_ev_bytes)
+    enriched_bytes = b"{}\n"
+    (tmp_path / "data/processed/books_enriched.jsonl").write_bytes(enriched_bytes)
 
     frozen_meta = {
         "model_digest": "digest_abc123",
@@ -292,6 +294,7 @@ def _build_project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict:
         "artifact_sha256": {
             "books_llm.csv": _sha(llm_csv_bytes),
             "llm_evidence.jsonl": _sha(llm_ev_bytes),
+            "books_enriched.jsonl": _sha(enriched_bytes),
         },
     }
     (tmp_path / validation.LLM_REPORT_PATH).write_text(
@@ -1024,7 +1027,9 @@ def test_invalid_latencies_rejected_and_null_allowed_in_llm_evidence(
         recs = [json.loads(line) for line in rob_path.read_text(encoding="utf-8").splitlines()]
         recs[0]["latency_s"] = bad_latency
         rob_path.write_text(
-            "\n".join(json.dumps(r, allow_nan=True) for r in recs) + "\n", encoding="utf-8"
+            "\n".join(json.dumps(r, allow_nan=True) for r in recs) + "\n",
+            encoding="utf-8",
+            newline="\n",
         )
     else:
         ev_path = tmp_path / validation.LLM_EVIDENCE_PATH
@@ -1068,7 +1073,9 @@ def test_incoherent_m4_evidence_rejected(
         recs = [json.loads(line) for line in rob_path.read_text(encoding="utf-8").splitlines()]
         llm_rec = next(r for r in recs if r["method"] == "llm")
         llm_rec["supports_value"]["title"] = None  # title output is non-empty!
-        rob_path.write_text("\n".join(json.dumps(r) for r in recs) + "\n", encoding="utf-8")
+        rob_path.write_text(
+            "\n".join(json.dumps(r) for r in recs) + "\n", encoding="utf-8", newline="\n"
+        )
     else:
         ev_path = tmp_path / validation.LLM_EVIDENCE_PATH
         rep_path = tmp_path / validation.LLM_REPORT_PATH
@@ -1087,6 +1094,150 @@ def test_incoherent_m4_evidence_rejected(
     assert validation.evaluate(tmp_path) == 2
     assert json.loads(capsys.readouterr().out) == {"error": "invalid_input"}
     assert _snapshot(tmp_path / "data/processed") == before
+
+
+def _run_then_evaluate_rejects(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    capsys.readouterr()
+    before = _snapshot(root / "data/processed")
+    assert validation.evaluate(root) == 2
+    assert json.loads(capsys.readouterr().out) == {"error": "invalid_input"}
+    assert _snapshot(root / "data/processed") == before
+
+
+def _empty(rec: dict) -> dict:
+    """Return the changes that leave a robustness record without values."""
+    supports = None if rec["method"] == "classical" else dict.fromkeys(FIELDS)
+    return {"values": dict.fromkeys(FIELDS, ""), "supports_value": supports}
+
+
+@pytest.mark.parametrize(
+    ("method", "change"),
+    [
+        ("llm", lambda r: {"values": {**r["values"], "rating": 4}}),
+        ("llm", lambda r: {"values": list(FIELDS)}),
+        ("llm", lambda r: {"status": "done"}),
+        ("llm", lambda r: {"status": None}),
+        ("llm", lambda r: {"errors": "timeout"}),
+        ("llm", lambda r: {"errors": [1]}),
+        ("llm", lambda r: {"errors": ["title: omitted_value"]}),
+        ("llm", lambda r: {"status": "partial"}),
+        ("llm", lambda r: {"status": "partial", "errors": ["title: unsupported_value"]}),
+        ("llm", lambda r: {"status": "partial", "errors": ["title: omitted_value"]}),
+        ("llm", lambda r: {"supports_value": {**r["supports_value"], "title": False}}),
+        ("llm", lambda r: {"status": "error", "errors": ["timeout"]}),
+        ("llm", lambda r: {**_empty(r), "status": "error", "errors": ["other"]}),
+        ("llm", lambda r: {**_empty(r), "status": "partial", "errors": ["title: omitted_value"]}),
+        ("llm", lambda r: {"retries": -1}),
+        ("llm", lambda r: {"retries": True}),
+        ("llm", lambda r: {"retries": 1.0}),
+        ("llm", lambda r: {"retries": 2}),  # The frozen configuration allows one.
+        ("classical", lambda r: {"retries": 1}),
+        ("classical", lambda r: {**_empty(r), "status": "invalid", "errors": ["title: x"]}),
+        ("classical", lambda r: {**_empty(r), "status": "error", "errors": ["title: x"]}),
+    ],
+)
+def test_incoherent_robustness_records_rejected(
+    method: str,
+    change,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+    path = tmp_path / validation.ROBUSTNESS_JSONL_PATH
+    recs = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    rec = next(r for r in recs if r["method"] == method and r["status"] == "valid")
+    rec.update(change(rec))
+    path.write_text("\n".join(json.dumps(r) for r in recs) + "\n", encoding="utf-8", newline="\n")
+    _run_then_evaluate_rejects(tmp_path, capsys)
+
+
+def _change_evidence(root: Path, change) -> None:
+    """Edit the first evidence record and update its hash in the M4 report."""
+    path, report_path = root / validation.LLM_EVIDENCE_PATH, root / validation.LLM_REPORT_PATH
+    recs = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    change(recs[0])
+    data = ("\n".join(json.dumps(r) for r in recs) + "\n").encode("utf-8")
+    path.write_bytes(data)
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["artifact_sha256"]["llm_evidence.jsonl"] = _sha(data)
+    report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+
+def _title(**changes: object):
+    return lambda rec: rec["evidence"]["title"].update(changes)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        _title(value="Another title"),  # Differs from books_llm.csv.
+        _title(value=None, quote=None, present_in_html=None, supports_value=None),
+        _title(value=None),
+        _title(supports_value=False),  # Its status still says "valid".
+        _title(present_in_html=False),
+        _title(quote=None),
+        _title(extra=1),
+        lambda rec: rec.update(validation_status="done"),
+        lambda rec: rec.update(validation_status="partial"),
+        lambda rec: rec.update(validation_status="error", errors=["timeout"]),
+        lambda rec: rec.update(errors=["title: unsupported_value"]),
+        lambda rec: rec.update(retries=5),
+        lambda rec: rec.pop("retries"),
+    ],
+)
+def test_evidence_must_match_csv_and_status(
+    change, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+    _change_evidence(tmp_path, change)
+    _run_then_evaluate_rejects(tmp_path, capsys)
+
+
+def test_unsupported_evidence_with_numeric_price_is_accepted(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+
+    def change(rec: dict) -> None:
+        price = rec["evidence"]["price"]
+        price["value"] = float(price["value"])  # 12.5 in the JSONL is 12.50 in the CSV.
+        rec["evidence"]["title"]["supports_value"] = False
+        rec.update(validation_status="partial", errors=["title: unsupported_value"])
+
+    _change_evidence(tmp_path, change)
+    assert validation.evaluate(tmp_path) == 0
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda rep: rep["artifact_sha256"].pop("books_enriched.jsonl"),
+        lambda rep: rep["artifact_sha256"].update({"other.jsonl": "0" * 64}),
+        lambda rep: rep["artifact_sha256"].update({"books_enriched.jsonl": "0" * 64}),
+        lambda rep: rep["artifact_sha256"].update({"books_enriched.jsonl": None}),
+        lambda rep: rep.update(artifact_sha256=list(rep["artifact_sha256"])),
+        lambda rep: rep.update(model_metadata=[]),
+        lambda rep: rep["config"].update(max_retries="1"),
+    ],
+)
+def test_llm_report_structure_and_hashes_required(
+    change, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+    path = tmp_path / validation.LLM_REPORT_PATH
+    report = json.loads(path.read_text(encoding="utf-8"))
+    change(report)
+    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    _run_then_evaluate_rejects(tmp_path, capsys)
 
 
 def test_evaluate_serializes_json_before_writing_csv(

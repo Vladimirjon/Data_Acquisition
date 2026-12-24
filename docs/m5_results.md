@@ -198,4 +198,8 @@ El noveno error de descripción, `book_9ce5c6cb2780`, es similar: falta solo la 
 - Hay una variante por tipo de cambio. Los resultados describen estos 10 casos y no estiman la robustez general.
 - Cuatro de los nueve errores de descripción difieren solo en las comillas. La regla de coincidencia exacta se fijó antes de medir y no se cambió, aunque trata igual una comilla y un texto recortado.
 - El resultado de M4 corresponde a `qwen3:4b-instruct` con `literal-v3`. No representa a otros modelos ni prompts.
+- M5 mide la extracción literal, no el enriquecimiento. El filtro de `enrich-v3` es léxico: conserva una inferencia solo si sus palabras informativas están en la cita ([diccionario §4.3](data_dictionary.md#43-reporte-reproducible--dataprocessedllm_run_reportjson)).
+  - Puede descartar inferencias válidas expresadas con sinónimos o temas abstractos, como «Space exploration».
+  - En las 50 fichas quedaron 20 con tema principal y 11 con público objetivo. Esos vacíos no demuestran que el libro carezca de esos datos ni que el modelo no los propusiera.
+  - Una inferencia conservada tiene respaldo textual, pero eso no prueba que sea correcta.
 - Los errores observados no se usaron para ajustar M3 ni M4.

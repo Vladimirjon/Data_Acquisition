@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-24. M1 a M4 y el gold standard integrados en `main` (PR #44, #49, #52, #54 y #58). M5 ejecutado, a la espera de PR y revisión.
+- **Última actualización:** 2026-12-24. M1 a M4 y el gold standard integrados en `main` (PR #44, #49, #52, #54 y #58). M5 en revisión (PR #59).
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -15,7 +15,7 @@
   - Gold standard y 10 variantes (#20, PR #58): congelados, igual que las reglas de `data_dictionary.md` §9.
   - M5 (#20): M3 acierta 500 de 500 y M4 460 de 500; con las variantes, M3 pierde 11 puntos y M4, 1. Análisis en `docs/m5_results.md`.
 - **Falta, en orden:**
-  - M5 (#20, PR 2), rama `feature/20-validation`: corrida, métricas y análisis hechos. Falta abrir el PR, las pruebas de Jorge en `tests/test_reviewer_m5.py` y su aprobación.
+  - M5 (#20, PR 2), rama `feature/20-validation`: PR #59 abierto y cambios de la revisión de Jorge aplicados. Faltan sus pruebas en `tests/test_reviewer_m5.py` y su aprobación.
   - M6 (#22), M7 (#28), consultas, qrels y M8 (#30), entrega (#34).
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**

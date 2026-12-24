@@ -49,8 +49,13 @@ ROBUSTNESS_KEYS = set(
     " status errors retries latency_s".split()
 )
 METHODS, VERSIONS = ("classical", "llm"), ("original", "variant")
+STATUSES = ("valid", "partial", "invalid", "error")
+EXECUTION_ERRORS = ("timeout", "execution_error", "missing_or_invalid_capture")
+EVIDENCE_KEYS = {"value", "quote", "present_in_html", "supports_value"}
+LLM_ARTIFACTS = {"books_llm.csv", "llm_evidence.jsonl", "books_enriched.jsonl"}
 META_KEYS = ("model_digest", "ollama_version", "client_version")
 PRICE_RE, INT_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?"), re.compile(r"[0-9]+")
+SHA256_RE = re.compile(r"[0-9a-f]{64}")
 WARMUP_MESSAGES = [{"role": "user", "content": "Reply with {}."}]
 WARMUP_SCHEMA = {"type": "object", "properties": {}, "additionalProperties": False}
 INPUT_ERRORS = (OSError, ValueError, KeyError, TypeError, downloader.DownloadInputError)
@@ -209,13 +214,90 @@ def _check_latency(value: object, *, allow_none: bool = False) -> float | None:
     return float(value)
 
 
-def _check_m4_supports(values: dict[str, str] | None, supports: object) -> None:
+def _check_m4_supports(values: dict[str, str], supports: object) -> None:
+    """Require a boolean for each value and null for each empty field."""
     if not isinstance(supports, dict) or set(supports) != set(FIELDS):
         raise _ValidationError("invalid_input")
     for f in FIELDS:
-        sv = supports[f]
-        if type(sv) is not bool and (sv is not None or (values is not None and values[f] != "")):
+        if type(supports[f]) is not (bool if values[f] != "" else type(None)):
             raise _ValidationError("invalid_input")
+
+
+def _check_field_errors(values: dict[str, str], supports: dict | None, errors: list[str]) -> None:
+    """Match each "field: cause" error with the value and support of its field."""
+    unsupported = set()
+    for error in errors:
+        field, _, cause = error.partition(": ")
+        if field not in FIELDS or not cause:
+            raise _ValidationError("invalid_input")
+        if cause == "unsupported_value":
+            unsupported.add(field)
+        elif values[field] != "":
+            raise _ValidationError("invalid_input")
+    if unsupported != {f for f in FIELDS if supports and supports[f] is False}:
+        raise _ValidationError("invalid_input")
+
+
+def _check_result(
+    method: str, values: dict[str, str], supports: dict | None, rec: dict, max_retries: int
+) -> None:
+    """Check status, errors and retries of one document against its values."""
+    status, errors, retries = rec["status"], rec["errors"], rec["retries"]
+    limit = max_retries if method == "llm" else 0
+    if (
+        status not in STATUSES
+        or not isinstance(errors, list)
+        or not all(isinstance(e, str) and e for e in errors)
+        or (status == "valid") != (not errors)
+        or type(retries) is not int
+        or not 0 <= retries <= limit
+    ):
+        raise _ValidationError("invalid_input")
+    has_values = any(values.values())
+    if status in ("invalid", "error") and has_values:
+        raise _ValidationError("invalid_input")
+    if method == "llm":
+        if status == "partial" and not has_values:
+            raise _ValidationError("invalid_input")
+        if status == "error":
+            if len(errors) != 1 or errors[0] not in EXECUTION_ERRORS:
+                raise _ValidationError("invalid_input")
+            return
+        if status == "invalid" and errors == ["invalid_structure"]:
+            return
+    elif status == "invalid" or (status == "error") != any(
+        e.endswith(": invalid_encoding") for e in errors
+    ):
+        raise _ValidationError("invalid_input")
+    _check_field_errors(values, supports, errors)
+
+
+def _evidence_values(evidence: object) -> dict[str, str]:
+    """Return the evidence values in CSV format after checking each entry."""
+    if not isinstance(evidence, dict) or set(evidence) != set(FIELDS):
+        raise _ValidationError("invalid_input")
+    values = {}
+    for f in FIELDS:
+        entry = evidence[f]
+        if not isinstance(entry, dict) or set(entry) != EVIDENCE_KEYS:
+            raise _ValidationError("invalid_input")
+        value, quote, present = entry["value"], entry["quote"], entry["present_in_html"]
+        if value is None:
+            coherent = quote is None and present is None
+        else:
+            has_quote = isinstance(quote, str) and quote.strip() != ""
+            coherent = (
+                value != ""
+                and type(present) is bool
+                and (has_quote or (quote is None and not present))
+                and (present or entry["supports_value"] is not True)
+            )
+        if not coherent:
+            raise _ValidationError("invalid_input")
+        text = "" if value is None else str(value)
+        is_price = f == "price" and PRICE_RE.fullmatch(text)
+        values[f] = f"{Decimal(text):.2f}" if is_price else text
+    return values
 
 
 def _read_csv_map(
@@ -271,7 +353,11 @@ def _load_frozen_llm_report(root: Path, *, check_code: bool = False) -> tuple[di
     req_meta = (*META_KEYS, "hardware")
     if (
         asdict(config) != cfg
-        or not {"books_llm.csv", "llm_evidence.jsonl"} <= set(arts)
+        or type(config.max_retries) is not int
+        or not isinstance(arts, dict)
+        or set(arts) != LLM_ARTIFACTS
+        or not all(isinstance(sha, str) and SHA256_RE.fullmatch(sha) for sha in arts.values())
+        or not isinstance(meta, dict)
         or not all(isinstance(meta.get(k), str) and meta[k].strip() for k in req_meta)
     ):
         raise _ValidationError("invalid_input")
@@ -360,7 +446,11 @@ def _load_change_log(
 
 
 def _load_existing_robustness(
-    jsonl_path: Path, expected_sha: dict[str, dict[str, str]], *, allow_truncated_last: bool
+    jsonl_path: Path,
+    expected_sha: dict[str, dict[str, str]],
+    max_retries: int,
+    *,
+    allow_truncated_last: bool,
 ) -> tuple[dict[tuple[str, str, str], dict], list[bytes], bool]:
     try:
         content = jsonl_path.read_bytes() if jsonl_path.exists() else b""
@@ -382,22 +472,26 @@ def _load_existing_robustness(
         try:
             rec = json.loads(raw_line.decode("utf-8"))
             m, v, d = rec["method"], rec["version"], rec["doc_id"]
+            values, supports = rec["values"], rec["supports_value"]
             if (
                 set(rec) != ROBUSTNESS_KEYS
                 or m not in METHODS
                 or v not in VERSIONS
                 or d not in expected_sha[v]
-                or set(rec["values"]) != set(FIELDS)
+                or not isinstance(values, dict)
+                or set(values) != set(FIELDS)
+                or not all(isinstance(value, str) for value in values.values())
                 or (m, v, d) in records
             ):
                 raise _ValidationError("invalid_input")
             if rec["html_sha256"] != expected_sha[v][d]:
                 raise _ValidationError("config_mismatch")
             _check_latency(rec["latency_s"])
-            if m == "classical" and rec["supports_value"] is not None:
+            if m == "classical" and supports is not None:
                 raise _ValidationError("invalid_input")
             if m == "llm":
-                _check_m4_supports(rec["values"], rec["supports_value"])
+                _check_m4_supports(values, supports)
+            _check_result(m, values, supports, rec, max_retries)
         except INPUT_ERRORS:
             raise _ValidationError("invalid_input") from None
         records[(m, v, d)] = rec
@@ -516,7 +610,7 @@ def _load_robustness_inputs(root: Path, metadata: dict) -> _RunInputs:
     elif jsonl_path.exists():
         raise _ValidationError("invalid_input")
     completed, valid_lines, truncated = _load_existing_robustness(
-        jsonl_path, base.html_sha, allow_truncated_last=True
+        jsonl_path, base.html_sha, config.max_retries, allow_truncated_last=True
     )
     return _RunInputs(base, config, run_metadata, resuming, completed, valid_lines, truncated)
 
@@ -572,7 +666,7 @@ def run_robustness(project_root: Path, transport: Transport, metadata: dict) -> 
 
 
 def _load_llm_evidence(
-    root: Path, sample_set: set[str], l_rows: dict[str, dict[str, str]]
+    root: Path, sample_set: set[str], l_rows: dict[str, dict[str, str]], max_retries: int
 ) -> dict[str, dict]:
     evidence: dict[str, dict] = {}
     try:
@@ -582,11 +676,18 @@ def _load_llm_evidence(
         for line in raw.decode("utf-8")[:-1].split("\n") if raw else []:
             rec = json.loads(line)
             d = rec["doc_id"]
-            if d in evidence or d not in sample_set or not isinstance(rec.get("evidence"), dict):
+            if d in evidence or d not in sample_set:
                 raise _ValidationError("invalid_input")
             _check_latency(rec.get("latency_s"), allow_none=True)
+            values = _evidence_values(rec["evidence"])
+            # A page without a CSV row counts as ten empty outputs, so only its evidence is checked.
+            if d in l_rows and any(l_rows[d][f] != values[f] for f in FIELDS):
+                raise _ValidationError("invalid_input")
             sup = {f: rec["evidence"][f]["supports_value"] for f in FIELDS}
-            _check_m4_supports(l_rows.get(d), sup)
+            _check_m4_supports(values, sup)
+            _check_result(
+                "llm", values, sup, {**rec, "status": rec["validation_status"]}, max_retries
+            )
             evidence[d] = rec
     except INPUT_ERRORS:
         raise _ValidationError("invalid_input") from None
@@ -699,7 +800,10 @@ def _load_eval_inputs(root: Path) -> _EvalInputs:
     metadata = _check_run_doc(run_doc, base, config, report["model_metadata"])
     latencies, invalid_encoding = _check_classical_sample(run_doc, base, "invalid_input")
     robustness, _, _ = _load_existing_robustness(
-        _p(root, ROBUSTNESS_JSONL_PATH), base.html_sha, allow_truncated_last=False
+        _p(root, ROBUSTNESS_JSONL_PATH),
+        base.html_sha,
+        config.max_retries,
+        allow_truncated_last=False,
     )
     expected = {(m, v, e["doc_id"]) for m in METHODS for v in VERSIONS for e in base.entries}
     if set(robustness) != expected:
@@ -708,7 +812,7 @@ def _load_eval_inputs(root: Path) -> _EvalInputs:
         base=base,
         gold=gold,
         llm_rows=llm_rows,
-        llm_evidence=_load_llm_evidence(root, sample_set, llm_rows),
+        llm_evidence=_load_llm_evidence(root, sample_set, llm_rows, config.max_retries),
         robustness=robustness,
         hardware_a=metadata["hardware"],
         hardware_b=report["model_metadata"]["hardware"],
