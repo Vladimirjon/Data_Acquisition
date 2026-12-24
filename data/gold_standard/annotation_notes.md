@@ -48,3 +48,9 @@ Después de cada anotación, un asistente de IA (Claude Code) comparó los valor
 - En la verificación de A señaló que los 5 desacuerdos de §3 parecían selecciones cortadas. A decidió cada uno mirando la ficha.
 
 `gold_extraction.csv` se generó con un script a partir de los valores que ambos integrantes dejaron iguales. `tests/test_gold_extraction.py` comprueba su formato y que cada valor esté completo en la captura; es un control de errores de copia, no la fuente de los valores.
+
+## 5. Parte de B y cumplimiento de R50
+
+B hizo la anotación de sus 25 fichas y la verificación de las 25 de A, y entregó a A los dos archivos resultantes (`gold_B.json` y `verificacion_A.json`).
+
+R50 se cumple: cada integrante anotó 25 fichas y verificó las 25 del otro, los desacuerdos y su resolución están en §3, y ningún valor de referencia sale de Beautiful Soup, M3 ni M4.

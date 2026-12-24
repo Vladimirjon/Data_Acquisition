@@ -337,7 +337,7 @@ La validación del enriquecimiento es conservadora: verifica que cada cita liter
 
 Se aplican por igual a `books_classical.csv` y `books_llm.csv` frente a `gold_extraction.csv`, y se congelan al integrarse en `main`, antes de medir. La normalización solo existe durante la comparación: no modifica ningún archivo.
 
-**Alineación.** Por `doc_id`, sobre las 50 fichas y los 10 campos: 500 comparaciones por método. Una fila ausente equivale a 10 salidas nulas y no sale del denominador. Un `doc_id` duplicado o ajeno a la muestra detiene la evaluación.
+**Alineación.** Por `doc_id`, sobre las 50 fichas y los 10 campos: 500 comparaciones por método. `books_classical.csv` tiene las 1.000 fichas, así que primero se filtra a los 50 `doc_id` de `sample_50.csv`; `books_llm.csv` ya debe traer solo la muestra. Sobre la salida restringida a la muestra, una fila ausente equivale a 10 salidas nulas y no sale del denominador, y un `doc_id` duplicado o ajeno detiene la evaluación.
 
 **Nulos.** Solo `""` es nulo. `0`, `N/A` o `null` son valores.
 
