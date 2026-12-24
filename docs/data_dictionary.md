@@ -264,6 +264,38 @@ La validación del enriquecimiento es conservadora: verifica que cada cita liter
 | `doc_id` | string | No | Identificador compartido entre representaciones | `book_8496bf8dba16` |
 | `text` | string | No | Texto indexable (`""` si faltan todos los campos textuales) | `Example Book Title Science Fiction An example description.` |
 
+### 6.1 Reporte de construcción — `data/processed/corpus_report.json`
+
+Objeto JSON UTF-8/LF, reproducible y publicado al final de la construcción. No
+incluye la fecha de ejecución ni rutas locales. Claves:
+
+| Clave | Contenido |
+|---|---|
+| `universe` | `manifest`, `captures`, `sample` (conteos); `capture_coverage` (capturas/manifiesto), `missing_classical_rows` y `missing_capture_ids` (lista ordenada) |
+| `identity_checks` | Booleanos `full_equal`, `sample_equal`, `sample_subsets` y `metadata_equal`, todos true o la corrida falla |
+| `corpora` | Mapas `a`, `b`, `a50`, `b50`, `c50`: documentos reales y esperados, cobertura, bytes del JSONL, textos vacíos y nulos, duplicados de ID y texto, longitudes en palabras |
+| `classical_null_counts` | Conteos de cadenas vacías por atributo textual/metadato de M3 sobre todo el universo; una fila M3 faltante cuenta sus valores como vacíos |
+| `enrichment_null_counts` | Conteos de escalares null y listas vacías por atributo M4 sobre las 50 fichas |
+| `enrichment_status_counts` | Conteos de valid, partial, invalid, error, incluidos ceros |
+| `enrichment_fallback_count` | Fichas sin valores semánticos retenidos (incluye estados de fallo y casos sin inferencias); C50 copia B50 |
+| `artifact_sha256` | Huellas de los cinco corpus y el CSV de metadatos |
+
+Longitudes: número de palabras separadas por espacios; incluyen los textos vacíos con
+longitud cero; mínimo, máximo, media, mediana y distribución 0, 1–100, 101–500, >500.
+Duplicados de texto: filas excedentes respecto a un representante de cada texto exacto
+(incluido vacío). No se eliminan. Cualquier ID duplicado impide generar la salida.
+Metadatos CSV: conservar cadenas según §3, también 0; si falta M3, los campos textuales
+y metadatos son vacíos, excepto `source_url`, que proviene del manifiesto M2.
+
+En A/A50, para cumplir R72 y #22 se excluyen nodos de precio y filas con encabezados
+de metadatos prohibidos conocidos del HTML de Books to Scrape (UPC/ID, precio/impuesto,
+URL/fecha), además de nodos de scripts/estilos y HTML oculto. Se conservan texto de
+navegación, ruidos restantes y números legítimos de prosa. No ejecutar CSS o JS ni
+generalizar estos selectores a estructuras arbitrarias de otros sitios. En B/B50,
+retirar únicamente el marcador final `...more` de la descripción. En C50, utilizar los
+valores retenidos, no sus citas de M4; no reconsiderar inferencias.
+
+
 ---
 
 ## 7. Consultas, qrels y rankings (M7 y M8)

@@ -12,7 +12,7 @@
 | M3 — Extractor clásico | A (`Vladimirjon`) | B (`Almejandro04`) | [#15](https://github.com/Vladimirjon/Data_Acquisition/issues/15) | [#52](https://github.com/Vladimirjon/Data_Acquisition/pull/52) | B señaló en el [PR #53](https://github.com/Vladimirjon/Data_Acquisition/pull/53) que una captura podía cambiar entre la verificación de su huella y la lectura de M3. Corregido por A en [`637a97b`](https://github.com/Vladimirjon/Data_Acquisition/commit/637a97bcb0173e0240dfcb620bebd2fef2f6dc26), con regresión. [Approve de B sobre `d84f190`](https://github.com/Vladimirjon/Data_Acquisition/pull/52#pullrequestreview-6462824622), sin comentario argumentado; [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51090025900). | [PR #53](https://github.com/Vladimirjon/Data_Acquisition/pull/53), 28 casos de B en `tests/test_reviewer_m3.py`, con [Approve de A sobre `930ad8d`](https://github.com/Vladimirjon/Data_Acquisition/pull/53#pullrequestreview-6462396639) e integrados por A en `576419f`; 401 pruebas tras integrar y 403 con las 2 de la regresión. | [`f17faaa`](https://github.com/Vladimirjon/Data_Acquisition/commit/f17faaa6aabfe2a3744d16f99f98d54a2e22d6b0) |
 | M4 - Extractor LLM | B (`Almejandro04`) | A (`Vladimirjon`) | [#17](https://github.com/Vladimirjon/Data_Acquisition/issues/17) | [#54](https://github.com/Vladimirjon/Data_Acquisition/pull/54) | Corrida v3 congelada `009bcbe`: 50/50; 429 pruebas offline y Ruff verdes. [Request changes de A sobre `dcc9634`](https://github.com/Vladimirjon/Data_Acquisition/pull/54); correcciones verificadas en `e6629ef`. Se conserva `enrich-v3`. [Approve de A sobre `2e4205f`](https://github.com/Vladimirjon/Data_Acquisition/pull/54#pullrequestreview-6490694266); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51502720837). | [PR #55](https://github.com/Vladimirjon/Data_Acquisition/pull/55), casos independientes de A en `tests/test_reviewer_m4.py`, integrados por B; la prueba condicional de v4 se retiró en el [PR #57](https://github.com/Vladimirjon/Data_Acquisition/pull/57) después de su comparación. | [`55a1042`](https://github.com/Vladimirjon/Data_Acquisition/commit/55a104241a5cdda96b24ec98a486a76badd45a44) |
 | M5 — Validación y robustez | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
-| M6 — Construcción del corpus | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
+| M6 - Construcción del corpus | B (`Almejandro04`) | A (`Vladimirjon`) | [#22](https://github.com/Vladimirjon/Data_Acquisition/issues/22) | Pendiente | Especificación `badefe0` enlazada, 498 pruebas propias/previas offline; revisión de A pendiente. | `tests/test_reviewer_m6.py` (pendiente de A) | Pendiente |
 | M7 — Motor de búsqueda | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 
@@ -97,6 +97,56 @@ La validación léxica de enriquecimiento no demuestra implicación semántica (
 - Piloto semántico solicitado por A: cinco fichas fuera de la muestra con semilla 20261223, mismos parámetros/digest de la evaluación, 19 respuestas crudas conservadas en data/processed/m4_enrichment_comparison.json. V3 conserva 28 valores / 13 campos no vacíos, v4 conserva 35 / 18; cobertura mayor pero dos inferencias de público sin justificación y temas copiados del texto. ChatGPT contrastó cada caso con título y descripción, no con resultados de M3 ni Gold; tabla de cinco pares y decisión en §8 de especificación. No se afirma evaluación humana independiente ni generalización estadística.
 - Se mantiene enrich-v3 congelado, porque la cita prueba el origen, no la validez semántica; no se corre ninguna etapa sobre las 50 nuevamente. El candidato v4 no se activa en producción. La prueba de tema abstracto del revisor permanece sin modificación y se solicita acuerdo de A antes de retirarla o revisar su expectativa. Se actualiza el diccionario para hacer explícita esta discrepancia. CSV y artefacto semántico originales intactos, evidencia literal revalidada y huellas verificadas.
 - Actualización de A (2026-12-23): esa prueba se retiró en el [PR #57](https://github.com/Vladimirjon/Data_Acquisition/pull/57) antes de aprobar el #54.
+
+### M6: construcción del corpus (2026-12-24)
+
+- SDD: especificación en primer commit
+  [`badefe0`](https://github.com/Vladimirjon/Data_Acquisition/commit/badefe0b77a072800b691b467fa473e1c403946a),
+  enlazada [en #22](https://github.com/Vladimirjon/Data_Acquisition/issues/22#issuecomment-8043227804)
+  antes de escribir código. La rama parte de `20a1231` (Gold Standard integrado).
+- ChatGPT realizó la implementación y pruebas propias de acuerdo con el contrato
+  acordado; OpenCode (deepseek-v4.1-flash-free) leyó el contexto y generó un borrador
+  tardío de especificación que no se incorporó a la rama; la versión publicada fue
+  revisada y redactada antes del código. Se intentó usar OpenCode (flint-v1.1-free)
+  para pruebas unitarias acotadas; al cerrar esta etapa no había producido casos
+  verificables y no se le atribuye la suite. El shim de Copilot no encontró su CLI.
+- Prompt de preauditoría a Codex y Gemini: contrastar de forma independiente §12,
+  §6, estados de M4, IDs, entradas/salidas, exclusión estructural de metadatos en A,
+  normalización de texto y métricas. Coincidieron en identidad preservada, diferencia
+  entre metadatos estructurados y números legítimos, y en no corregir inferencias
+  congeladas. Se contrastó además cada transformación mediante una implementación
+  auxiliar con lxml distinta de `corpus.py`: coincidieron 1000 A, 1000 B y 50 C,
+  proyecciones A50/B50, 1000 filas de metadatos, cuatro casos C50 sin añadidos, hashes
+  y estadísticas.
+- Revisión de código realizada por Codex y Gemini: evidenció riesgo de incluir
+  texto de un body oculto, fuga de UPC si el encabezado estaba oculto o tenía dos
+  puntos, ausencia de validación de formatos de metadatos y de estado partial
+  inconsistente, y recomendó distinguir nulos de textos vacíos. Se corrigieron y
+  probaron estos límites, así como el fallo con nodos HTML ya descompuestos. No
+  ampliar a tablas arbitrarias de otros sitios; conservar A no selectivo con ruido
+  visible, excluyendo metadatos prohibidos estructurados de Books to Scrape.
+- Codex CLI contrastó el código final y retiró su solicitud técnica de cambios:
+  reporte de nulos, validación de metadatos y eliminación de filas sensibles
+  antes de nodos ocultos, todos con pruebas de regresión. Veredicto técnico de este
+  análisis automatizado: favorable. Gemini, sobre el paquete inicial de revisión
+  y la evidencia de las correcciones (no el diff final íntegro), confirmó que no
+  quedaba un bloqueo contractual real para Books to Scrape y recomendó someter M6
+  a revisión de A. Un oráculo lxml final comprobó 2150 textos, los 1000 metadatos y
+  las seis huellas reportadas sin discrepancias. No equivale a aprobación de A.
+- Corrida real local (sin red ni LLM): 1000 capturas de 1000 URLs, 50 de muestra,
+  A/B 1000, A50/B50/C50 50; metadatos 1000. Todos los controles de identidad true.
+  Descripciones M3 nulas: 2; M4: 3 valid, 45 partial, 2 invalid, 0 error. C50
+  incorpora atributos en 46 fichas y copia B50 en 4. No hay nulos, vacíos ni
+  duplicados por ID/texto en los corpus reales; las pruebas sintéticas conservan
+  esos casos. `corpus_report.json` registra distribuciones y huellas.
+- `uv sync --frozen` y `uv lock --check` pasaron; se instalaron solo dependencias
+  fijadas en el lock. Dos corridas `uv run --offline --frozen python -m
+  books_scraping_ri.corpus --project-root .` generaron siete archivos byte a byte
+  idénticos. Ruff, formato y `pytest` con `--offline --frozen`: 498 pruebas
+  aprobadas (26 propias de M6); no se invocó Ollama ni red en las pruebas.
+- La revisión del integrante A, pruebas independientes, CI en GitHub e integración
+  a main están pendientes; las consultas a herramientas no sustituyen al revisor.
+
 
 ## 4. Resumen de contribuciones individuales
 

@@ -174,4 +174,4 @@ B50 es `""`, nunca un marcador; sigue en el índice de IDs.
   selectivo, B concatenación, C conserva B en fallos, metadatos aparte).
 - Verificar conjuntos, conservación de documentos vacíos, nulos/cero, texto duplicado,
   orden de atributos, métricas del reporte y determinismo; errores de entrada sin
-  mutar fuentes, sin red ni LLM.\n
+  mutar fuentes, sin red ni LLM.
