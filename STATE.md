@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-24. M1 a M4 y el gold standard integrados en `main` (PR #44, #49, #52, #54 y #58). M5 en revisión (PR #59).
+- **Última actualización:** 2026-12-25. M1 a M4, M6 y el gold standard integrados en `main` (PR #44, #49, #52, #54, #58 y #60). M5 en revisión (PR #59).
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -14,9 +14,9 @@
   - M4 (#17): 50 fichas con `literal-v3` y `enrich-v3`, congelados. `enrich-v4` se descartó en una prueba fuera de la muestra: el corpus C añadirá poco vocabulario sobre el B (declarar en M6 y M8).
   - Gold standard y 10 variantes (#20, PR #58): congelados, igual que las reglas de `data_dictionary.md` §9.
   - M5 (#20): M3 acierta 500 de 500 y M4 460 de 500; con las variantes, M3 pierde 11 puntos y M4, 1. Análisis en `docs/m5_results.md`.
+  - M6 (#22): corpus A y B con 1000 documentos, y A50, B50 y C50 con los mismos 50 `doc_id`. C50 añade atributos a 46 fichas.
 - **Falta, en orden:**
-  - M5 (#20, PR 2), rama `feature/20-validation`: PR #59 abierto y cambios de las dos revisiones de Jorge aplicados. Faltan sus pruebas en `tests/test_reviewer_m5.py` y su aprobación.
-  - M6 (#22): PR #60 de Jorge abierto, revisa Johann.
+  - M5 (#20, PR 2), rama `feature/20-validation`: PR #59 abierto y cambios de las dos revisiones de Jorge aplicados. Sus pruebas ya están integradas (PR #62). Falta su nueva aprobación tras traer M6 desde `main`.
   - M7 (#28), consultas, qrels y M8 (#30), entrega (#34).
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**
