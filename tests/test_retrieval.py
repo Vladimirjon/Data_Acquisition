@@ -480,8 +480,10 @@ def test_run_valid_all_empty_corpora(tmp_path: Path) -> None:
         "wrong_query_columns",
         "non_string_text",
         "empty_doc_id",
+        "doc_id_with_line_break",
         "duplicate_doc_id",
         "empty_query_id",
+        "padded_query_id",
         "duplicate_query_id",
         "blank_query_text",
         "invalid_model",
@@ -526,10 +528,14 @@ def test_errors_invalid_input_preserve_existing_files(
         corpus_a50.write_bytes(b'{"doc_id":"d1","text":null}\n')
     elif case == "empty_doc_id":
         corpus_a50.write_bytes(b'{"doc_id":"   ","text":"hi"}\n')
+    elif case == "doc_id_with_line_break":
+        corpus_a50.write_bytes(b'{"doc_id":"d\\r1","text":"hi"}\n')
     elif case == "duplicate_doc_id":
         corpus_a50.write_bytes(b'{"doc_id":"d1","text":"a"}\n{"doc_id":"d1","text":"b"}\n')
     elif case == "empty_query_id":
         write_queries(queries_csv, [("", "red", "need")])
+    elif case == "padded_query_id":
+        write_queries(queries_csv, [("Q1 ", "red", "need")])
     elif case == "duplicate_query_id":
         write_queries(queries_csv, [("Q1", "red", "n1"), ("Q1", "blue", "n2")])
     elif case == "blank_query_text":
@@ -596,6 +602,17 @@ def test_errors_misaligned_corpora_preserve_existing_files(
     enc = FakeEncoder({"red dragon": [1.0, 0.0]}, {"different": [1.0, 0.0]})
     code = retrieval.run(tmp_path, model, encoder=enc if model == "dense" else None)
     assert code == 2
+    assert json.loads(capsys.readouterr().out) == {"error": "misaligned_corpora"}
+    assert snapshot_processed(tmp_path) == before
+
+
+def test_sample_outside_catalogue_is_misaligned(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    catalogue = {"other": "red dragon"}
+    build_workspace(tmp_path, full_docs={"a": catalogue, "b": catalogue})
+    before = snapshot_processed(tmp_path)
+    assert retrieval.run(tmp_path, "bm25") == 2
     assert json.loads(capsys.readouterr().out) == {"error": "misaligned_corpora"}
     assert snapshot_processed(tmp_path) == before
 

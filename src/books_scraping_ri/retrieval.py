@@ -34,6 +34,7 @@ STOP_WORDS = frozenset(
     "that the their then there these they this to was will with".split()
 )
 TOKEN_RE = re.compile(r"[^\W_]+")
+QUERY_ID_RE = re.compile(r"Q[1-9][0-9]*")
 CORPORA_BY_MODEL: dict[str, tuple[str, ...]] = {
     "bm25": ("A50", "B50", "C50", "A_full", "B_full"),
     "dense": ("A50", "B50", "C50"),
@@ -226,7 +227,7 @@ def _read_queries(root: Path) -> dict[str, str]:
     queries: dict[str, str] = {}
     for row in downloader._read_rows(path, QUERY_FIELDS):
         query_id, query_text = row["query_id"], row["query_text"]
-        if not query_id.strip() or query_id in queries or not query_text.strip():
+        if not QUERY_ID_RE.fullmatch(query_id) or query_id in queries or not query_text.strip():
             raise ValueError("invalid query row")
         queries[query_id] = query_text
     if not queries:
@@ -251,7 +252,7 @@ def _read_corpus(root: Path, relative: Path) -> dict[str, str]:
         if not isinstance(row, dict) or set(row) != {"doc_id", "text"}:
             raise ValueError("invalid corpus record")
         doc_id, text = row["doc_id"], row["text"]
-        if not isinstance(doc_id, str) or not doc_id.strip() or doc_id in documents:
+        if not isinstance(doc_id, str) or doc_id.split() != [doc_id] or doc_id in documents:
             raise ValueError("invalid corpus doc_id")
         if not isinstance(text, str):
             raise ValueError("invalid corpus text")
@@ -289,7 +290,9 @@ def _load_inputs(
         raise _RunError("invalid_input") from exc
     if not (corpora["A50"].keys() == corpora["B50"].keys() == corpora["C50"].keys()):
         raise _RunError("misaligned_corpora")
-    if model == "bm25" and corpora["A_full"].keys() != corpora["B_full"].keys():
+    if model == "bm25" and not (
+        corpora["A50"].keys() <= corpora["A_full"].keys() == corpora["B_full"].keys()
+    ):
         raise _RunError("misaligned_corpora")
     return queries, corpora, destinations
 
