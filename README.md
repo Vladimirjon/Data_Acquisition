@@ -53,20 +53,14 @@ uv lock
 uv export --frozen --no-hashes -o requirements.txt
 ```
 
-## Configuración (`.env`)
+## Configuración
 
-La opción por defecto para M4 es **Ollama local** (sin costo de API ni claves de pago; el costo es cómputo local).
+No hace falta crear un `.env`: ningún módulo lo lee. [`.env.example`](.env.example) reúne los valores de referencia.
 
-- En Linux / macOS:
-  ```bash
-  cp .env.example .env
-  ```
-- En Windows (PowerShell):
-  ```powershell
-  Copy-Item .env.example .env
-  ```
+- **M1 y M2:** la política de solicitudes está fijada en `fetcher.py`.
+- **M4:** usa **Ollama local** en `http://127.0.0.1:11434`, sin costo de API ni claves de pago; el costo es cómputo local. El modelo por defecto es `qwen3:4b-instruct` y se cambia con `--model`.
 
-Ajustar `OLLAMA_HOST` y `OLLAMA_MODEL` según el equipo local. **Nunca** subir `.env` ni API keys al repositorio.
+**Nunca** subir `.env` ni API keys al repositorio.
 
 ## Verificación del entorno y pruebas
 
@@ -81,18 +75,32 @@ uv run --frozen pytest -q
 
 ## Ejecución por fase y reproducción de experimentos
 
-> Estado actual: fundación y exploración del sitio completadas; ningún módulo implementado todavía. Los comandos de ejecución específicos de cada fase se añadirán en esta tabla conforme se integren los PRs de M1–M8.
+> M1 a M4 están integrados en `main` y M5 está en revisión. Los comandos de cada módulo están debajo de la tabla; los de M6 a M8 se añadirán con sus PRs.
 
 | Fase | Estado | Artefactos clave |
 |---|---|---|
-| Iteración 0 — Exploración y contratos | Exploración hecha (`site-exploration-arch`); `PENDIENTE` (`crawl-policy-robots`, `data-contracts-dict`) | `docs/architecture.md`, `docs/data_dictionary.md`, `tests/fixtures/` |
+| Iteración 0 — Exploración y contratos | Exploración (#3), política de solicitudes (#4) y contratos (#5) integrados | `docs/architecture.md`, `docs/data_dictionary.md`, `tests/fixtures/` |
 | Iteración 1 — Adquisición (M1–M2) | M1 (#6) y M2 (#8) integrados | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
 | Iteración 2 — Gold standard y extractores (M3–M4) | M3 (#15) y M4 (#17) integrados; gold standard y 10 variantes (#20) integrados | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
-| Iteración 3 — Validación y corpus (M5–M6) | M5 (#20) ejecutado, en revisión: [resultados](docs/m5_results.md); M6 (#22) `PENDIENTE` | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
-| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | `PENDIENTE` (`ir-queries-design`…`integration-e2e-test`) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
-| Entrega — Notebook e informe | `PENDIENTE` (`notebook-experiments`…`final-delivery-release`) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
+| Iteración 3 — Validación y corpus (M5–M6) | M5 (#20) ejecutado, en revisión: [resultados](docs/m5_results.md); M6 (#22) en revisión | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
+| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | `PENDIENTE`: M7 (#28), consultas, qrels y M8 (#30) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
+| Entrega — Notebook e informe | `PENDIENTE` (#34) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
 
 Comando de M1: `uv run --frozen python -m books_scraping_ri.crawler [--resume-reason TEXTO]`.
+
+Comando de M4, con Ollama local. Reemplaza los resultados congelados, así que solo se repite para reproducirlos en otra copia:
+
+```bash
+uv run --frozen --group llm python -m books_scraping_ri.llm_scraper --max-retries 1 --hardware "EQUIPO"
+```
+
+Comandos de M5. `evaluate` y `plot` no necesitan Ollama y, con los mismos datos, generan los mismos archivos. `robustness` sí lo necesita y continúa una corrida interrumpida:
+
+```bash
+uv run --frozen --group llm python -m books_scraping_ri.validation robustness --hardware "EQUIPO"
+uv run --frozen python -m books_scraping_ri.validation evaluate
+uv run --frozen --group notebook python -m books_scraping_ri.validation plot
+```
 
 ## M2: descarga y muestra
 
@@ -179,28 +187,33 @@ y no escribe archivos.
 │   ├── architecture.md
 │   ├── data_dictionary.md
 │   ├── enunciado.md
+│   ├── m5_results.md
 │   ├── planning/
 │   │   ├── backlog.json
 │   │   ├── backlog.md
 │   │   └── github_setup.md
 │   ├── review_log.md
 │   └── specifications/
-│       └── _TEMPLATE.md
+│       ├── _TEMPLATE.md
+│       └── M1_crawler.md … M5_validation.md
 ├── notebooks/
 ├── src/
 │   └── books_scraping_ri/
 │       ├── __init__.py
 │       ├── crawler.py
+│       ├── fetcher.py
 │       ├── downloader.py
+│       ├── sample.py
 │       ├── classical_scraper.py
 │       ├── llm_scraper.py
+│       ├── m4_review.py
 │       ├── validation.py
 │       ├── corpus.py
 │       ├── retrieval.py
 │       └── evaluation.py
 └── tests/
     ├── fixtures/
-    └── test_smoke.py
+    └── test_*.py
 ```
 
 ## Documentación
@@ -211,6 +224,7 @@ y no escribe archivos.
 - Diccionario de datos y contratos: [`docs/data_dictionary.md`](docs/data_dictionary.md)
 - Backlog planificado: [`docs/planning/backlog.md`](docs/planning/backlog.md) y [`docs/planning/backlog.json`](docs/planning/backlog.json)
 - Configuración aplicada en GitHub: [`docs/planning/github_setup.md`](docs/planning/github_setup.md)
+- Resultados de M5: [`docs/m5_results.md`](docs/m5_results.md)
 - Registro de revisiones y uso de IA: [`docs/review_log.md`](docs/review_log.md)
 - Plantilla de especificaciones SDD: [`docs/specifications/_TEMPLATE.md`](docs/specifications/_TEMPLATE.md)
 - Guía de contribución y GitHub Flow: [`CONTRIBUTING.md`](CONTRIBUTING.md)

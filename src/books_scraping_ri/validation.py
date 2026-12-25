@@ -52,13 +52,26 @@ METHODS, VERSIONS = ("classical", "llm"), ("original", "variant")
 STATUSES = ("valid", "partial", "invalid", "error")
 EXECUTION_ERRORS = ("timeout", "execution_error", "missing_or_invalid_capture")
 EVIDENCE_KEYS = {"value", "quote", "present_in_html", "supports_value"}
+LLM_EVIDENCE_KEYS = set(
+    "doc_id model prompt_version validation_status retries"
+    " latency_s input_tokens output_tokens evidence errors".split()
+)
 LLM_ARTIFACTS = {"books_llm.csv", "llm_evidence.jsonl", "books_enriched.jsonl"}
 META_KEYS = ("model_digest", "ollama_version", "client_version")
+RUN_KEYS = {"model_metadata", "config", "file_sha256", "classical_sample", "run_at"}
 PRICE_RE, INT_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?"), re.compile(r"[0-9]+")
+CSV_PRICE_RE, CSV_INT_RE = re.compile(r"[0-9]+\.[0-9]{2}"), re.compile(r"0|[1-9][0-9]*")
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
 WARMUP_MESSAGES = [{"role": "user", "content": "Reply with {}."}]
 WARMUP_SCHEMA = {"type": "object", "properties": {}, "additionalProperties": False}
-INPUT_ERRORS = (OSError, ValueError, KeyError, TypeError, downloader.DownloadInputError)
+INPUT_ERRORS = (
+    OSError,
+    ValueError,
+    KeyError,
+    TypeError,
+    RecursionError,
+    downloader.DownloadInputError,
+)
 
 
 class _ValidationError(Exception):
@@ -72,6 +85,7 @@ class _Base(NamedTuple):
 
     history: downloader._History
     sample_ids: list[str]
+    sample_urls: dict[str, str]
     entries: list[dict]
     classical_rows: dict[str, dict[str, str]]
     classical_sha: str
@@ -202,16 +216,45 @@ def summarize(comparisons: list[dict]) -> dict:
 def _read_json(path: Path) -> object:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         raise _ValidationError("invalid_input") from None
 
 
 def _check_latency(value: object, *, allow_none: bool = False) -> float | None:
     if value is None and allow_none:
         return None
-    if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+    if type(value) not in (int, float):
         raise _ValidationError("invalid_input")
-    return float(value)
+    try:
+        val = float(value)
+    except OverflowError:
+        raise _ValidationError("invalid_input") from None
+    if not math.isfinite(val) or val < 0:
+        raise _ValidationError("invalid_input")
+    return val
+
+
+def _check_csv_values(values: dict[str, str]) -> None:
+    """Validate CSV-formatted field values against §3 formats, types and ranges."""
+    for f in FIELDS:
+        raw = values[f]
+        if raw == "":
+            continue
+        if f == "price":
+            if not CSV_PRICE_RE.fullmatch(raw):
+                raise _ValidationError("invalid_input")
+            parsed: object = float(raw)
+        elif f in {"rating", "available_stock", "number_of_reviews"}:
+            if not CSV_INT_RE.fullmatch(raw):
+                raise _ValidationError("invalid_input")
+            try:
+                parsed = int(raw)
+            except ValueError:
+                raise _ValidationError("invalid_input") from None
+        else:
+            parsed = raw
+        if not llm_scraper._valid_value(f, parsed):
+            raise _ValidationError("invalid_input")
 
 
 def _check_m4_supports(values: dict[str, str], supports: object) -> None:
@@ -265,10 +308,17 @@ def _check_result(
             return
         if status == "invalid" and errors == ["invalid_structure"]:
             return
-    elif status == "invalid" or (status == "error") != any(
-        e.endswith(": invalid_encoding") for e in errors
-    ):
-        raise _ValidationError("invalid_input")
+    else:
+        error_fields = {e.partition(": ")[0] for e in errors}
+        missing_cause = any(
+            f != "description" and values[f] == "" and f not in error_fields for f in FIELDS
+        )
+        if (
+            status == "invalid"
+            or (status == "error") != any(e.endswith(": invalid_encoding") for e in errors)
+            or missing_cause
+        ):
+            raise _ValidationError("invalid_input")
     _check_field_errors(values, supports, errors)
 
 
@@ -287,16 +337,19 @@ def _evidence_values(evidence: object) -> dict[str, str]:
         else:
             has_quote = isinstance(quote, str) and quote.strip() != ""
             coherent = (
-                value != ""
+                llm_scraper._valid_value(f, value)
                 and type(present) is bool
                 and (has_quote or (quote is None and not present))
                 and (present or entry["supports_value"] is not True)
             )
         if not coherent:
             raise _ValidationError("invalid_input")
-        text = "" if value is None else str(value)
-        is_price = f == "price" and PRICE_RE.fullmatch(text)
-        values[f] = f"{Decimal(text):.2f}" if is_price else text
+        if value is None:
+            values[f] = ""
+        elif f == "price":
+            values[f] = f"{Decimal(str(value)):.2f}"
+        else:
+            values[f] = str(value)
     return values
 
 
@@ -330,14 +383,19 @@ def _load_base(root: Path) -> _Base:
     ):
         raise _ValidationError("invalid_input")
     sample_set = set(sample_rows)
+    sample_urls = {d: row["source_url"] for d, row in sample_rows.items()}
     entries = _load_change_log(root, manifest, history, sample_set)
+    classical_rows = _read_csv_map(
+        root, CLASSICAL_CSV_PATH, classical_scraper.CSV_FIELDS, sample_set, skip=True
+    )
+    if any(row["source_url"] != sample_urls[d] for d, row in classical_rows.items()):
+        raise _ValidationError("invalid_input")
     return _Base(
         history=history,
         sample_ids=list(sample_rows),
+        sample_urls=sample_urls,
         entries=entries,
-        classical_rows=_read_csv_map(
-            root, CLASSICAL_CSV_PATH, classical_scraper.CSV_FIELDS, sample_set, skip=True
-        ),
+        classical_rows=classical_rows,
         classical_sha=downloader._digest(_p(root, CLASSICAL_CSV_PATH).read_bytes()),
         html_sha={v: {e["doc_id"]: e[f"{v}_sha256"] for e in entries} for v in VERSIONS},
     )
@@ -351,9 +409,15 @@ def _load_frozen_llm_report(root: Path, *, check_code: bool = False) -> tuple[di
     except (KeyError, TypeError):
         raise _ValidationError("invalid_input") from None
     req_meta = (*META_KEYS, "hardware")
+    prompt_ver = report.get("literal_prompt_version")
     if (
         asdict(config) != cfg
+        or not isinstance(config.model, str)
+        or not config.model.strip()
+        or not isinstance(prompt_ver, str)
+        or not prompt_ver.strip()
         or type(config.max_retries) is not int
+        or config.max_retries < 0
         or not isinstance(arts, dict)
         or set(arts) != LLM_ARTIFACTS
         or not all(isinstance(sha, str) and SHA256_RE.fullmatch(sha) for sha in arts.values())
@@ -378,16 +442,24 @@ def _load_frozen_llm_report(root: Path, *, check_code: bool = False) -> tuple[di
 
 def _check_run_doc(run_doc: object, base: _Base, config: Config, frozen: dict) -> dict:
     """Check that a saved run used the frozen model, configuration and HTML files."""
-    if not isinstance(run_doc, dict) or not isinstance(run_doc.get("model_metadata"), dict):
+    if not isinstance(run_doc, dict) or set(run_doc) != RUN_KEYS:
         raise _ValidationError("invalid_input")
-    metadata = run_doc["model_metadata"]
-    if not isinstance(metadata.get("hardware"), str) or not metadata["hardware"].strip():
+    metadata, run_at = run_doc["model_metadata"], run_doc["run_at"]
+    if (
+        not isinstance(metadata, dict)
+        or set(metadata) != {"model", *META_KEYS, "hardware"}
+        or not isinstance(metadata["hardware"], str)
+        or not metadata["hardware"].strip()
+        or not isinstance(run_at, str)
+        or not downloader._date_valid(run_at)
+    ):
         raise _ValidationError("invalid_input")
     if (
-        run_doc.get("config") != asdict(config)
-        or run_doc.get("file_sha256") != base.html_sha
-        or metadata.get("model") != config.model
-        or any(metadata.get(key) != frozen[key] for key in META_KEYS)
+        # Compared as JSON because in Python True == 1 and 0 == 0.0.
+        json.dumps(run_doc["config"], sort_keys=True) != json.dumps(asdict(config), sort_keys=True)
+        or run_doc["file_sha256"] != base.html_sha
+        or metadata["model"] != config.model
+        or any(metadata[key] != frozen[key] for key in META_KEYS)
     ):
         raise _ValidationError("config_mismatch")
     return metadata
@@ -405,11 +477,13 @@ def _check_classical_sample(run_doc: dict, base: _Base, sha_cause: str) -> tuple
     if saved["csv_sha256"] != base.classical_sha:
         raise _ValidationError(sha_cause)
     latencies, invalid = saved["latency_s"], saved["invalid_encoding"]
+    # A page with invalid encoding leaves its ten fields empty in the CSV.
+    empty_rows = sum(not any(row[f] for f in FIELDS) for row in base.classical_rows.values())
     if (
         not isinstance(latencies, dict)
         or set(latencies) != set(base.classical_rows)
         or type(invalid) is not int
-        or invalid < 0
+        or not 0 <= invalid <= empty_rows
     ):
         raise _ValidationError("invalid_input")
     return [_check_latency(latencies[doc_id]) for doc_id in base.classical_rows], invalid
@@ -490,6 +564,7 @@ def _load_existing_robustness(
             if m == "classical" and supports is not None:
                 raise _ValidationError("invalid_input")
             if m == "llm":
+                _check_csv_values(values)
                 _check_m4_supports(values, supports)
             _check_result(m, values, supports, rec, max_retries)
         except INPUT_ERRORS:
@@ -666,7 +741,12 @@ def run_robustness(project_root: Path, transport: Transport, metadata: dict) -> 
 
 
 def _load_llm_evidence(
-    root: Path, sample_set: set[str], l_rows: dict[str, dict[str, str]], max_retries: int
+    root: Path,
+    sample_set: set[str],
+    l_rows: dict[str, dict[str, str]],
+    max_retries: int,
+    model: str,
+    prompt_version: str,
 ) -> dict[str, dict]:
     evidence: dict[str, dict] = {}
     try:
@@ -675,10 +755,21 @@ def _load_llm_evidence(
             raise _ValidationError("invalid_input")
         for line in raw.decode("utf-8")[:-1].split("\n") if raw else []:
             rec = json.loads(line)
+            if not isinstance(rec, dict) or set(rec) != LLM_EVIDENCE_KEYS:
+                raise _ValidationError("invalid_input")
             d = rec["doc_id"]
             if d in evidence or d not in sample_set:
                 raise _ValidationError("invalid_input")
-            _check_latency(rec.get("latency_s"), allow_none=True)
+            if (
+                rec["model"] != model
+                or rec["prompt_version"] != prompt_version
+                or any(
+                    rec[k] is not None and (type(rec[k]) is not int or rec[k] < 0)
+                    for k in ("input_tokens", "output_tokens")
+                )
+            ):
+                raise _ValidationError("invalid_input")
+            _check_latency(rec["latency_s"], allow_none=True)
             values = _evidence_values(rec["evidence"])
             # A page without a CSV row counts as ten empty outputs, so only its evidence is checked.
             if d in l_rows and any(l_rows[d][f] != values[f] for f in FIELDS):
@@ -691,7 +782,7 @@ def _load_llm_evidence(
             evidence[d] = rec
     except INPUT_ERRORS:
         raise _ValidationError("invalid_input") from None
-    if not set(l_rows) <= set(evidence):
+    if set(evidence) != sample_set:
         raise _ValidationError("invalid_input")
     return evidence
 
@@ -790,12 +881,16 @@ def _load_eval_inputs(root: Path) -> _EvalInputs:
     gold = _read_csv_map(root, GOLD_PATH, GOLD_FIELDS, sample_set)
     if len(gold) != SAMPLE_SIZE:
         raise _ValidationError("invalid_input")
+    for row in gold.values():
+        _check_csv_values(row)
     report, config = _load_frozen_llm_report(root)
     processed = _p(root, "data/processed")
     for name, sha in report["artifact_sha256"].items():
         if downloader._digest(_p(processed, name).read_bytes()) != sha:
             raise _ValidationError("invalid_input")
     llm_rows = _read_csv_map(root, LLM_CSV_PATH, llm_scraper.CSV_FIELDS, sample_set)
+    if any(row["source_url"] != base.sample_urls[d] for d, row in llm_rows.items()):
+        raise _ValidationError("invalid_input")
     run_doc = _read_json(_p(root, ROBUSTNESS_RUN_PATH))
     metadata = _check_run_doc(run_doc, base, config, report["model_metadata"])
     latencies, invalid_encoding = _check_classical_sample(run_doc, base, "invalid_input")
@@ -812,7 +907,14 @@ def _load_eval_inputs(root: Path) -> _EvalInputs:
         base=base,
         gold=gold,
         llm_rows=llm_rows,
-        llm_evidence=_load_llm_evidence(root, sample_set, llm_rows, config.max_retries),
+        llm_evidence=_load_llm_evidence(
+            root,
+            sample_set,
+            llm_rows,
+            config.max_retries,
+            config.model,
+            report["literal_prompt_version"],
+        ),
         robustness=robustness,
         hardware_a=metadata["hardware"],
         hardware_b=report["model_metadata"]["hardware"],
@@ -920,6 +1022,15 @@ def evaluate(project_root: Path) -> int:
     return 0
 
 
+def _check_accuracy(value: object) -> float:
+    if value is None:
+        return 0.0
+    val = _check_latency(value)
+    if val is None or val > 1.0:
+        raise _ValidationError("invalid_input")
+    return val
+
+
 def plot(project_root: Path) -> int:
     """Render accuracy-by-field and log-scale median latency chart from m5_metrics.json."""
     try:
@@ -927,17 +1038,31 @@ def plot(project_root: Path) -> int:
         m = _read_json(_p(root, METRICS_PATH))
         s3, s4 = m["sample"]["classical"], m["sample"]["llm"]
         r3, r4 = m["robustness"]["classical"]["original"], m["robustness"]["llm"]["original"]
-        sn, rn = m.get("sample_size", SAMPLE_SIZE), m.get("robustness_size", ROBUSTNESS_SIZE)
+        sn, rn = m["sample_size"], m["robustness_size"]
+        if any(type(size) is not int or size < 1 for size in (sn, rn)):
+            raise _ValidationError("invalid_input")
         hw_a, hw_b = s3["latency_s"]["hardware"], s4["latency_s"]["hardware"]
-        acc_m3 = [s3["summary"]["by_field"][f]["accuracy"]["value"] or 0.0 for f in FIELDS]
-        acc_m4 = [s4["summary"]["by_field"][f]["accuracy"]["value"] or 0.0 for f in FIELDS]
-        latencies = [
-            (f"M3, {sn} fichas\nequipo A", s3["latency_s"]["median"]),
-            (f"M4, {sn} fichas\nequipo B", s4["latency_s"]["median"]),
-            (f"M3, {rn} originales\nequipo A", r3["latency_s"]["median"]),
-            (f"M4, {rn} originales\nequipo A", r4["latency_s"]["median"]),
+        if (
+            not isinstance(hw_a, str)
+            or not hw_a.strip()
+            or not isinstance(hw_b, str)
+            or not hw_b.strip()
+        ):
+            raise _ValidationError("invalid_input")
+        acc_m3 = [
+            _check_accuracy(s3["summary"]["by_field"][f]["accuracy"]["value"]) for f in FIELDS
         ]
-        if any(val is None or val <= 0 for _, val in latencies):
+        acc_m4 = [
+            _check_accuracy(s4["summary"]["by_field"][f]["accuracy"]["value"]) for f in FIELDS
+        ]
+        labels = [
+            f"M3, {sn} fichas\nequipo A",
+            f"M4, {sn} fichas\nequipo B",
+            f"M3, {rn} originales\nequipo A",
+            f"M4, {rn} originales\nequipo A",
+        ]
+        lat_vals = [_check_latency(block["latency_s"]["median"]) for block in (s3, s4, r3, r4)]
+        if any(val is None or val <= 0 for val in lat_vals):
             raise _ValidationError("invalid_input")
     except (_ValidationError, KeyError, TypeError, downloader.DownloadInputError):
         return _error("invalid_input")
@@ -956,10 +1081,9 @@ def plot(project_root: Path) -> int:
     ax1.set_xticks(pos, es_labels.split(), rotation=30, ha="right")
     ax1.legend(loc="lower right", framealpha=1.0)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
-    lat_vals = [float(val) for _, val in latencies]
     ax2.bar(range(4), lat_vals, color=["#1f77b4", "#ff7f0e", "#1f77b4", "#ff7f0e"])
     ax2.set(yscale="log", ylabel="Latencia mediana (s, log)", title="Latencia mediana por método")
-    ax2.set_xticks(range(4), [lbl for lbl, _ in latencies], fontsize=8)
+    ax2.set_xticks(range(4), labels, fontsize=8)
     ax2.grid(axis="y", which="both", linestyle="--", alpha=0.4)
     for idx, val in enumerate(lat_vals):
         ax2.text(idx, val, f"{val:.3g} s", ha="center", va="bottom", fontsize=8)

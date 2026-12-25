@@ -230,12 +230,21 @@ def _build_project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict:
         [{"doc_id": d, **books[d]["values"]} for d in sample_ids],
     )
 
+    def _typed_value(field: str, raw: str) -> object:
+        if raw == "":
+            return None
+        if field == "price":
+            return float(raw)
+        if field in {"rating", "available_stock", "number_of_reviews"}:
+            return int(raw)
+        return raw
+
     llm_csv_rows, llm_ev_lines = [], []
     for idx, doc_id in enumerate(sample_ids):
         vals = dict(books[doc_id]["values"])
         ev = {
             f: {
-                "value": None if vals[f] == "" else vals[f],
+                "value": _typed_value(f, vals[f]),
                 "quote": vals[f] or None,
                 "present_in_html": True if vals[f] else None,
                 "supports_value": True if vals[f] else None,
@@ -872,6 +881,11 @@ def test_llm_evidence_unicode_line_separators_and_invalid_utf8(
         ("bad_llm_sha", "invalid_input"),
         ("foreign_llm_id", "invalid_input"),
         ("dup_classical_sample", "invalid_input"),
+        ("bad_classical_source_url", "invalid_input"),
+        ("bad_llm_source_url", "invalid_input"),
+        ("excess_invalid_encoding", "invalid_input"),
+        ("deep_nested_json_eval", "invalid_input"),
+        ("deep_nested_json_rob", "invalid_input"),
     ],
 )
 def test_error_table_conditions_do_not_write(
@@ -925,6 +939,15 @@ def test_error_table_conditions_do_not_write(
         code = validation.run_robustness(
             tmp_path, _make_transport(env["books"]), env["runtime_meta"]
         )
+    elif scenario == "deep_nested_json_rob":
+        (tmp_path / validation.LLM_REPORT_PATH).write_text(
+            "[" * 5000 + "]" * 5000, encoding="utf-8"
+        )
+        before = _snapshot(processed)
+        code = validation.run_robustness(
+            tmp_path, _make_transport(env["books"], calls=calls), env["runtime_meta"]
+        )
+        assert calls == []
     else:
         assert (
             validation.run_robustness(tmp_path, _make_transport(env["books"]), env["runtime_meta"])
@@ -988,6 +1011,35 @@ def test_error_table_conditions_do_not_write(
                 rows = list(downloader._read_rows(c_path, classical_scraper.CSV_FIELDS))
                 sample_row = next(r for r in rows if r["doc_id"] == env["sample_ids"][0])
                 _write_csv(c_path, classical_scraper.CSV_FIELDS, [*rows, sample_row])
+            elif scenario == "bad_classical_source_url":
+                c_path = tmp_path / validation.CLASSICAL_CSV_PATH
+                rows = list(downloader._read_rows(c_path, classical_scraper.CSV_FIELDS))
+                for r in rows:
+                    if r["doc_id"] == env["sample_ids"][0]:
+                        r["source_url"] = BASE_URLS[3]
+                data = _write_csv(c_path, classical_scraper.CSV_FIELDS, rows)
+                run_path = tmp_path / validation.ROBUSTNESS_RUN_PATH
+                run_doc = json.loads(run_path.read_text(encoding="utf-8"))
+                run_doc["classical_sample"]["csv_sha256"] = _sha(data)
+                run_path.write_text(json.dumps(run_doc, indent=2) + "\n", encoding="utf-8")
+            elif scenario == "bad_llm_source_url":
+                llm_csv = tmp_path / validation.LLM_CSV_PATH
+                rows = list(downloader._read_rows(llm_csv, llm_scraper.CSV_FIELDS))
+                rows[0]["source_url"] = BASE_URLS[3]
+                data = _write_csv(llm_csv, llm_scraper.CSV_FIELDS, rows)
+                rep_path = tmp_path / validation.LLM_REPORT_PATH
+                rep = json.loads(rep_path.read_text(encoding="utf-8"))
+                rep["artifact_sha256"]["books_llm.csv"] = _sha(data)
+                rep_path.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+            elif scenario == "excess_invalid_encoding":
+                run_path = tmp_path / validation.ROBUSTNESS_RUN_PATH
+                run_doc = json.loads(run_path.read_text(encoding="utf-8"))
+                run_doc["classical_sample"]["invalid_encoding"] = 1  # Every row has values.
+                run_path.write_text(json.dumps(run_doc, indent=2) + "\n", encoding="utf-8")
+            elif scenario == "deep_nested_json_eval":
+                (tmp_path / validation.ROBUSTNESS_RUN_PATH).write_text(
+                    "[" * 5000 + "]" * 5000, encoding="utf-8"
+                )
             before = _snapshot(processed)
             code = validation.evaluate(tmp_path)
 
@@ -1004,9 +1056,11 @@ def test_error_table_conditions_do_not_write(
         ("rob", float("inf")),
         ("rob", "1.0"),
         ("rob", True),
+        ("rob", 10**400),
         ("ev", -1.0),
         ("ev", float("nan")),
         ("ev", "fast"),
+        ("ev", 10**400),
     ],
 )
 def test_invalid_latencies_rejected_and_null_allowed_in_llm_evidence(
@@ -1114,6 +1168,12 @@ def _empty(rec: dict) -> dict:
     ("method", "change"),
     [
         ("llm", lambda r: {"values": {**r["values"], "rating": 4}}),
+        ("llm", lambda r: {"values": {**r["values"], "price": "12.5"}}),
+        ("llm", lambda r: {"values": {**r["values"], "rating": "9"}}),
+        ("llm", lambda r: {"values": {**r["values"], "available_stock": "05"}}),
+        ("llm", lambda r: {"values": {**r["values"], "currency": "gbp"}}),
+        ("llm", lambda r: {"values": {**r["values"], "image_url": "../../media/a.jpg"}}),
+        ("llm", lambda r: {"values": {**r["values"], "title": " "}}),
         ("llm", lambda r: {"values": list(FIELDS)}),
         ("llm", lambda r: {"status": "done"}),
         ("llm", lambda r: {"status": None}),
@@ -1132,6 +1192,7 @@ def _empty(rec: dict) -> dict:
         ("llm", lambda r: {"retries": 1.0}),
         ("llm", lambda r: {"retries": 2}),  # The frozen configuration allows one.
         ("classical", lambda r: {"retries": 1}),
+        ("classical", lambda r: {"values": {**r["values"], "title": ""}}),
         ("classical", lambda r: {**_empty(r), "status": "invalid", "errors": ["title: x"]}),
         ("classical", lambda r: {**_empty(r), "status": "error", "errors": ["title: x"]}),
     ],
@@ -1152,6 +1213,62 @@ def test_incoherent_robustness_records_rejected(
     rec.update(change(rec))
     path.write_text("\n".join(json.dumps(r) for r in recs) + "\n", encoding="utf-8", newline="\n")
     _run_then_evaluate_rejects(tmp_path, capsys)
+
+
+@pytest.mark.parametrize(
+    ("field", "bad_value"),
+    [
+        ("price", "x"),
+        ("price", "12.5"),
+        ("rating", "9"),
+        ("available_stock", "05"),
+        ("currency", "gbp"),
+        ("image_url", "http://books.toscrape.com/a.jpg"),
+        ("title", " "),
+    ],
+)
+def test_invalid_gold_values_rejected(
+    field: str,
+    bad_value: str,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    assert (
+        validation.run_robustness(tmp_path, _make_transport(env["books"]), env["runtime_meta"]) == 0
+    )
+    gold_path = tmp_path / validation.GOLD_PATH
+    rows = list(downloader._read_rows(gold_path, validation.GOLD_FIELDS))
+    rows[0][field] = bad_value
+    _write_csv(gold_path, validation.GOLD_FIELDS, rows)
+    _run_then_evaluate_rejects(tmp_path, capsys)
+
+
+def test_classical_unreadable_value_in_robustness_counts_as_wrong(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    assert (
+        validation.run_robustness(tmp_path, _make_transport(env["books"]), env["runtime_meta"]) == 0
+    )
+    path = tmp_path / validation.ROBUSTNESS_JSONL_PATH
+    recs = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    target = next(r for r in recs if r["method"] == "classical" and r["version"] == "original")
+    target["values"]["price"] = "x"
+    path.write_text("\n".join(json.dumps(r) for r in recs) + "\n", encoding="utf-8", newline="\n")
+
+    assert validation.evaluate(tmp_path) == 0
+    rows = list(
+        downloader._read_rows(tmp_path / validation.COMPARISONS_PATH, validation.COMPARISON_FIELDS)
+    )
+    row = next(
+        r
+        for r in rows
+        if (r["dataset"], r["method"], r["doc_id"], r["field"])
+        == ("original", "classical", target["doc_id"], "price")
+    )
+    assert row["outcome"] == "wrong"
 
 
 def _change_evidence(root: Path, change) -> None:
@@ -1198,6 +1315,158 @@ def test_evidence_must_match_csv_and_status(
     _run_then_evaluate_rejects(tmp_path, capsys)
 
 
+@pytest.mark.parametrize(
+    "change",
+    [
+        pytest.param(
+            lambda rec: rec["evidence"]["price"].update(
+                value=rec["evidence"]["price"]["value"] + 0.001
+            ),
+            id="price_third_decimal",
+        ),
+        pytest.param(
+            lambda rec: rec["evidence"]["price"].update(
+                value=f"{rec['evidence']['price']['value']:.2f}"
+            ),
+            id="price_as_str",
+        ),
+        pytest.param(
+            lambda rec: rec["evidence"]["rating"].update(
+                value=str(rec["evidence"]["rating"]["value"])
+            ),
+            id="rating_as_str",
+        ),
+        pytest.param(
+            lambda rec: rec["evidence"]["rating"].update(value=True),
+            id="rating_bool",
+        ),
+        pytest.param(
+            lambda rec: rec["evidence"]["rating"].update(value=0),
+            id="rating_below_range",
+        ),
+        pytest.param(
+            lambda rec: rec["evidence"]["rating"].update(value=6),
+            id="rating_above_range",
+        ),
+        *[
+            pytest.param(lambda rec, k=key: rec.pop(k), id=f"missing_{key}")
+            for key in (
+                "doc_id",
+                "model",
+                "prompt_version",
+                "validation_status",
+                "retries",
+                "latency_s",
+                "input_tokens",
+                "output_tokens",
+                "evidence",
+                "errors",
+            )
+        ],
+        pytest.param(lambda rec: rec.update(extra=1), id="extra_key"),
+        pytest.param(lambda rec: rec.update(model=""), id="model_empty"),
+        pytest.param(lambda rec: rec.update(model="   "), id="model_blank"),
+        pytest.param(lambda rec: rec.update(model=None), id="model_none"),
+        pytest.param(lambda rec: rec.update(model=123), id="model_int"),
+        pytest.param(lambda rec: rec.update(model="other:model"), id="model_mismatch"),
+        pytest.param(lambda rec: rec.update(prompt_version=""), id="prompt_version_empty"),
+        pytest.param(lambda rec: rec.update(prompt_version="   "), id="prompt_version_blank"),
+        pytest.param(lambda rec: rec.update(prompt_version=None), id="prompt_version_none"),
+        pytest.param(lambda rec: rec.update(prompt_version=1), id="prompt_version_int"),
+        pytest.param(
+            lambda rec: rec.update(prompt_version="literal-v99"), id="prompt_version_mismatch"
+        ),
+        pytest.param(lambda rec: rec.update(input_tokens=-1), id="input_tokens_neg"),
+        pytest.param(lambda rec: rec.update(input_tokens=True), id="input_tokens_bool"),
+        pytest.param(lambda rec: rec.update(input_tokens=1.5), id="input_tokens_float"),
+        pytest.param(lambda rec: rec.update(input_tokens="100"), id="input_tokens_str"),
+        pytest.param(lambda rec: rec.update(output_tokens=-1), id="output_tokens_neg"),
+        pytest.param(lambda rec: rec.update(output_tokens=False), id="output_tokens_bool"),
+        pytest.param(lambda rec: rec.update(output_tokens=2.0), id="output_tokens_float"),
+        pytest.param(lambda rec: rec.update(output_tokens="50"), id="output_tokens_str"),
+    ],
+)
+def test_evidence_schema_and_field_types_rejected(
+    change, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+    _change_evidence(tmp_path, change)
+    _run_then_evaluate_rejects(tmp_path, capsys)
+
+
+def test_evidence_allows_null_latency_and_tokens(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+    _change_evidence(
+        tmp_path,
+        lambda rec: rec.update(latency_s=None, input_tokens=None, output_tokens=None),
+    )
+    assert validation.evaluate(tmp_path) == 0
+
+
+def test_missing_llm_csv_row_still_validates_evidence_types(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    missing_id = env["sample_ids"][0]
+    l_path = tmp_path / validation.LLM_CSV_PATH
+    l_rows = [
+        r
+        for r in downloader._read_rows(l_path, llm_scraper.CSV_FIELDS)
+        if r["doc_id"] != missing_id
+    ]
+    new_l_bytes = _write_csv(l_path, llm_scraper.CSV_FIELDS, l_rows)
+    rep_path = tmp_path / validation.LLM_REPORT_PATH
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    rep["artifact_sha256"]["books_llm.csv"] = _sha(new_l_bytes)
+    rep_path.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+
+    assert (
+        validation.run_robustness(tmp_path, _make_transport(env["books"]), env["runtime_meta"]) == 0
+    )
+    assert validation.evaluate(tmp_path) == 0
+
+    _change_evidence(tmp_path, lambda rec: rec["evidence"]["rating"].update(value="4"))
+    _run_then_evaluate_rejects(tmp_path, capsys)
+
+
+def test_missing_doc_in_both_llm_csv_and_evidence_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    missing_id = env["sample_ids"][0]
+    l_path = tmp_path / validation.LLM_CSV_PATH
+    l_rows = [
+        r
+        for r in downloader._read_rows(l_path, llm_scraper.CSV_FIELDS)
+        if r["doc_id"] != missing_id
+    ]
+    new_l_bytes = _write_csv(l_path, llm_scraper.CSV_FIELDS, l_rows)
+    ev_path = tmp_path / validation.LLM_EVIDENCE_PATH
+    ev_lines = [
+        line
+        for line in ev_path.read_text(encoding="utf-8").splitlines()
+        if json.loads(line)["doc_id"] != missing_id
+    ]
+    new_ev_bytes = ("\n".join(ev_lines) + "\n").encode("utf-8")
+    ev_path.write_bytes(new_ev_bytes)
+    rep_path = tmp_path / validation.LLM_REPORT_PATH
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    rep["artifact_sha256"]["books_llm.csv"] = _sha(new_l_bytes)
+    rep["artifact_sha256"]["llm_evidence.jsonl"] = _sha(new_ev_bytes)
+    rep_path.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
+
+    assert (
+        validation.run_robustness(tmp_path, _make_transport(env["books"]), env["runtime_meta"]) == 0
+    )
+    _run_then_evaluate_rejects(tmp_path, capsys)
+
+
 def test_unsupported_evidence_with_numeric_price_is_accepted(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -1225,6 +1494,9 @@ def test_unsupported_evidence_with_numeric_price_is_accepted(
         lambda rep: rep.update(artifact_sha256=list(rep["artifact_sha256"])),
         lambda rep: rep.update(model_metadata=[]),
         lambda rep: rep["config"].update(max_retries="1"),
+        lambda rep: rep.pop("literal_prompt_version"),
+        lambda rep: rep.update(literal_prompt_version="   "),
+        lambda rep: rep.update(literal_prompt_version=123),
     ],
 )
 def test_llm_report_structure_and_hashes_required(
@@ -1238,6 +1510,66 @@ def test_llm_report_structure_and_hashes_required(
     change(report)
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     _run_then_evaluate_rejects(tmp_path, capsys)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        pytest.param(lambda run: run.pop("run_at"), id="run_at_missing"),
+        pytest.param(lambda run: run.update(run_at=None), id="run_at_null"),
+        pytest.param(lambda run: run.update(run_at="2026-12-24"), id="run_at_not_utc_datetime"),
+        pytest.param(lambda run: run.update(extra=1), id="extra_key"),
+        pytest.param(lambda run: run["model_metadata"].update(extra=1), id="extra_metadata_key"),
+    ],
+)
+def test_robustness_run_schema_required_to_evaluate_and_resume(
+    change, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+    path = tmp_path / validation.ROBUSTNESS_RUN_PATH
+    run = json.loads(path.read_text(encoding="utf-8"))
+    change(run)
+    path.write_text(json.dumps(run), encoding="utf-8")
+    _run_then_evaluate_rejects(tmp_path, capsys)
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 2
+    assert json.loads(capsys.readouterr().out) == {"error": "invalid_input"}
+
+
+def test_negative_max_retries_rejected_before_calling_model(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    path = tmp_path / validation.LLM_REPORT_PATH
+    report = json.loads(path.read_text(encoding="utf-8"))
+    report["config"]["max_retries"] = -1
+    path.write_text(json.dumps(report), encoding="utf-8")
+    calls: list[str] = []
+    transport = _make_transport(env["books"], calls=calls)
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 2
+    assert json.loads(capsys.readouterr().out) == {"error": "invalid_input"}
+    assert calls == []
+    assert not (tmp_path / validation.ROBUSTNESS_RUN_PATH).exists()
+
+
+@pytest.mark.parametrize("change", [{"max_retries": True}, {"temperature": 0}, {"think": 0}])
+def test_robustness_run_config_types_must_match_report(
+    change: dict,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+    path = tmp_path / validation.ROBUSTNESS_RUN_PATH
+    run = json.loads(path.read_text(encoding="utf-8"))
+    run["config"].update(change)
+    path.write_text(json.dumps(run), encoding="utf-8")
+    capsys.readouterr()
+    assert validation.evaluate(tmp_path) == 2
+    assert json.loads(capsys.readouterr().out) == {"error": "config_mismatch"}
 
 
 def test_evaluate_serializes_json_before_writing_csv(
@@ -1282,22 +1614,7 @@ def test_write_error_preserves_previous_file(
     assert metrics_path.read_bytes() == previous
 
 
-def test_plot_missing_input_and_render(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    assert validation.plot(tmp_path) == 2
-    assert json.loads(capsys.readouterr().out) == {"error": "invalid_input"}
-
-    env = _build_project(tmp_path, monkeypatch)
-    ticks = iter([i * 0.01 for i in range(1, 5000)])
-    monkeypatch.setattr(validation, "CLOCK", lambda: next(ticks))
-    assert (
-        validation.run_robustness(tmp_path, _make_transport(env["books"]), env["runtime_meta"]) == 0
-    )
-    assert validation.evaluate(tmp_path) == 0
-    capsys.readouterr()
-
-    captured: dict[str, object] = {}
+def _stub_matplotlib(monkeypatch: pytest.MonkeyPatch, captured: dict[str, object]) -> None:
     try:
         import matplotlib  # noqa: F401
     except ImportError:
@@ -1331,6 +1648,25 @@ def test_plot_missing_input_and_render(
         monkeypatch.setitem(sys.modules, "matplotlib", fake_mpl)
         monkeypatch.setitem(sys.modules, "matplotlib.pyplot", fake_plt)
 
+
+def test_plot_missing_input_and_render(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert validation.plot(tmp_path) == 2
+    assert json.loads(capsys.readouterr().out) == {"error": "invalid_input"}
+
+    env = _build_project(tmp_path, monkeypatch)
+    ticks = iter([i * 0.01 for i in range(1, 5000)])
+    monkeypatch.setattr(validation, "CLOCK", lambda: next(ticks))
+    assert (
+        validation.run_robustness(tmp_path, _make_transport(env["books"]), env["runtime_meta"]) == 0
+    )
+    assert validation.evaluate(tmp_path) == 0
+    capsys.readouterr()
+
+    captured: dict[str, object] = {}
+    _stub_matplotlib(monkeypatch, captured)
+
     assert validation.plot(tmp_path) == 0
     assert (tmp_path / validation.PLOT_PATH).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
     if "xticks_1" in captured:
@@ -1343,3 +1679,98 @@ def test_plot_missing_input_and_render(
         ]
         assert "rotation" not in kwargs
         assert captured["footer"] == "Equipo A: Equipo A CPU\nEquipo B: Equipo B CPU"
+
+
+def _valid_metrics() -> dict:
+    return {
+        "sample_size": 3,
+        "robustness_size": 2,
+        "sample": {
+            "classical": {
+                "summary": {"by_field": {f: {"accuracy": {"value": 0.9}} for f in FIELDS}},
+                "latency_s": {"median": 0.5, "hardware": "CPU A"},
+            },
+            "llm": {
+                "summary": {"by_field": {f: {"accuracy": {"value": 0.8}} for f in FIELDS}},
+                "latency_s": {"median": 1.2, "hardware": "CPU B"},
+            },
+        },
+        "robustness": {
+            "classical": {"original": {"latency_s": {"median": 0.4}}},
+            "llm": {"original": {"latency_s": {"median": 1.1}}},
+        },
+    }
+
+
+def _set_acc(val: object):
+    return lambda m: m["sample"]["llm"]["summary"]["by_field"]["title"]["accuracy"].update(
+        value=val
+    )
+
+
+def _set_lat(val: object):
+    return lambda m: m["sample"]["llm"]["latency_s"].update(median=val)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        pytest.param(_set_acc(1.2), id="acc_gt_1"),
+        pytest.param(_set_acc(-1), id="acc_neg"),
+        pytest.param(_set_acc(True), id="acc_bool"),
+        pytest.param(_set_acc(float("nan")), id="acc_nan"),
+        pytest.param(_set_acc("0.5"), id="acc_str"),
+        pytest.param(_set_acc([0.5]), id="acc_list"),
+        pytest.param(_set_lat(float("nan")), id="lat_nan"),
+        pytest.param(_set_lat(float("inf")), id="lat_inf"),
+        pytest.param(_set_lat(True), id="lat_bool"),
+        pytest.param(_set_lat(10**400), id="lat_overflow"),
+        pytest.param(_set_lat(0), id="lat_zero"),
+        pytest.param(_set_lat(-1), id="lat_neg"),
+        pytest.param(_set_lat(None), id="lat_none"),
+        pytest.param(
+            lambda m: m["sample"]["classical"]["latency_s"].update(hardware=""),
+            id="hw_a_empty",
+        ),
+        pytest.param(
+            lambda m: m["sample"]["llm"]["latency_s"].update(hardware="   "),
+            id="hw_b_blank",
+        ),
+        pytest.param(
+            lambda m: m["sample"]["llm"]["latency_s"].update(hardware=None),
+            id="hw_b_none",
+        ),
+        pytest.param(lambda m: m.pop("sample_size"), id="sample_size_missing"),
+        pytest.param(lambda m: m.update(sample_size="50"), id="sample_size_str"),
+        pytest.param(lambda m: m.update(robustness_size=0), id="robustness_size_zero"),
+    ],
+)
+def test_plot_rejects_invalid_metrics_without_creating_png(
+    change,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    metrics = _valid_metrics()
+    change(metrics)
+    metrics_path = tmp_path / validation.METRICS_PATH
+    metrics_path.parent.mkdir(parents=True, exist_ok=True)
+    metrics_path.write_text(json.dumps(metrics, allow_nan=True) + "\n", encoding="utf-8")
+    # Block matplotlib import to prove invalid inputs fail before importing it.
+    monkeypatch.setitem(sys.modules, "matplotlib", None)
+
+    assert validation.plot(tmp_path) == 2
+    assert json.loads(capsys.readouterr().out) == {"error": "invalid_input"}
+    assert not (tmp_path / validation.PLOT_PATH).exists()
+
+
+def test_plot_allows_null_accuracy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    metrics = _valid_metrics()
+    metrics["sample"]["llm"]["summary"]["by_field"]["description"]["accuracy"]["value"] = None
+    metrics_path = tmp_path / validation.METRICS_PATH
+    metrics_path.parent.mkdir(parents=True, exist_ok=True)
+    metrics_path.write_text(json.dumps(metrics) + "\n", encoding="utf-8")
+    _stub_matplotlib(monkeypatch, {})
+
+    assert validation.plot(tmp_path) == 0
+    assert (tmp_path / validation.PLOT_PATH).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
