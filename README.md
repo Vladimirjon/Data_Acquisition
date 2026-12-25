@@ -157,13 +157,20 @@ duplicados. C50 añade inferencias validadas de M4 a 46 fichas; las otras cuatro
 B50 (dos `invalid` y dos sin atributos retenidos). Se conserva el conjunto completo
 sin imputar faltantes. A mantiene ruido visible de navegación; se quitan metadatos
 estructurados prohibidos mediante los selectores conocidos de Books to Scrape, no
-mediante eliminación indiscriminada de números de la prosa. Para el contrato y
-estadísticos exactos, consultar [diccionario §6](docs/data_dictionary.md#6-representaciones-del-corpus-m6)
+mediante eliminación indiscriminada de números de la prosa. Como límite, en tres
+fichas (`book_287dd231069b`, `book_33d9df7e7295` y `book_cbd387a7772a`) se conserva
+una URL que forma parte del texto literal de su descripción en A y B, no una URL
+de metadatos añadida al texto. Las tres están fuera de la muestra A50/B50/C50.
+Para el contrato y estadísticos exactos, consultar
+[diccionario §6](docs/data_dictionary.md#6-representaciones-del-corpus-m6)
 y [especificación M6](docs/specifications/M6_corpus.md).
 
 Dos ejecuciones consecutivas deben conservar las huellas de los siete archivos.
-Pruebas propias: `tests/test_corpus_integration.py`; las pruebas independientes y
-aprobación de A son parte de la revisión de #22 y aún están pendientes.
+Pruebas propias: `tests/test_corpus_integration.py`; las 17 pruebas independientes de A
+se aportaron en el [PR #61](https://github.com/Vladimirjon/Data_Acquisition/pull/61)
+(`tests/test_reviewer_m6.py`): 515 pruebas en la suite completa, con Ruff y formato en
+verde. La aprobación formal del PR #60 y su integración en `main` corresponden
+al proceso de revisión por A y aún están pendientes.
 
 
 ## Política de solicitudes
