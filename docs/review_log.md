@@ -12,7 +12,7 @@
 | M3 — Extractor clásico | A (`Vladimirjon`) | B (`Almejandro04`) | [#15](https://github.com/Vladimirjon/Data_Acquisition/issues/15) | [#52](https://github.com/Vladimirjon/Data_Acquisition/pull/52) | B señaló en el [PR #53](https://github.com/Vladimirjon/Data_Acquisition/pull/53) que una captura podía cambiar entre la verificación de su huella y la lectura de M3. Corregido por A en [`637a97b`](https://github.com/Vladimirjon/Data_Acquisition/commit/637a97bcb0173e0240dfcb620bebd2fef2f6dc26), con regresión. [Approve de B sobre `d84f190`](https://github.com/Vladimirjon/Data_Acquisition/pull/52#pullrequestreview-6462824622), sin comentario argumentado; [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51090025900). | [PR #53](https://github.com/Vladimirjon/Data_Acquisition/pull/53), 28 casos de B en `tests/test_reviewer_m3.py`, con [Approve de A sobre `930ad8d`](https://github.com/Vladimirjon/Data_Acquisition/pull/53#pullrequestreview-6462396639) e integrados por A en `576419f`; 401 pruebas tras integrar y 403 con las 2 de la regresión. | [`f17faaa`](https://github.com/Vladimirjon/Data_Acquisition/commit/f17faaa6aabfe2a3744d16f99f98d54a2e22d6b0) |
 | M4 - Extractor LLM | B (`Almejandro04`) | A (`Vladimirjon`) | [#17](https://github.com/Vladimirjon/Data_Acquisition/issues/17) | [#54](https://github.com/Vladimirjon/Data_Acquisition/pull/54) | Corrida v3 congelada `009bcbe`: 50/50; 429 pruebas offline y Ruff verdes. [Request changes de A sobre `dcc9634`](https://github.com/Vladimirjon/Data_Acquisition/pull/54); correcciones verificadas en `e6629ef`. Se conserva `enrich-v3`. [Approve de A sobre `2e4205f`](https://github.com/Vladimirjon/Data_Acquisition/pull/54#pullrequestreview-6490694266); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51502720837). | [PR #55](https://github.com/Vladimirjon/Data_Acquisition/pull/55), casos independientes de A en `tests/test_reviewer_m4.py`, integrados por B; la prueba condicional de v4 se retiró en el [PR #57](https://github.com/Vladimirjon/Data_Acquisition/pull/57) después de su comparación. | [`55a1042`](https://github.com/Vladimirjon/Data_Acquisition/commit/55a104241a5cdda96b24ec98a486a76badd45a44) |
 | M5 — Validación y robustez | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
-| M6 — Construcción del corpus | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
+| M6 - Construcción del corpus | B (`Almejandro04`) | A (`Vladimirjon`) | [#22](https://github.com/Vladimirjon/Data_Acquisition/issues/22) | [#60](https://github.com/Vladimirjon/Data_Acquisition/pull/60) | Especificación `badefe0` enlazada, 498 pruebas propias/previas offline. Revisión de A sobre `b342af3`: sin defectos en `corpus.py`; textos, metadatos y reporte recalculados sin diferencias. Aprobación de A: `PENDIENTE` | [PR #61](https://github.com/Vladimirjon/Data_Acquisition/pull/61), 17 casos de A en `tests/test_reviewer_m6.py`; 515 pruebas con la suite completa. B aprobó `ab15f5c` en #61 e integró mediante [`b5fb350`](https://github.com/Vladimirjon/Data_Acquisition/commit/b5fb350711fe272cd63bab3dac94ea7812dd35a1); tras integrar y aclarar README, 515/515 pruebas rastreadas offline, Ruff y formato verdes. CI del #60 actualizado: `PENDIENTE` | `PENDIENTE` |
 | M7 — Motor de búsqueda | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 | M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
 
@@ -64,6 +64,7 @@ Documentar cada interacción relevante siguiendo el enfoque de verificación ind
 
 | 2026-12-23 | B | M4 / #17: corrida y revisión | ChatGPT verificó los tres artefactos y las capturas; Codex (auditoría estática de código, tests, especificación, diccionario y reporte mediante texto, tras un fallo de acceso al shell) y Gemini Helio (código, tests y especificación adjuntos) revisaron por separado; se contrastaron sus hallazgos con resultados reales y casos sintéticos. | Documentar los riesgos H1–H9 y conservar v3 y las 50 fichas sin correcciones ni regeneraciones posteriores a la congelación. | No tratar `valid` ni el respaldo del validador como exactitud; no atribuir a A las pruebas de IA. | Véase detalle M4 siguiente; ambos revisores de IA recomendaron abrir PR a revisión, no fusionar. | 50 IDs, 3 SHA-256 y correspondencia literal CSV/JSONL; 50 capturas locales revalidadas, 429 pruebas offline bajo bloqueo de sockets, Ruff y formato en verde. Revisión humana independiente pendiente. |
 | 2026-12-23 | A | M4 / #17: revisión del #54 | A pidió revisar el PR de B y decidir si corregirlo o devolverlo. Claude Code revisó el código y los artefactos, escribió las pruebas independientes y redactó la solicitud de cambios; Antigravity (Gemini Neon) hizo la revisión cruzada. | Devolver los cambios a B; revalidar los pares guardados sin repetir la inferencia; probar `enrich-v4` fuera de la muestra antes de repetir las 50. | Corregir sobre la rama de B; quitar todo el filtro léxico, porque dejaba pasar valores inventados. | Citas con entidades HTML marcadas como inexistentes, cita reserializada aceptada como presente, sustituto Unicode que abortaba la escritura y parámetros sin registrar. | Pruebas ejecutadas por A: fallaban los casos que reproducían errores. Claude Code comprobó en `e6629ef` las huellas, 456 valores respaldados y 18 sin respaldo, y que `books_llm.csv` y `books_enriched.jsonl` no cambiaron. |
+| 2026-12-24 | A | M6 / #22: revisión del #60 | A pidió revisar el PR de B y preparar las pruebas independientes. Claude Code revisó el código y los artefactos y definió los casos; Antigravity (Gemini Neon) escribió `tests/test_reviewer_m6.py`; Copilot hizo la revisión cruzada, solo por lectura, y recalculó las estadísticas de B50 de la prueba. | Cubrir los controles que la suite de B no detecta si se retiran: huella de M4, relectura de la captura, cita vacía u origen no permitido, orden de `target_audience`, URL de la muestra y reporte publicado al final. | Dos hallazgos de Copilot: exigir el catálogo ISO 4217 (todas las monedas son GBP) y volver a cotejar las citas en M6 (la especificación lo deja en M4; las 271 están en su campo). | Ninguno en `corpus.py`. Tres descripciones contienen una URL en A y B (`book_287dd231069b`, `book_33d9df7e7295`, `book_cbd387a7772a`), fuera de la muestra; es texto literal y se declara como límite. | A leyó las pruebas antes de presentarlas. Claude Code contrastó los 1000 textos de A (sin contar espacios), 1000 de B y 50 de C con un extractor propio, repitió la corrida dos veces con salidas idénticas e introdujo 19 fallos en `corpus.py`, uno a uno: las pruebas nuevas detectan 18; el restante solo admitiría claves de más en M4, sin efecto en los corpus. |
 
 ### M4: resultados congelados y límites de la revisión (2026-12-23)
 
@@ -97,6 +98,59 @@ La validación léxica de enriquecimiento no demuestra implicación semántica (
 - Piloto semántico solicitado por A: cinco fichas fuera de la muestra con semilla 20261223, mismos parámetros/digest de la evaluación, 19 respuestas crudas conservadas en data/processed/m4_enrichment_comparison.json. V3 conserva 28 valores / 13 campos no vacíos, v4 conserva 35 / 18; cobertura mayor pero dos inferencias de público sin justificación y temas copiados del texto. ChatGPT contrastó cada caso con título y descripción, no con resultados de M3 ni Gold; tabla de cinco pares y decisión en §8 de especificación. No se afirma evaluación humana independiente ni generalización estadística.
 - Se mantiene enrich-v3 congelado, porque la cita prueba el origen, no la validez semántica; no se corre ninguna etapa sobre las 50 nuevamente. El candidato v4 no se activa en producción. La prueba de tema abstracto del revisor permanece sin modificación y se solicita acuerdo de A antes de retirarla o revisar su expectativa. Se actualiza el diccionario para hacer explícita esta discrepancia. CSV y artefacto semántico originales intactos, evidencia literal revalidada y huellas verificadas.
 - Actualización de A (2026-12-23): esa prueba se retiró en el [PR #57](https://github.com/Vladimirjon/Data_Acquisition/pull/57) antes de aprobar el #54.
+
+### M6: construcción del corpus (2026-12-24)
+
+- SDD: especificación en primer commit
+  [`badefe0`](https://github.com/Vladimirjon/Data_Acquisition/commit/badefe0b77a072800b691b467fa473e1c403946a),
+  enlazada [en #22](https://github.com/Vladimirjon/Data_Acquisition/issues/22#issuecomment-8043227804)
+  antes de escribir código. La rama parte de `20a1231` (Gold Standard integrado).
+- ChatGPT realizó la implementación y pruebas propias de acuerdo con el contrato
+  acordado; OpenCode (deepseek-v4.1-flash-free) leyó el contexto y generó un borrador
+  tardío de especificación que no se incorporó a la rama; la versión publicada fue
+  revisada y redactada antes del código. Se intentó usar OpenCode (flint-v1.1-free)
+  para pruebas unitarias acotadas; al cerrar esta etapa no había producido casos
+  verificables y no se le atribuye la suite. El shim de Copilot no encontró su CLI.
+- Prompt de preauditoría a Codex y Gemini: contrastar de forma independiente §12,
+  §6, estados de M4, IDs, entradas/salidas, exclusión estructural de metadatos en A,
+  normalización de texto y métricas. Coincidieron en identidad preservada, diferencia
+  entre metadatos estructurados y números legítimos, y en no corregir inferencias
+  congeladas. Se contrastó además cada transformación mediante una implementación
+  auxiliar con lxml distinta de `corpus.py`: coincidieron 1000 A, 1000 B y 50 C,
+  proyecciones A50/B50, 1000 filas de metadatos, cuatro casos C50 sin añadidos, hashes
+  y estadísticas.
+- Revisión de código realizada por Codex y Gemini: evidenció riesgo de incluir
+  texto de un body oculto, fuga de UPC si el encabezado estaba oculto o tenía dos
+  puntos, ausencia de validación de formatos de metadatos y de estado partial
+  inconsistente, y recomendó distinguir nulos de textos vacíos. Se corrigieron y
+  probaron estos límites, así como el fallo con nodos HTML ya descompuestos. No
+  ampliar a tablas arbitrarias de otros sitios; conservar A no selectivo con ruido
+  visible, excluyendo metadatos prohibidos estructurados de Books to Scrape.
+- Codex CLI contrastó el código final y retiró su solicitud técnica de cambios:
+  reporte de nulos, validación de metadatos y eliminación de filas sensibles
+  antes de nodos ocultos, todos con pruebas de regresión. Veredicto técnico de este
+  análisis automatizado: favorable. Gemini, sobre el paquete inicial de revisión
+  y la evidencia de las correcciones (no el diff final íntegro), confirmó que no
+  quedaba un bloqueo contractual real para Books to Scrape y recomendó someter M6
+  a revisión de A. Un oráculo lxml final comprobó 2150 textos, los 1000 metadatos y
+  las seis huellas reportadas sin discrepancias. No equivale a aprobación de A.
+- Corrida real local (sin red ni LLM): 1000 capturas de 1000 URLs, 50 de muestra,
+  A/B 1000, A50/B50/C50 50; metadatos 1000. Todos los controles de identidad true.
+  Descripciones M3 nulas: 2; M4: 3 valid, 45 partial, 2 invalid, 0 error. C50
+  incorpora atributos en 46 fichas y copia B50 en 4. No hay nulos, vacíos ni
+  duplicados por ID/texto en los corpus reales; las pruebas sintéticas conservan
+  esos casos. `corpus_report.json` registra distribuciones y huellas.
+- `uv sync --frozen` y `uv lock --check` pasaron; se instalaron solo dependencias
+  fijadas en el lock. Dos corridas `uv run --offline --frozen python -m
+  books_scraping_ri.corpus --project-root .` generaron siete archivos byte a byte
+  idénticos. Ruff, formato y `pytest` con `--offline --frozen`: 498 pruebas
+  aprobadas (26 propias de M6); no se invocó Ollama ni red en las pruebas.
+- La revisión del integrante A, pruebas independientes, CI en GitHub e integración
+  a main están pendientes; las consultas a herramientas no sustituyen al revisor.
+- Actualización de A (2026-12-24): las pruebas independientes están en el
+  [PR #61](https://github.com/Vladimirjon/Data_Acquisition/pull/61). [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51683265014) sobre `b342af3`;
+  falta repetirla con estas pruebas integradas y la aprobación de A.
+
 
 ## 4. Resumen de contribuciones individuales
 
