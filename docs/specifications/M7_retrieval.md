@@ -86,9 +86,9 @@ El diccionario §7.3 recoge esta regla y `tests/fixtures/artifacts/rankings_bm25
 
 | Situación | Resultado |
 |---|---|
-| Corpus o consultas ausentes, ilegibles, vacíos, con claves o columnas distintas, `text` no textual, o `doc_id` o `query_id` vacío o duplicado | `invalid_input`, código 2 |
+| Corpus o consultas ausentes, ilegibles, vacíos, con claves o columnas distintas, `text` no textual, `doc_id` o `query_id` vacío o duplicado, `doc_id` con espacios o saltos de línea, o `query_id` sin el formato `Q1`, `Q2`… | `invalid_input`, código 2 |
 | `query_text` vacío o solo con espacios, o `model` distinto de `bm25` y `dense` | `invalid_input`, código 2 |
-| `A50`, `B50` y `C50` no tienen los mismos `doc_id`, o `A_full` y `B_full` tampoco | `misaligned_corpora`, código 2 |
+| `A50`, `B50` y `C50` no tienen los mismos `doc_id`, o `A_full` y `B_full` tampoco, o el catálogo no contiene la muestra (en `bm25`, que lee ambos) | `misaligned_corpora`, código 2 |
 | Falta el grupo `dense` o el modelo no se puede cargar | `model_unavailable`, código 2 |
 | El modelo falla al codificar, o devuelve un vector nulo, no finito, de otra dimensión o en distinta cantidad que los textos | `invalid_embedding`, código 2 |
 | Fallo al escribir | `write_error`, código 1 |
@@ -98,6 +98,7 @@ El diccionario §7.3 recoge esta regla y `tests/fixtures/artifacts/rankings_bm25
 - Cada CSV se escribe con un temporal en el mismo directorio y `os.replace`. Si uno falla, conserva su versión anterior.
 - Las consultas con menos de 10 resultados se informan en la salida de error y no son un fallo.
 - Un corpus cuyos textos están todos vacíos es válido y no devuelve resultados.
+- `run` no exige cinco consultas ni revisa `information_need`: eso se comprueba al congelar `queries.csv` (#30).
 
 El módulo no hace solicitudes al sitio. La primera corrida de `dense` descarga el modelo de Hugging Face; las siguientes usan la copia local. El modelo es público y se pide sin el token de Hugging Face que pueda haber en el equipo. Las pruebas no instalan el grupo `dense` ni descargan nada.
 
