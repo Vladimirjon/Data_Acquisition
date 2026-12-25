@@ -63,7 +63,7 @@ La ficha del modelo indica que se entrenó con textos de hasta 250 tokens y que 
 
 Truncar a 250 descartaría texto en casi todos los documentos de A. En C50 el enriquecimiento va al final, así que truncar podría borrar justo la diferencia con B50.
 
-Por eso el texto se divide en ventanas consecutivas, sin solape y sin cortar palabras, de hasta 248 tokens más los dos especiales del modelo. El puntaje es el coseno máximo entre la consulta y las ventanas. Límites conocidos: una frase puede quedar repartida entre dos ventanas, un documento largo tiene más oportunidades de coincidir y una sola palabra de más de 248 tokens se trunca.
+Por eso el texto se divide en ventanas consecutivas, sin solape y sin cortar palabras, de hasta 248 tokens más los dos especiales del modelo. El puntaje es el coseno máximo entre la consulta y las ventanas. Límites conocidos: una frase puede quedar repartida entre dos ventanas, un documento largo tiene más oportunidades de coincidir y una sola palabra de más de 248 tokens se trunca. Los tokens se cuentan con el tokenizador del modelo, sin los especiales, y `max_seq_length` se fija en 250.
 
 ### Qué documentos entran en el ranking
 
@@ -74,12 +74,12 @@ Por eso el texto se divide en ventanas consecutivas, sin solape y sin cortar pal
 
 Una consulta sin resultados no deja filas en el CSV. **M8 debe tomar la lista de consultas de `queries.csv` y puntuar con 0 las que falten.**
 
-> El diccionario §7.3 dice hoy que `rank` va de `1..min(10, N)`. Esta regla lo cambia a «hasta `min(10, N)`» y se ajustará en el PR del módulo, junto con `tests/fixtures/artifacts/rankings_bm25_b50.csv`, que hoy incluye filas con puntaje 0.
+El diccionario §7.3 recoge esta regla y `tests/fixtures/artifacts/rankings_bm25_b50.csv` es la salida de `rank_bm25` sobre los fixtures `corpus_b50.jsonl` y `queries.csv`.
 
 ### Orden y reproducibilidad
 
-- El puntaje se redondea a seis decimales y después se ordena por `(-score, doc_id)`. Así el CSV muestra el mismo valor que decidió el orden y se reduce el efecto del ruido de coma flotante en los empates.
-- El orden de las líneas del corpus no altera el resultado.
+- El puntaje se redondea a seis decimales y después se ordena por `(-score, doc_id)`. Así el CSV muestra el mismo valor que decidió el orden y se reduce el efecto del ruido de coma flotante en los empates. Un cero negativo se guarda como `0.000000`.
+- El orden de las líneas del corpus no altera el resultado. Los documentos se procesan por `doc_id`, porque la composición de cada lote cambia los vectores en torno a 1e-7.
 - Dense corre en CPU con la revisión fijada. Se exige que dos corridas en el mismo equipo y entorno den archivos idénticos; entre equipos distintos no se garantiza el último decimal.
 
 ### Errores
@@ -87,17 +87,19 @@ Una consulta sin resultados no deja filas en el CSV. **M8 debe tomar la lista de
 | Situación | Resultado |
 |---|---|
 | Corpus o consultas ausentes, ilegibles, vacíos, con claves o columnas distintas, `text` no textual, o `doc_id` o `query_id` vacío o duplicado | `invalid_input`, código 2 |
-| `query_text` vacío | `invalid_input`, código 2 |
+| `query_text` vacío o solo con espacios, o `model` distinto de `bm25` y `dense` | `invalid_input`, código 2 |
 | `A50`, `B50` y `C50` no tienen los mismos `doc_id`, o `A_full` y `B_full` tampoco | `misaligned_corpora`, código 2 |
 | Falta el grupo `dense` o el modelo no se puede cargar | `model_unavailable`, código 2 |
+| El modelo falla al codificar, o devuelve un vector nulo, no finito, de otra dimensión o en distinta cantidad que los textos | `invalid_embedding`, código 2 |
 | Fallo al escribir | `write_error`, código 1 |
 
+- La causa se imprime en la salida estándar como `{"error": "<causa>"}`, igual que en M5 y M6, sin rutas ni contenido de los archivos.
 - Todas las entradas se validan y todos los rankings se calculan antes de escribir. Con código 2 no se escribe nada.
 - Cada CSV se escribe con un temporal en el mismo directorio y `os.replace`. Si uno falla, conserva su versión anterior.
 - Las consultas con menos de 10 resultados se informan en la salida de error y no son un fallo.
 - Un corpus cuyos textos están todos vacíos es válido y no devuelve resultados.
 
-El módulo no hace solicitudes al sitio. La primera corrida de `dense` descarga el modelo de Hugging Face; las siguientes usan la copia local. Las pruebas no instalan el grupo `dense` ni descargan nada.
+El módulo no hace solicitudes al sitio. La primera corrida de `dense` descarga el modelo de Hugging Face; las siguientes usan la copia local. El modelo es público y se pide sin el token de Hugging Face que pueda haber en el equipo. Las pruebas no instalan el grupo `dense` ni descargan nada.
 
 Los rankings reales se generan solo con `queries.csv` y `qrels_50.csv` ya congelados en `main` (#30). Después no se cambian parámetros, modelo ni tokenización.
 
@@ -119,7 +121,7 @@ run(project_root: Path, model: str, encoder: Encoder | None = None) -> int
 ```
 
 - `documents` es `doc_id → text` y `queries` es `query_id → query_text`. Cada ranking es una lista `(doc_id, score)` ya ordenada, con un máximo de 10 elementos. Toda consulta tiene su entrada, aunque sea `[]`.
-- `Encoder` permite probar Dense con vectores fijos. Los vectores no necesitan llegar normalizados; un vector nulo o no finito lanza `ValueError`.
+- `Encoder` permite probar Dense con vectores fijos. Los vectores no necesitan llegar normalizados; un vector nulo, no finito o de otra dimensión, o una cantidad de vectores distinta de la de textos, lanza `ValueError`.
 - `run` devuelve el código de salida. Sin `encoder`, `dense` carga el modelo real, y `sentence_transformers` se importa solo en ese momento.
 - Comando, desde la raíz: `uv run --frozen python -m books_scraping_ri.retrieval --model bm25`. Para `dense`: `uv run --frozen --group dense python -m books_scraping_ri.retrieval --model dense`.
 
