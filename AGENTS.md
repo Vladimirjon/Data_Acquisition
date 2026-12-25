@@ -56,7 +56,7 @@ Ver esquemas detallados en [`docs/data_dictionary.md`](docs/data_dictionary.md):
 | M3 → M5/M6 | `data/processed/books_classical.csv` | `doc_id`, `book_id`, `title`, `category`, `description`, `price`, `currency`, `rating`, `available_stock`, `number_of_reviews`, `image_url`, `source_url`, `scraped_at` |
 | M4 → M5/M6 | `data/processed/books_llm.csv`, `llm_evidence.jsonl`, `books_enriched.jsonl` | Mismas 13 columnas en CSV + evidencias/validación/inferencias en JSONL |
 | Gold → M5 | `data/gold_standard/sample_50.csv`, `gold_extraction.csv` | `doc_id` + 10 atributos literales anotados a mano |
-| M6 → M7 | `data/processed/corpus_{a,b}.jsonl` y `corpus_{a,b,c}50.jsonl` (o CSV) | `doc_id`, `text` (metadatos aparte; mismo conjunto de `doc_id`) |
+| M6 → M7 | `data/processed/corpus_{a,b}.jsonl` y `corpus_{a,b,c}50.jsonl` | `doc_id`, `text` (metadatos aparte; mismo conjunto de `doc_id`) |
 | M7 → M8 | `data/processed/rankings_*.csv` | `query_id`, `doc_id`, `rank`, `score`, `corpus`, `model` |
 | Qrels → M8 | `data/gold_standard/queries.csv`, `qrels_50.csv` | `query_id`, `doc_id`, `relevance` (`0`, `1`, `2`) |
 
