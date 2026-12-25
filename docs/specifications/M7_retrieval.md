@@ -36,7 +36,7 @@ Dense y C sobre el catálogo completo son opcionales en el enunciado y quedan fu
 |---|---|---|
 | Implementación BM25 | `BM25Okapi` de `rank-bm25==0.2.2`, un índice por corpus | El enunciado pide reutilizar una implementación. |
 | Parámetros | `k1=1.5`, `b=0.75`, `epsilon=0.25`, los valores por defecto de la biblioteca | Ajustarlos exigiría mirar los qrels con los que se evalúa. |
-| Tokenización | NFKC, `casefold`, secuencias de letras y dígitos Unicode, sin palabras vacías y sin stemming | Ver «Tokenización». |
+| Tokenización | NFKC, `casefold`, secuencias de letras y números Unicode, sin palabras vacías y sin stemming | Ver «Tokenización». |
 | Modelo de embeddings | `sentence-transformers/multi-qa-MiniLM-L6-cos-v1`, revisión `b207367332321f8e44f96e224ef15bc607f4dbf0`, 384 dimensiones | Entrenado para búsqueda con pares de pregunta y respuesta en inglés. Es gratis, corre en CPU y sus pesos ocupan unos 91 MB ([ficha del modelo](https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1)). |
 | Textos largos | Ventanas de hasta 250 tokens; el documento recibe la similitud de su mejor ventana | Ver «Textos largos». |
 | Búsqueda densa | Exacta, por similitud coseno contra todas las ventanas | Con 50 documentos no hace falta un índice aproximado. |

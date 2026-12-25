@@ -75,15 +75,15 @@ uv run --frozen pytest -q
 
 ## Ejecución por fase y reproducción de experimentos
 
-> M1 a M4 están integrados en `main` y M5 está en revisión. Los comandos de cada módulo están debajo de la tabla; los de M6 a M8 se añadirán con sus PRs.
+> M1 a M6 están integrados en `main`. Los comandos de cada módulo están debajo de la tabla; los de M8 se añadirán con su PR.
 
 | Fase | Estado | Artefactos clave |
 |---|---|---|
 | Iteración 0 — Exploración y contratos | Exploración (#3), política de solicitudes (#4) y contratos (#5) integrados | `docs/architecture.md`, `docs/data_dictionary.md`, `tests/fixtures/` |
 | Iteración 1 — Adquisición (M1–M2) | M1 (#6) y M2 (#8) integrados | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
 | Iteración 2 — Gold standard y extractores (M3–M4) | M3 (#15) y M4 (#17) integrados; gold standard y 10 variantes (#20) integrados | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
-| Iteración 3 — Validación y corpus (M5–M6) | M5 (#20) ejecutado, en revisión: [resultados](docs/m5_results.md); M6 (#22) en revisión | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
-| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | `PENDIENTE`: M7 (#28), consultas, qrels y M8 (#30) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
+| Iteración 3 — Validación y corpus (M5–M6) | M5 (#20), con [resultados](docs/m5_results.md), y M6 (#22) integrados | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
+| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | M7 (#28) implementado, sin integrar; `PENDIENTE`: rankings reales, consultas, qrels y M8 (#30) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
 | Entrega — Notebook e informe | `PENDIENTE` (#34) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
 
 Comando de M1: `uv run --frozen python -m books_scraping_ri.crawler [--resume-reason TEXTO]`.
@@ -179,6 +179,24 @@ se aportaron en el [PR #61](https://github.com/Vladimirjon/Data_Acquisition/pull
 (`tests/test_reviewer_m6.py`): 515 pruebas en la suite completa, con Ruff y formato en
 verde. A aprobó el [PR #60](https://github.com/Vladimirjon/Data_Acquisition/pull/60), ya integrado en `main`.
 
+
+## M7: rankings BM25 y Dense
+
+Lee los corpus de M6 y `data/gold_standard/queries.csv`, y escribe los diez primeros
+resultados de cada consulta en `data/processed/rankings_<model>_<corpus>.csv`:
+
+```bash
+uv run --frozen python -m books_scraping_ri.retrieval --model bm25
+uv run --frozen --group dense python -m books_scraping_ri.retrieval --model dense
+```
+
+`bm25` cubre A50, B50, C50 y los catálogos A y B completos; `dense`, A50, B50 y C50.
+La primera corrida de `dense` descarga de Hugging Face un modelo público y gratuito de
+unos 91 MB; después usa la copia local y corre en CPU.
+
+Los rankings reales se generan solo cuando `queries.csv` y `qrels_50.csv` estén en `main`.
+Una consulta puede tener menos de diez resultados o ninguno: ver la
+[especificación M7](docs/specifications/M7_retrieval.md), §3.
 
 ## Política de solicitudes
 
