@@ -1,7 +1,7 @@
 # Arquitectura del sistema — Books to Scrape (RI)
 
 > Documento vivo de arquitectura y exploración inicial (secciones 2 y 5 de [`docs/enunciado.md`](enunciado.md)).  
-> La sección 5 recoge la exploración real del sitio. La sección 6 documenta la evidencia observada de `robots.txt` y CP-1, vigente al integrarse el PR tras la conformidad de ambos integrantes.
+> La sección 5 recoge la exploración real del sitio. La sección 6 documenta la evidencia observada de `robots.txt` y CP-1, vigente desde el PR #42.
 
 ## 1. Flujo general de módulos y artefactos (M1 → M8)
 
@@ -67,7 +67,7 @@ flowchart TD
 |---|---|---|
 | Gestión de Python y dependencias | `uv` con Python 3.12, pines exactos `==`, `uv.lock` y `requirements.txt` exportado | Reproducibilidad determinista en Windows 11 y Linux; cumple el requisito de `requirements.txt` del enunciado. |
 | Dependencias pesadas opcionales | Grupo `dense` (`sentence-transformers`) fuera de `default-groups` | Evita descargar PyTorch en cada corrida de CI o al desarrollar M1–M6. |
-| Proveedor LLM por defecto | Ollama local (`LLM_PROVIDER=ollama`) | Sin costo de API ni claves de pago; reproducible registrando modelo, versión, hardware y latencia. |
+| Proveedor LLM por defecto | Ollama local (`llm_scraper.py`) | Sin costo de API ni claves de pago; reproducible registrando modelo, versión, hardware y latencia. |
 | Versionado de HTML crudos | `data/raw/books/` versionado con `-text -diff` en `.gitattributes` | Garantiza que los bytes originales y hashes `sha256` de `crawl_log.csv` sean idénticos entre Windows y Linux. |
 | Pruebas automatizadas | 100 % offline con `pytest`, `responses` y fixtures locales | CI rápido y determinista, sin cargar el sitio remoto ni depender de un servidor LLM activo. |
 
@@ -211,7 +211,7 @@ El 2026-12-18 a las 17:12:23 UTC se consultó mediante `GET` `https://books.tosc
 
 ### Política de solicitudes CP-1
 
-Estos parámetros se aplican a M1 y M2 una vez integrada la revisión de CP-1. Antes de cada corrida se deben revalidar las indicaciones vigentes del sitio y del profesor; siempre prevalece la regla más estricta. Si la consulta de `robots.txt` da timeout, HTTP 5xx, 403, 429 u otra señal de bloqueo, o una respuesta no interpretable, suspender la corrida hasta revisión humana. El 404 observado no otorga autorización por sí solo.
+Estos parámetros se aplican a M1 y M2. Antes de cada corrida se deben revalidar las indicaciones vigentes del sitio y del profesor; siempre prevalece la regla más estricta. Si la consulta de `robots.txt` da timeout, HTTP 5xx, 403, 429 u otra señal de bloqueo, o una respuesta no interpretable, suspender la corrida hasta revisión humana. El 404 observado no otorga autorización por sí solo.
 
 - Solicitar solo HTML de la portada/catálogo (M1) y las fichas incluidas en `data/processed/urls.csv` (M2), en el origen HTTPS exacto `https://books.toscrape.com`. No descargar imágenes ni otros recursos externos. No seguir redirecciones a otro origen ni a rutas fuera del alcance del módulo; validar cada destino antes de solicitarlo. Permitir como máximo 3 saltos de redirección (`CRAWL_MAX_REDIRECTS=3`).
 - Ejecutar secuencialmente, con como máximo una solicitud en curso. Toda petición de red (incluidas redirecciones, reintentos y solicitudes que terminan en error) debe esperar al menos 1 s después de que finalice el intento anterior. Solo un integrante ejecuta adquisición a la vez: A coordina M1 y B M2 en turnos, nunca simultáneamente.
@@ -223,4 +223,4 @@ Estos parámetros se aplican a M1 y M2 una vez integrada la revisión de CP-1. A
 - **Agotamiento y continuidad:** registrar cada fallo definitivo con su causa. Si una página necesaria de M1 falla, detener el descubrimiento sin publicar un `urls.csv` parcial como completo. En M2, tras un fallo definitivo de ficha que no sea causa de parada inmediata, registrar y continuar; al quinto fallo definitivo consecutivo de fichas distintas (`CRAWL_MAX_CONSECUTIVE_FAILURES=5`), detener la corrida. Cada URL fallida suma una sola vez, aunque haya tenido varios intentos o no sea reintentable; un reintento no cuenta como otra ficha y una ficha recuperada y validada en esa ejecución reinicia la racha; reutilizar un archivo local no la reinicia.
 - Compartir la captura y sus manifiestos/logs. Al reanudar, reutilizar los archivos válidos y registrar el motivo y la decisión de reanudación; un reinicio no levanta una suspensión ni permite evitar la espera exigida. Las rutas previstas son `data/raw/catalogue/` y `data/processed/urls.csv` para M1, y `data/raw/books/` y `data/processed/crawl_log.csv` para M2. La evidencia de `robots.txt` no afirma que exista una captura archivada en esas rutas.
 
-Antes de fusionar, Johann (A) y Jorge (B) deben confirmar la misma revisión de CP-1 asociada al commit del [PR #42](https://github.com/Vladimirjon/Data_Acquisition/pull/42) o dejar esa confirmación con el SHA en el [issue #4](https://github.com/Vladimirjon/Data_Acquisition/issues/4). También se exige la aprobación formal del revisor y CI en verde. CP-1 entra en vigor al integrarse ese PR. Los valores declarativos de `.env.example` son para las futuras especificaciones M1/M2: este cambio no implementa los módulos ni autoriza por sí solo una corrida.
+CP-1 rige desde la integración del [PR #42](https://github.com/Vladimirjon/Data_Acquisition/pull/42) ([issue #4](https://github.com/Vladimirjon/Data_Acquisition/issues/4)). M1 y M2 la aplican desde `src/books_scraping_ri/fetcher.py`; `.env.example` solo recoge los valores de referencia.

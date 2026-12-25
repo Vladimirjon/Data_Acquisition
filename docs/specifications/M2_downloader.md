@@ -5,7 +5,7 @@
 - **Responsable (desarrollador):** B (`Almejandro04`)
 - **Revisor:** A (`Vladimirjon`)
 - **Requisitos cubiertos:** R1, R2, R7, R8, R13, R15, R17, R18, R30, R33–R41, R49 y R85 de [REQUISITOS.md](../../REQUISITOS.md).
-- **Estado:** para revisión. Semilla fija `20261220` y regla v1 [acordadas en #8](https://github.com/Vladimirjon/Data_Acquisition/issues/8#issuecomment-7935131588).
+- **Estado:** integrado en `main` (PR #49). Semilla fija `20261220` y regla v1 [acordadas en #8](https://github.com/Vladimirjon/Data_Acquisition/issues/8#issuecomment-7935131588).
 
 ## 1. Propósito
 
@@ -60,7 +60,7 @@ build_sample(project_root: Path, *, seed: int) -> list[SampleRow]
 
 ### Regla de selección (versión `v1`)
 
-1. Usar solo capturas vigentes, ordenadas por `doc_id`. Leer del HTML local la categoría del enlace `ul.breadcrumb li:nth-of-type(3) a` solo si respeta la estructura `Home > Books > categoría > título`. Normalizar espacios y comparar sin distinguir mayúsculas. Un enlace ausente o vacío no cuenta como categoría conocida. Para la reserva «sin descripción», exigir ausencia de `#product_description` en una ficha válida. Si el encabezado existe pero su párrafo no se puede leer, no inferir ausencia. Estos criterios se apoyan en los [selectores observados del diccionario](../data_dictionary.md#L293-L304) y no dependen de M3/M4.
+1. Usar solo capturas vigentes, ordenadas por `doc_id`. Leer del HTML local la categoría del enlace `ul.breadcrumb li:nth-of-type(3) a` solo si respeta la estructura `Home > Books > categoría > título`. Normalizar espacios y comparar sin distinguir mayúsculas. Un enlace ausente o vacío no cuenta como categoría conocida. Para la reserva «sin descripción», exigir ausencia de `#product_description` en una ficha válida. Si el encabezado existe pero su párrafo no se puede leer, no inferir ausencia. Estos criterios se apoyan en los [selectores observados del diccionario](../data_dictionary.md#8-selectores-css--xpath-descubiertos) y no dependen de M3/M4.
 2. Barajar la lista ordenada con un generador local `random.Random(seed)`. Reservar la primera ficha sin descripción en el orden barajado y contabilizar su categoría si es conocida. Recorrer el resto, tomando la primera ficha por categoría conocida aún no representada hasta representar 25 categorías distintas, incluida la de la ficha reservada si es conocida, o agotar las categorías conocidas. Después completar hasta 50 fichas con las no seleccionadas, en el mismo orden barajado y sin filtrar por categoría. En el universo oficial, esto reserva 25 plazas para categorías distintas y deja 25 para el relleno; el resultado final puede incluir más de 25 categorías. Validar 50 IDs únicos, al menos dos categorías y la ficha reservada.
 3. Asignar A a las primeras 25 fichas seleccionadas y B a las 25 siguientes, **antes** de ordenar por `doc_id`. La operación explícita de congelación verifica los 50 registros y persiste el CSV de tres columnas con temporal y reemplazo atómico. En caso de fallo no sustituye la muestra anterior.
 4. Documentar en la especificación final y en la evidencia del PR la semilla acordada, versión exacta de Python, versión de la regla y huella del universo. La huella es el SHA-256 de un listado CSV UTF-8/LF ordenado por `doc_id`, con encabezado `doc_id,source_url,sha256` y una fila por captura vigente. Enlazar en el PR el commit inmutable que contiene el manifiesto, el log y los HTML utilizados. A verificará esa huella y regenerará la muestra para comparar el **CSV completo byte a byte**, incluidas las asignaciones.
@@ -72,7 +72,7 @@ build_sample(project_root: Path, *, seed: int) -> list[SampleRow]
 - Reproducción local sin red: `uv run --frozen python -m books_scraping_ri.downloader --freeze-sample 20261220`. Python `3.12.13`; regla `v1`.
 - SHA-256 del universo: `65a6a365ca394780dc13f0a706b21a430b13695c2eb0c84ae683ac3f23f518da`.
 - SHA-256 del CSV: `1884e1418aed97132eec809f34704d625583a04fdf3fbdac8f428447bfebd118`.
-- Resultado: 50 fichas distintas, 25 para A y 25 para B, 25 categorías en total (10 aparecen más de una vez) y una ficha sin descripción. Dos generaciones locales produjeron el mismo CSV; la reproducción independiente de A sigue pendiente.
+- Resultado: 50 fichas distintas, 25 para A y 25 para B, 25 categorías en total (10 aparecen más de una vez) y una ficha sin descripción. Dos generaciones locales produjeron el mismo CSV; A la reprodujo de forma independiente sobre `fc58f4b`, con la misma huella del universo y el mismo CSV ([revisión del #49](https://github.com/Vladimirjon/Data_Acquisition/pull/49)).
 
 ## 6. Criterios de aceptación verificables
 

@@ -264,6 +264,38 @@ La validación del enriquecimiento es conservadora: verifica que cada cita liter
 | `doc_id` | string | No | Identificador compartido entre representaciones | `book_8496bf8dba16` |
 | `text` | string | No | Texto indexable (`""` si faltan todos los campos textuales) | `Example Book Title Science Fiction An example description.` |
 
+### 6.1 Reporte de construcción — `data/processed/corpus_report.json`
+
+Objeto JSON UTF-8/LF, reproducible y publicado al final de la construcción. No
+incluye la fecha de ejecución ni rutas locales. Claves:
+
+| Clave | Contenido |
+|---|---|
+| `universe` | `manifest`, `captures`, `sample` (conteos); `capture_coverage` (capturas/manifiesto), `missing_classical_rows` y `missing_capture_ids` (lista ordenada) |
+| `identity_checks` | Booleanos `full_equal`, `sample_equal`, `sample_subsets` y `metadata_equal`, todos true o la corrida falla |
+| `corpora` | Mapas `a`, `b`, `a50`, `b50`, `c50`: documentos reales y esperados, cobertura, bytes del JSONL, textos vacíos y nulos, duplicados de ID y texto, longitudes en palabras |
+| `classical_null_counts` | Conteos de cadenas vacías por atributo textual/metadato de M3 sobre todo el universo; una fila M3 faltante cuenta sus valores como vacíos |
+| `enrichment_null_counts` | Conteos de escalares null y listas vacías por atributo M4 sobre las 50 fichas |
+| `enrichment_status_counts` | Conteos de valid, partial, invalid, error, incluidos ceros |
+| `enrichment_fallback_count` | Fichas sin valores semánticos retenidos (incluye estados de fallo y casos sin inferencias); C50 copia B50 |
+| `artifact_sha256` | Huellas de los cinco corpus y el CSV de metadatos |
+
+Longitudes: número de palabras separadas por espacios; incluyen los textos vacíos con
+longitud cero; mínimo, máximo, media, mediana y distribución 0, 1–100, 101–500, >500.
+Duplicados de texto: filas excedentes respecto a un representante de cada texto exacto
+(incluido vacío). No se eliminan. Cualquier ID duplicado impide generar la salida.
+Metadatos CSV: conservar cadenas según §3, también 0; si falta M3, los campos textuales
+y metadatos son vacíos, excepto `source_url`, que proviene del manifiesto M2.
+
+En A/A50, para cumplir R72 y #22 se excluyen nodos de precio y filas con encabezados
+de metadatos prohibidos conocidos del HTML de Books to Scrape (UPC/ID, precio/impuesto,
+URL/fecha), además de nodos de scripts/estilos y HTML oculto. Se conservan texto de
+navegación, ruidos restantes y números legítimos de prosa. No ejecutar CSS o JS ni
+generalizar estos selectores a estructuras arbitrarias de otros sitios. En B/B50,
+retirar únicamente el marcador final `...more` de la descripción. En C50, utilizar los
+valores retenidos, no sus citas de M4; no reconsiderar inferencias.
+
+
 ---
 
 ## 7. Consultas, qrels y rankings (M7 y M8)
@@ -365,3 +397,41 @@ Una salida no nula que no se puede interpretar con el formato de su campo es un 
 | Nulo | No nula | Valor inventado |
 
 Las correctas nulo/nulo cuentan en la exactitud global y se excluyen de la exactitud sobre campos presentes. Los valores sin evidencia (`supports_value=false`, §4.1) se miden aparte y no cambian esta clasificación.
+
+---
+
+## 10. Salidas de evaluación y robustez — `m5_*` (M5)
+
+Todas las salidas de M5 se escriben en `data/processed/` en UTF-8 sin BOM y fin de línea LF (`\n`).
+
+### 10.1 `data/processed/m5_robustness.jsonl`
+
+- **Granularidad:** 40 líneas (10 fichas × 2 versiones × 2 métodos). Clave única compuesta: `(method, version, doc_id)`.
+- **Claves obligatorias (10):** `method` (`classical` | `llm`), `version` (`original` | `variant`), `doc_id` (string), `html_sha256` (64 hex minúscula), `values` (objeto con los 10 campos en formato CSV texto; `""` = nulo), `supports_value` (`null` en `classical`; objeto de 10 campos con `bool | null` en `llm`), `status` (`valid` | `partial` | `invalid` | `error`), `errors` (`array[string]`), `retries` (entero `>= 0`) y `latency_s` (número `>= 0`).
+- **Coherencia:** `evaluate` y la reanudación rechazan un registro cuyo `status`, `errors`, `supports_value` y `retries` no concuerden con sus `values`. En `llm` rigen los estados de §4.1 y el máximo de reintentos congelado. En `classical`, `retries` es `0` y `status` es `error` solo con `invalid_encoding`. `evaluate` aplica las mismas reglas a `llm_evidence.jsonl` y exige que sus valores coincidan con `books_llm.csv`. Un registro `classical` con un campo vacío distinto de `description` debe traer su causa en `errors`.
+- **Tipos y formatos:** `evaluate` exige en `llm_evidence.jsonl` un registro por ficha de la muestra, aunque falte su fila en `books_llm.csv`, y en cada uno las diez claves de §4.1, sin otras, con los tipos y rangos de §3 y §4.1, y el `model` y `prompt_version` de `llm_run_report.json`. El precio se compara sin redondear: un tercer decimal es inválido. `gold_extraction.csv` y los `values` de `llm` deben cumplir los formatos de §3. A los `values` de `classical` no se les exige: una salida ilegible cuenta como errónea (§9). La `source_url` de `books_classical.csv` y `books_llm.csv` debe ser la de `sample_50.csv`.
+
+### 10.2 `data/processed/m5_robustness_run.json`
+
+- **Formato:** objeto JSON escrito antes de la corrida de robustez y verificado al reanudar o evaluar.
+- **Claves obligatorias (5, sin otras):** `model_metadata` (exactamente `model`, `model_digest`, `ollama_version`, `client_version`, `hardware`), `config` (parámetros congelados de M4), `file_sha256` (mapa `original` y `variant` con el SHA-256 esperado por `doc_id`), `classical_sample` (`csv_sha256` de `books_classical.csv`, `latency_s` como mapa `doc_id` a segundos solo para las fichas de la muestra con fila en `books_classical.csv`, e `invalid_encoding` como conteo entero, no mayor que el número de esas filas con los diez campos vacíos) y `run_at` (ISO-8601 UTC).
+
+### 10.3 `data/processed/m5_comparisons.csv`
+
+- **Granularidad:** 1.400 filas (1.000 de `sample`, 200 de `original` y 200 de `variant`). Clave única compuesta: `(dataset, method, doc_id, field)`.
+
+| Orden | Campo | Tipo | Nullable | Descripción |
+|---:|---|---|---|---|
+| 1 | `dataset` | string (enum) | No | `sample`, `original` o `variant` |
+| 2 | `method` | string (enum) | No | `classical` o `llm` |
+| 3 | `doc_id` | string | No | Identificador del libro en `sample_50.csv` |
+| 4 | `field` | string | No | Uno de los 10 campos extraídos de §3 |
+| 5 | `gold` | string | Sí | Valor de referencia en formato CSV (`""` si es nulo) |
+| 6 | `output` | string | Sí | Salida del método en formato CSV (`""` si es nulo) |
+| 7 | `outcome` | string (enum) | No | `correct`, `omission`, `wrong` o `invented` |
+| 8 | `supports_value` | string (`true`\|`false`\|`""`) | Sí | Evidencia de M4 (`""` en `classical` o cuando `output` es `""`) |
+
+### 10.4 `data/processed/m5_metrics.json` y `data/processed/m5_accuracy_latency.png`
+
+- `m5_metrics.json`: objeto JSON con `sample_size`, `robustness_size`, `sample` (por método: `summary` con `overall` y `by_field`, donde cada proporción guarda `numerator`, `denominator` y `value` —`null` si `denominator == 0`—; `execution_errors`; `latency_s` con `mean`, `median`, `count` y `hardware`; y `api_cost: null`) y `robustness` (`hardware`, `doc_ids`, y por método: `original`, `variant`, `delta_accuracy`, `transitions` y `repeatability_vs_sample`). `unsupported_by_outcome` reparte los valores sin evidencia en `correct`, `wrong` e `invented`. En `classical`, `unsupported_rate` y `unsupported_by_outcome` son `null`.
+- `m5_accuracy_latency.png`: gráfico PNG generado por `plot` con la exactitud por campo de ambos métodos y la latencia mediana por ficha en escala logarítmica indicando el equipo de cada medición.

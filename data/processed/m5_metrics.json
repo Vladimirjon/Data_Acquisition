@@ -1,0 +1,2153 @@
+{
+  "sample_size": 50,
+  "robustness_size": 10,
+  "sample": {
+    "classical": {
+      "summary": {
+        "overall": {
+          "total": 500,
+          "correct": 500,
+          "omission": 0,
+          "wrong": 0,
+          "invented": 0,
+          "accuracy": {
+            "numerator": 500,
+            "denominator": 500,
+            "value": 1.0
+          },
+          "accuracy_present": {
+            "numerator": 499,
+            "denominator": 499,
+            "value": 1.0
+          },
+          "completeness": {
+            "numerator": 499,
+            "denominator": 499,
+            "value": 1.0
+          },
+          "unsupported_rate": null,
+          "unsupported_by_outcome": null
+        },
+        "by_field": {
+          "book_id": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "title": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "category": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "description": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 49,
+              "denominator": 49,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 49,
+              "denominator": 49,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "price": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "currency": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "rating": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "available_stock": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "number_of_reviews": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "image_url": {
+            "total": 50,
+            "correct": 50,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 50,
+              "denominator": 50,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          }
+        }
+      },
+      "execution_errors": {
+        "error_docs": 0,
+        "missing_rows": 0,
+        "invalid_encoding": 0
+      },
+      "latency_s": {
+        "mean": 0.016012,
+        "median": 0.015887,
+        "count": 50,
+        "hardware": "Dell G15 5515; AMD Ryzen 7 5800H; NVIDIA RTX 3050 Ti Laptop 4 GB; 64 GB RAM; CPU+GPU"
+      },
+      "api_cost": null
+    },
+    "llm": {
+      "summary": {
+        "overall": {
+          "total": 500,
+          "correct": 460,
+          "omission": 25,
+          "wrong": 15,
+          "invented": 0,
+          "accuracy": {
+            "numerator": 460,
+            "denominator": 500,
+            "value": 0.92
+          },
+          "accuracy_present": {
+            "numerator": 459,
+            "denominator": 499,
+            "value": 0.9198396793587175
+          },
+          "completeness": {
+            "numerator": 474,
+            "denominator": 499,
+            "value": 0.9498997995991983
+          },
+          "unsupported_rate": {
+            "numerator": 18,
+            "denominator": 474,
+            "value": 0.0379746835443038
+          },
+          "unsupported_by_outcome": {
+            "correct": 3,
+            "wrong": 15,
+            "invented": 0
+          }
+        },
+        "by_field": {
+          "book_id": {
+            "total": 50,
+            "correct": 48,
+            "omission": 2,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "accuracy_present": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "completeness": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "unsupported_rate": {
+              "numerator": 0,
+              "denominator": 48,
+              "value": 0.0
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 0,
+              "invented": 0
+            }
+          },
+          "title": {
+            "total": 50,
+            "correct": 47,
+            "omission": 2,
+            "wrong": 1,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 47,
+              "denominator": 50,
+              "value": 0.94
+            },
+            "accuracy_present": {
+              "numerator": 47,
+              "denominator": 50,
+              "value": 0.94
+            },
+            "completeness": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "unsupported_rate": {
+              "numerator": 1,
+              "denominator": 48,
+              "value": 0.020833333333333332
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 1,
+              "invented": 0
+            }
+          },
+          "category": {
+            "total": 50,
+            "correct": 43,
+            "omission": 2,
+            "wrong": 5,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 43,
+              "denominator": 50,
+              "value": 0.86
+            },
+            "accuracy_present": {
+              "numerator": 43,
+              "denominator": 50,
+              "value": 0.86
+            },
+            "completeness": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "unsupported_rate": {
+              "numerator": 5,
+              "denominator": 48,
+              "value": 0.10416666666666667
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 5,
+              "invented": 0
+            }
+          },
+          "description": {
+            "total": 50,
+            "correct": 39,
+            "omission": 2,
+            "wrong": 9,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 39,
+              "denominator": 50,
+              "value": 0.78
+            },
+            "accuracy_present": {
+              "numerator": 38,
+              "denominator": 49,
+              "value": 0.7755102040816326
+            },
+            "completeness": {
+              "numerator": 47,
+              "denominator": 49,
+              "value": 0.9591836734693877
+            },
+            "unsupported_rate": {
+              "numerator": 9,
+              "denominator": 47,
+              "value": 0.19148936170212766
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 9,
+              "invented": 0
+            }
+          },
+          "price": {
+            "total": 50,
+            "correct": 48,
+            "omission": 2,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "accuracy_present": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "completeness": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "unsupported_rate": {
+              "numerator": 0,
+              "denominator": 48,
+              "value": 0.0
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 0,
+              "invented": 0
+            }
+          },
+          "currency": {
+            "total": 50,
+            "correct": 48,
+            "omission": 2,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "accuracy_present": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "completeness": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "unsupported_rate": {
+              "numerator": 0,
+              "denominator": 48,
+              "value": 0.0
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 0,
+              "invented": 0
+            }
+          },
+          "rating": {
+            "total": 50,
+            "correct": 48,
+            "omission": 2,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "accuracy_present": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "completeness": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "unsupported_rate": {
+              "numerator": 0,
+              "denominator": 48,
+              "value": 0.0
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 0,
+              "invented": 0
+            }
+          },
+          "available_stock": {
+            "total": 50,
+            "correct": 48,
+            "omission": 2,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "accuracy_present": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "completeness": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "unsupported_rate": {
+              "numerator": 0,
+              "denominator": 48,
+              "value": 0.0
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 0,
+              "invented": 0
+            }
+          },
+          "number_of_reviews": {
+            "total": 50,
+            "correct": 48,
+            "omission": 2,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "accuracy_present": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "completeness": {
+              "numerator": 48,
+              "denominator": 50,
+              "value": 0.96
+            },
+            "unsupported_rate": {
+              "numerator": 0,
+              "denominator": 48,
+              "value": 0.0
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 0,
+              "invented": 0
+            }
+          },
+          "image_url": {
+            "total": 50,
+            "correct": 43,
+            "omission": 7,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 43,
+              "denominator": 50,
+              "value": 0.86
+            },
+            "accuracy_present": {
+              "numerator": 43,
+              "denominator": 50,
+              "value": 0.86
+            },
+            "completeness": {
+              "numerator": 43,
+              "denominator": 50,
+              "value": 0.86
+            },
+            "unsupported_rate": {
+              "numerator": 3,
+              "denominator": 43,
+              "value": 0.06976744186046512
+            },
+            "unsupported_by_outcome": {
+              "correct": 3,
+              "wrong": 0,
+              "invented": 0
+            }
+          }
+        }
+      },
+      "execution_errors": {
+        "error_docs": 2,
+        "invalid_docs": 0,
+        "missing_rows": 0
+      },
+      "latency_s": {
+        "mean": 677.29424,
+        "median": 662.7105,
+        "count": 50,
+        "hardware": "ASUS VivoBook X1502VA; Intel Core i5-13420H; 32 GB RAM; CPU"
+      },
+      "api_cost": null
+    }
+  },
+  "robustness": {
+    "hardware": "Dell G15 5515; AMD Ryzen 7 5800H; NVIDIA RTX 3050 Ti Laptop 4 GB; 64 GB RAM; CPU+GPU",
+    "doc_ids": [
+      "book_9ce5c6cb2780",
+      "book_e53d291c747c",
+      "book_471d15d2b7c3",
+      "book_124b714ad533",
+      "book_b4a2d0025e64",
+      "book_f8e15b2dd641",
+      "book_0d83a3e4414c",
+      "book_fff8dbcf4ed0",
+      "book_899ccc2a0612",
+      "book_7e8475a63feb"
+    ],
+    "classical": {
+      "original": {
+        "summary": {
+          "overall": {
+            "total": 100,
+            "correct": 100,
+            "omission": 0,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 100,
+              "denominator": 100,
+              "value": 1.0
+            },
+            "accuracy_present": {
+              "numerator": 99,
+              "denominator": 99,
+              "value": 1.0
+            },
+            "completeness": {
+              "numerator": 99,
+              "denominator": 99,
+              "value": 1.0
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "by_field": {
+            "book_id": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "title": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "category": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "description": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 9,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 9,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "price": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "currency": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "rating": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "available_stock": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "number_of_reviews": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "image_url": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            }
+          }
+        },
+        "execution_errors": {
+          "error_docs": 0,
+          "invalid_docs": 0
+        },
+        "latency_s": {
+          "mean": 0.0178,
+          "median": 0.018965,
+          "count": 10,
+          "hardware": "Dell G15 5515; AMD Ryzen 7 5800H; NVIDIA RTX 3050 Ti Laptop 4 GB; 64 GB RAM; CPU+GPU"
+        }
+      },
+      "variant": {
+        "summary": {
+          "overall": {
+            "total": 100,
+            "correct": 89,
+            "omission": 11,
+            "wrong": 0,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 89,
+              "denominator": 100,
+              "value": 0.89
+            },
+            "accuracy_present": {
+              "numerator": 88,
+              "denominator": 99,
+              "value": 0.8888888888888888
+            },
+            "completeness": {
+              "numerator": 88,
+              "denominator": 99,
+              "value": 0.8888888888888888
+            },
+            "unsupported_rate": null,
+            "unsupported_by_outcome": null
+          },
+          "by_field": {
+            "book_id": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "title": {
+              "total": 10,
+              "correct": 8,
+              "omission": 2,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 8,
+                "denominator": 10,
+                "value": 0.8
+              },
+              "accuracy_present": {
+                "numerator": 8,
+                "denominator": 10,
+                "value": 0.8
+              },
+              "completeness": {
+                "numerator": 8,
+                "denominator": 10,
+                "value": 0.8
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "category": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "description": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 8,
+                "denominator": 9,
+                "value": 0.8888888888888888
+              },
+              "completeness": {
+                "numerator": 8,
+                "denominator": 9,
+                "value": 0.8888888888888888
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "price": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "currency": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "rating": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "available_stock": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "number_of_reviews": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            },
+            "image_url": {
+              "total": 10,
+              "correct": 9,
+              "omission": 1,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "accuracy_present": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 10,
+                "value": 0.9
+              },
+              "unsupported_rate": null,
+              "unsupported_by_outcome": null
+            }
+          }
+        },
+        "execution_errors": {
+          "error_docs": 0,
+          "invalid_docs": 0
+        },
+        "latency_s": {
+          "mean": 0.01598,
+          "median": 0.01526,
+          "count": 10,
+          "hardware": "Dell G15 5515; AMD Ryzen 7 5800H; NVIDIA RTX 3050 Ti Laptop 4 GB; 64 GB RAM; CPU+GPU"
+        }
+      },
+      "delta_accuracy": {
+        "overall": -0.10999999999999999,
+        "by_field": {
+          "book_id": -0.09999999999999998,
+          "title": -0.19999999999999996,
+          "category": -0.09999999999999998,
+          "description": -0.09999999999999998,
+          "price": -0.09999999999999998,
+          "currency": -0.09999999999999998,
+          "rating": -0.09999999999999998,
+          "available_stock": -0.09999999999999998,
+          "number_of_reviews": -0.09999999999999998,
+          "image_url": -0.09999999999999998
+        }
+      },
+      "transitions": {
+        "overall": {
+          "unchanged_correct": 89,
+          "correct_to_incorrect": 11,
+          "incorrect_to_correct": 0,
+          "unchanged_incorrect": 0
+        },
+        "by_field": {
+          "book_id": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "title": {
+            "unchanged_correct": 8,
+            "correct_to_incorrect": 2,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "category": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "description": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "price": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "currency": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "rating": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "available_stock": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "number_of_reviews": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "image_url": {
+            "unchanged_correct": 9,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          }
+        }
+      },
+      "repeatability_vs_sample": {
+        "numerator": 100,
+        "denominator": 100,
+        "value": 1.0
+      }
+    },
+    "llm": {
+      "original": {
+        "summary": {
+          "overall": {
+            "total": 100,
+            "correct": 94,
+            "omission": 3,
+            "wrong": 3,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 94,
+              "denominator": 100,
+              "value": 0.94
+            },
+            "accuracy_present": {
+              "numerator": 93,
+              "denominator": 99,
+              "value": 0.9393939393939394
+            },
+            "completeness": {
+              "numerator": 96,
+              "denominator": 99,
+              "value": 0.9696969696969697
+            },
+            "unsupported_rate": {
+              "numerator": 3,
+              "denominator": 96,
+              "value": 0.03125
+            },
+            "unsupported_by_outcome": {
+              "correct": 0,
+              "wrong": 3,
+              "invented": 0
+            }
+          },
+          "by_field": {
+            "book_id": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 10,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "title": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 10,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "category": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 10,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "description": {
+              "total": 10,
+              "correct": 7,
+              "omission": 0,
+              "wrong": 3,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 7,
+                "denominator": 10,
+                "value": 0.7
+              },
+              "accuracy_present": {
+                "numerator": 6,
+                "denominator": 9,
+                "value": 0.6666666666666666
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 9,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 3,
+                "denominator": 9,
+                "value": 0.3333333333333333
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 3,
+                "invented": 0
+              }
+            },
+            "price": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 10,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "currency": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 10,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "rating": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 10,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "available_stock": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 10,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "number_of_reviews": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 10,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "image_url": {
+              "total": 10,
+              "correct": 7,
+              "omission": 3,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 7,
+                "denominator": 10,
+                "value": 0.7
+              },
+              "accuracy_present": {
+                "numerator": 7,
+                "denominator": 10,
+                "value": 0.7
+              },
+              "completeness": {
+                "numerator": 7,
+                "denominator": 10,
+                "value": 0.7
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 7,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            }
+          }
+        },
+        "execution_errors": {
+          "error_docs": 0,
+          "invalid_docs": 0
+        },
+        "latency_s": {
+          "mean": 217.653647,
+          "median": 179.429898,
+          "count": 10,
+          "hardware": "Dell G15 5515; AMD Ryzen 7 5800H; NVIDIA RTX 3050 Ti Laptop 4 GB; 64 GB RAM; CPU+GPU"
+        }
+      },
+      "variant": {
+        "summary": {
+          "overall": {
+            "total": 100,
+            "correct": 93,
+            "omission": 4,
+            "wrong": 3,
+            "invented": 0,
+            "accuracy": {
+              "numerator": 93,
+              "denominator": 100,
+              "value": 0.93
+            },
+            "accuracy_present": {
+              "numerator": 92,
+              "denominator": 99,
+              "value": 0.9292929292929293
+            },
+            "completeness": {
+              "numerator": 95,
+              "denominator": 99,
+              "value": 0.9595959595959596
+            },
+            "unsupported_rate": {
+              "numerator": 13,
+              "denominator": 95,
+              "value": 0.1368421052631579
+            },
+            "unsupported_by_outcome": {
+              "correct": 10,
+              "wrong": 3,
+              "invented": 0
+            }
+          },
+          "by_field": {
+            "book_id": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 1,
+                "denominator": 10,
+                "value": 0.1
+              },
+              "unsupported_by_outcome": {
+                "correct": 1,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "title": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 2,
+                "denominator": 10,
+                "value": 0.2
+              },
+              "unsupported_by_outcome": {
+                "correct": 2,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "category": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 1,
+                "denominator": 10,
+                "value": 0.1
+              },
+              "unsupported_by_outcome": {
+                "correct": 1,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "description": {
+              "total": 10,
+              "correct": 7,
+              "omission": 0,
+              "wrong": 3,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 7,
+                "denominator": 10,
+                "value": 0.7
+              },
+              "accuracy_present": {
+                "numerator": 6,
+                "denominator": 9,
+                "value": 0.6666666666666666
+              },
+              "completeness": {
+                "numerator": 9,
+                "denominator": 9,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 4,
+                "denominator": 9,
+                "value": 0.4444444444444444
+              },
+              "unsupported_by_outcome": {
+                "correct": 1,
+                "wrong": 3,
+                "invented": 0
+              }
+            },
+            "price": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 1,
+                "denominator": 10,
+                "value": 0.1
+              },
+              "unsupported_by_outcome": {
+                "correct": 1,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "currency": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 1,
+                "denominator": 10,
+                "value": 0.1
+              },
+              "unsupported_by_outcome": {
+                "correct": 1,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "rating": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 1,
+                "denominator": 10,
+                "value": 0.1
+              },
+              "unsupported_by_outcome": {
+                "correct": 1,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "available_stock": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 1,
+                "denominator": 10,
+                "value": 0.1
+              },
+              "unsupported_by_outcome": {
+                "correct": 1,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "number_of_reviews": {
+              "total": 10,
+              "correct": 10,
+              "omission": 0,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "accuracy_present": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "completeness": {
+                "numerator": 10,
+                "denominator": 10,
+                "value": 1.0
+              },
+              "unsupported_rate": {
+                "numerator": 1,
+                "denominator": 10,
+                "value": 0.1
+              },
+              "unsupported_by_outcome": {
+                "correct": 1,
+                "wrong": 0,
+                "invented": 0
+              }
+            },
+            "image_url": {
+              "total": 10,
+              "correct": 6,
+              "omission": 4,
+              "wrong": 0,
+              "invented": 0,
+              "accuracy": {
+                "numerator": 6,
+                "denominator": 10,
+                "value": 0.6
+              },
+              "accuracy_present": {
+                "numerator": 6,
+                "denominator": 10,
+                "value": 0.6
+              },
+              "completeness": {
+                "numerator": 6,
+                "denominator": 10,
+                "value": 0.6
+              },
+              "unsupported_rate": {
+                "numerator": 0,
+                "denominator": 6,
+                "value": 0.0
+              },
+              "unsupported_by_outcome": {
+                "correct": 0,
+                "wrong": 0,
+                "invented": 0
+              }
+            }
+          }
+        },
+        "execution_errors": {
+          "error_docs": 0,
+          "invalid_docs": 0
+        },
+        "latency_s": {
+          "mean": 270.988138,
+          "median": 235.938117,
+          "count": 10,
+          "hardware": "Dell G15 5515; AMD Ryzen 7 5800H; NVIDIA RTX 3050 Ti Laptop 4 GB; 64 GB RAM; CPU+GPU"
+        }
+      },
+      "delta_accuracy": {
+        "overall": -0.009999999999999898,
+        "by_field": {
+          "book_id": 0.0,
+          "title": 0.0,
+          "category": 0.0,
+          "description": 0.0,
+          "price": 0.0,
+          "currency": 0.0,
+          "rating": 0.0,
+          "available_stock": 0.0,
+          "number_of_reviews": 0.0,
+          "image_url": -0.09999999999999998
+        }
+      },
+      "transitions": {
+        "overall": {
+          "unchanged_correct": 93,
+          "correct_to_incorrect": 1,
+          "incorrect_to_correct": 0,
+          "unchanged_incorrect": 6
+        },
+        "by_field": {
+          "book_id": {
+            "unchanged_correct": 10,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "title": {
+            "unchanged_correct": 10,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "category": {
+            "unchanged_correct": 10,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "description": {
+            "unchanged_correct": 7,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 3
+          },
+          "price": {
+            "unchanged_correct": 10,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "currency": {
+            "unchanged_correct": 10,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "rating": {
+            "unchanged_correct": 10,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "available_stock": {
+            "unchanged_correct": 10,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "number_of_reviews": {
+            "unchanged_correct": 10,
+            "correct_to_incorrect": 0,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 0
+          },
+          "image_url": {
+            "unchanged_correct": 6,
+            "correct_to_incorrect": 1,
+            "incorrect_to_correct": 0,
+            "unchanged_incorrect": 3
+          }
+        }
+      },
+      "repeatability_vs_sample": {
+        "numerator": 98,
+        "denominator": 100,
+        "value": 0.98
+      }
+    }
+  }
+}
