@@ -339,6 +339,48 @@ valores retenidos, no sus citas de M4; no reconsiderar inferencias.
 | 5 | `corpus` | string (enum) | No | Representación evaluada: `A50`, `B50`, `C50`, `A_full`, `B_full` (o `C_full`) | `B50` |
 | 6 | `model` | string (enum) | No | Modelo de recuperación: `bm25` o `dense` | `bm25` |
 
+### 7.4 Resultados de evaluación RI (M8)
+
+M8 consume los dieciséis artefactos locales congelados: consultas, muestra y qrels,
+cinco corpus para comprobación de identificadores y los ocho rankings (§7.1–7.3).
+Salidas en `data/processed/`, UTF-8 sin BOM y LF:
+
+| Archivo | Columnas o claves |
+|---|---|
+| `evaluation_by_query.csv` | `query_id,corpus,model,precision_at_5,ndcg_at_10,retrieved_at_10,judged_at_10,unjudged_at_10,judged_coverage_at_10` |
+| `evaluation_macro.csv` | `corpus,model,query_count,mean_precision_at_5,mean_ndcg_at_10,mean_judged_coverage_at_10,retrieved_at_10,judged_at_10,unjudged_at_10` |
+| `evaluation_report.json` | `metric_policy`, `counts` (incluye `idcg_zero_query_count`), `systems`, `input_sha256` y `output_sha256` |
+
+Clave compuesta de la tabla por consulta: `(query_id,corpus,model)`; contiene
+todas las consultas de todos los sistemas (también las que no recuperan nada).
+Clave de la tabla macro: `(corpus,model)`; ocho filas, promedios aritméticos
+por todas las consultas y sumas de los conteos de cobertura. Los sistemas
+se ordenan bm25 A50/B50/C50, dense A50/B50/C50, bm25 A_full/B_full; las consultas
+preservan el orden de `queries.csv`. Los conteos son enteros no negativos,
+los valores métricos se serializan con seis decimales en [0,1] sin redondear
+antes de calcular las medias. No hay nulos.
+
+Precision@5 usa denominador fijo 5 y relevancia ≥1. NDCG@10 usa ganancia
+`2^relevance - 1`, descuento `log2(rank + 1)` e IDCG de los 50 juicios,
+con valor 0 si el ideal es cero. Posiciones finales ausentes aportan cero;
+no se excluye ninguna consulta de la macro. En A_full/B_full, asignar
+ganancia 0 a no juzgados es solo una convención de cálculo, no una anotación.
+No modificar qrels; P@5 es conservadora y NDCG está normalizada por el gold de
+50 (no necesariamente límite inferior frente al ideal desconocido completo).
+
+`retrieved_at_10` es el número de filas, `judged_at_10` las que tienen juicio
+explícito (incluido grado 0), `unjudged_at_10` la diferencia y
+`judged_coverage_at_10 = judged_at_10 / retrieved_at_10` (0 sin resultados).
+En muestra no puede haber documentos sin juicio. Los IDs sin recuperar al
+final no son no juzgados. El reporte conserva política, números y hashes
+de los bytes realmente usados (3 CSV de consultas/muestra/qrels, 5 corpus, 8 rankings)
+y de los dos CSV publicados; sin rutas locales ni fecha.
+
+Reproducibilidad, validaciones y códigos de salida en la
+[especificación M8](specifications/M8_evaluation.md). Las pruebas y el desarrollo
+no leen juicios humanos individuales ni rankings reales antes de congelarlos.
+
+
 ---
 
 ## 8. Selectores CSS / XPath descubiertos

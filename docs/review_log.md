@@ -14,7 +14,7 @@
 | M5 — Validación y robustez | A (`Vladimirjon`) | B (`Almejandro04`) | [#20](https://github.com/Vladimirjon/Data_Acquisition/issues/20) | [#59](https://github.com/Vladimirjon/Data_Acquisition/pull/59) | Especificación `514d996`, previa al código `f6c1171`; corrida de robustez del 2026-12-24 con 40 de 40 registros; resultados en [`m5_results.md`](m5_results.md). B solicitó cambios sobre `4986b75` en el [PR #59](https://github.com/Vladimirjon/Data_Acquisition/pull/59): coherencia de los registros de robustez y de las evidencias, las tres huellas de M4 y el límite de `enrich-v3`. Corregidos por A con regresiones. [Approve de B sobre `e7350f6`](https://github.com/Vladimirjon/Data_Acquisition/pull/59#pullrequestreview-6508376293); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51725405736). Nueva aprobación tras traer M6 desde `main`: `PENDIENTE` | [PR #62](https://github.com/Vladimirjon/Data_Acquisition/pull/62), 3 casos de B en `tests/test_reviewer_m5.py`, integrados por A en `e7350f6`; 680 pruebas tras integrar y 723 con M6. | `PENDIENTE` |
 | M6 - Construcción del corpus | B (`Almejandro04`) | A (`Vladimirjon`) | [#22](https://github.com/Vladimirjon/Data_Acquisition/issues/22) | [#60](https://github.com/Vladimirjon/Data_Acquisition/pull/60) | Especificación `badefe0` enlazada, 498 pruebas propias/previas offline. Revisión de A sobre `b342af3`: sin defectos en `corpus.py`; textos, metadatos y reporte recalculados sin diferencias. [Approve de A sobre `f85f59d`](https://github.com/Vladimirjon/Data_Acquisition/pull/60#pullrequestreview-6508419216); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51798971268). | [PR #61](https://github.com/Vladimirjon/Data_Acquisition/pull/61), 17 casos de A en `tests/test_reviewer_m6.py`; 515 pruebas con la suite completa. B aprobó `ab15f5c` en #61 e integró mediante [`b5fb350`](https://github.com/Vladimirjon/Data_Acquisition/commit/b5fb350711fe272cd63bab3dac94ea7812dd35a1); tras integrar y aclarar README, 515/515 pruebas rastreadas offline, Ruff y formato verdes. | [`0b0df53`](https://github.com/Vladimirjon/Data_Acquisition/commit/0b0df5337976672d1189e2415e8fe8f6bd36d649) |
 | M7 — Motor de búsqueda | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
-| M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
+| M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | [#30](https://github.com/Vladimirjon/Data_Acquisition/issues/30) | `PENDIENTE` | Especificación `16b94da` enlazada; 61 casos propios sintéticos y 784 pruebas offline verdes, revisión de A y corrida real pendientes. | `tests/test_reviewer_m8.py` (pendiente de A) | `PENDIENTE` |
 
 ### Excepciones al flujo SDD
 
@@ -156,6 +156,51 @@ La validación léxica de enriquecimiento no demuestra implicación semántica (
   falta repetirla con estas pruebas integradas y la aprobación de A.
 - Actualización de A (2026-12-25): CI verde con las pruebas integradas, aprobación de A
   sobre `f85f59d` e integración en `main` (`0b0df53`).
+
+
+### M8: especificación y desarrollo con fixtures (2026-12-25)
+
+- SDD: primer commit de la rama, solo especificación,
+  [`16b94da`](https://github.com/Vladimirjon/Data_Acquisition/commit/16b94da69525795babcfd3a55aef7ff6540abb19),
+  publicado y [enlazado en #30](https://github.com/Vladimirjon/Data_Acquisition/issues/30#issuecomment-8083527299)
+  antes de implementar. Rama inicial parte de main `9ba228d`. No se han abierto PR
+  de implementación ni consultado rankings reales o juicios individuales de A.
+- Consulta de diseño abstracto a OpenCode (deepseek-v4.1-flash-free) confirmó
+  denominador fijo, ideal de todos los juicios, consultas faltantes, cobertura
+  y tratamiento de no juzgados. Una consulta posterior generó las tres
+  funciones matemáticas puras en texto; se incorporó el algoritmo con
+  `math.fsum` para suma precisa, comparándolo con los ejemplos manuales.
+  El ejemplo propuesto de un no juzgado seguido de grados 2 y 1 produce
+  NDCG 0.6590018048024, contrastado y cubierto en pruebas. No se le entregaron
+  registros de los juicios ni rankings reales ni se le autorizó escribir archivos.
+- Gemini revisó independientemente el diseño antes del código: confirmó P@5,
+  IDCG, macro y cobertura; precisó que NDCG normalizada al ideal de 50 no es
+  necesariamente límite inferior del valor real del catálogo. Se incorporaron
+  la limitación y el conteo `idcg_zero_query_count` en el primer commit.
+- ChatGPT implementó el lector/validador, cálculo, reporte y pruebas propias.
+  Las 61 pruebas nuevas offline cubren fórmulas manuales, 40 filas de 5 consultas
+  inventadas × 8 sistemas y 8 macros, consulta sin filas, archivo de ranking
+  solo encabezado, catálogo sin juicio, códigos de error, hashes y dos
+  ejecuciones idénticas. El entrypoint se ejecutó también en proceso separado
+  sobre un fixture local inventado. Las pruebas no invocan modelos.
+- Auditoría independiente de código con Codex CLI: fórmulas, orden, qrels,
+  cobertura, I/O y determinismo conformes; detectó dos bordes de seguridad
+  en la primera versión. Se rechazaron las rutas UNC/namespace de dispositivos
+  antes de resolverlas y se sanitizaron errores de argparse para no exponer
+  rutas privadas. Se agregaron regresiones (sin resolución ni tráfico para
+  rutas no locales), y Codex reprodujo las correcciones sobre el código final
+  `c7eb03e`. El contraste final de la implementación contra un oráculo independiente
+  con 1000 casos puros sintéticos no halló discrepancias en las métricas; el
+  veredicto técnico final de Codex fue favorable, sin sustituir la aprobación
+  del revisor humano. La revisión Gemini se limita al diseño abstracto: no
+  recibió el código privado de esta implementación.
+- Entorno `uv sync --frozen --offline` y `uv lock --check --offline` preparados
+  con lock vigente, sin dependencias nuevas. Tras las correcciones: 61/61
+  pruebas propias M8 y 784/784 de la suite completa offline en 71,53 s; Ruff
+  y formato en verde (60 archivos). No se genera ni publica ningún resultado
+  real antes de PR 1 de #30 y M7.
+- Pendientes: PR de implementación, revisión formal y tests independientes de
+  A, CI y corrida real; el contraste con herramientas no reemplaza al revisor.
 
 
 ## 4. Resumen de contribuciones individuales

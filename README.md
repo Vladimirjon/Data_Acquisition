@@ -180,6 +180,38 @@ se aportaron en el [PR #61](https://github.com/Vladimirjon/Data_Acquisition/pull
 verde. A aprobó el [PR #60](https://github.com/Vladimirjon/Data_Acquisition/pull/60), ya integrado en `main`.
 
 
+## M8: evaluación de recuperación de información
+
+Especificación: [M8](docs/specifications/M8_evaluation.md). Ejecutar las pruebas
+con datos sintéticos sin red ni modelos:
+
+```bash
+uv run --offline --frozen pytest -q tests/test_evaluation.py
+```
+
+Solo con consultas y qrels reconciliados/congelados en `main` (PR 1 de #30) y
+los ocho rankings de M7 integrados (#28), ejecutar desde la raíz:
+
+```bash
+uv run --frozen python -m books_scraping_ri.evaluation --project-root .
+```
+
+Genera `data/processed/evaluation_by_query.csv`, `evaluation_macro.csv` y
+`evaluation_report.json`: Precision@5, NDCG@10 y cobertura juzgada por consulta
+y macro en ocho sistemas, con hashes reproducibles. Precision divide siempre
+entre 5; NDCG utiliza el ideal de los 50 juicios. No se omiten consultas sin
+resultados ni con IDCG cero. En el catálogo completo, los documentos sin
+juicio dan ganancia cero exclusivamente al cálculo y se reporta cobertura
+(juzgados/recuperados, 0 sin resultados). P@5 es conservadora; NDCG está
+normalizada respecto al gold de 50, no al ideal desconocido de todo el catálogo,
+y no se interpreta como límite inferior garantizado. Consulte
+[diccionario §7](docs/data_dictionary.md#7-consultas-qrels-y-rankings-m7-y-m8).
+
+La implementación y pruebas actuales se verifican únicamente con fixtures
+ficticios. No se reportan resultados métricos reales hasta congelar el gold e
+integrar M7. La revisión independiente de A y CI de integración están pendientes.
+
+
 ## Política de solicitudes
 
 - Únicamente se accede a `books.toscrape.com` durante M1 y M2; todo el procesamiento posterior usa los HTML locales en `data/raw/books/`.
