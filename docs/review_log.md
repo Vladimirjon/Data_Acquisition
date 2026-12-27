@@ -14,7 +14,7 @@
 | M5 — Validación y robustez | A (`Vladimirjon`) | B (`Almejandro04`) | [#20](https://github.com/Vladimirjon/Data_Acquisition/issues/20) | [#59](https://github.com/Vladimirjon/Data_Acquisition/pull/59) | Especificación `514d996`, previa al código `f6c1171`; corrida de robustez del 2026-12-24 con 40 de 40 registros; resultados en [`m5_results.md`](m5_results.md). B solicitó cambios sobre `4986b75` en el [PR #59](https://github.com/Vladimirjon/Data_Acquisition/pull/59): coherencia de los registros de robustez y de las evidencias, las tres huellas de M4 y el límite de `enrich-v3`. Corregidos por A con regresiones. [Approve de B sobre `e7350f6`](https://github.com/Vladimirjon/Data_Acquisition/pull/59#pullrequestreview-6508376293); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51725405736). Nueva aprobación tras traer M6 desde `main`: `PENDIENTE` | [PR #62](https://github.com/Vladimirjon/Data_Acquisition/pull/62), 3 casos de B en `tests/test_reviewer_m5.py`, integrados por A en `e7350f6`; 680 pruebas tras integrar y 723 con M6. | `PENDIENTE` |
 | M6 - Construcción del corpus | B (`Almejandro04`) | A (`Vladimirjon`) | [#22](https://github.com/Vladimirjon/Data_Acquisition/issues/22) | [#60](https://github.com/Vladimirjon/Data_Acquisition/pull/60) | Especificación `badefe0` enlazada, 498 pruebas propias/previas offline. Revisión de A sobre `b342af3`: sin defectos en `corpus.py`; textos, metadatos y reporte recalculados sin diferencias. [Approve de A sobre `f85f59d`](https://github.com/Vladimirjon/Data_Acquisition/pull/60#pullrequestreview-6508419216); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51798971268). | [PR #61](https://github.com/Vladimirjon/Data_Acquisition/pull/61), 17 casos de A en `tests/test_reviewer_m6.py`; 515 pruebas con la suite completa. B aprobó `ab15f5c` en #61 e integró mediante [`b5fb350`](https://github.com/Vladimirjon/Data_Acquisition/commit/b5fb350711fe272cd63bab3dac94ea7812dd35a1); tras integrar y aclarar README, 515/515 pruebas rastreadas offline, Ruff y formato verdes. | [`0b0df53`](https://github.com/Vladimirjon/Data_Acquisition/commit/0b0df5337976672d1189e2415e8fe8f6bd36d649) |
 | M7 — Motor de búsqueda | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
-| M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | [#30](https://github.com/Vladimirjon/Data_Acquisition/issues/30) | `PENDIENTE` | Especificación `16b94da` enlazada; 61 casos propios sintéticos y 784 pruebas offline verdes, revisión de A y corrida real pendientes. | `tests/test_reviewer_m8.py` (pendiente de A) | `PENDIENTE` |
+| M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | [#30](https://github.com/Vladimirjon/Data_Acquisition/issues/30) | `PENDIENTE` | Especificación `16b94da` enlazada; 65 casos propios sintéticos y 788 pruebas offline verdes; Codex y Gemini sin bloqueantes. Revisión de A y corrida real pendientes. | `tests/test_reviewer_m8.py` (pendiente de A) | `PENDIENTE` |
 
 ### Excepciones al flujo SDD
 
@@ -192,8 +192,7 @@ La validación léxica de enriquecimiento no demuestra implicación semántica (
   `c7eb03e`. El contraste final de la implementación contra un oráculo independiente
   con 1000 casos puros sintéticos no halló discrepancias en las métricas; el
   veredicto técnico final de Codex fue favorable, sin sustituir la aprobación
-  del revisor humano. La revisión Gemini se limita al diseño abstracto: no
-  recibió el código privado de esta implementación.
+  del revisor humano. En la primera revisión Gemini solo recibió el diseño abstracto.
 - Entorno `uv sync --frozen --offline` y `uv lock --check --offline` preparados
   con lock vigente, sin dependencias nuevas. Tras las correcciones: 61/61
   pruebas propias M8 y 784/784 de la suite completa offline en 71,53 s; Ruff
@@ -202,6 +201,28 @@ La validación léxica de enriquecimiento no demuestra implicación semántica (
 - Pendientes: PR de implementación, revisión formal y tests independientes de
   A, CI y corrida real; el contraste con herramientas no reemplaza al revisor.
 
+
+### M8: revisión técnica complementaria (2026-12-26)
+
+- B autorizó expresamente compartir solo la especificación, evaluation.py y
+  test_evaluation.py de dd07f16 con Gemini (Helium Alto), sin juicios,
+  datos de libros ni rankings reales. Gemini realizó revisión estática
+  independiente y confirmó fórmulas, contrato, validaciones y publicación.
+  Tras contrastar con Codex y comprobar localmente las constantes de sample
+  y la protección de rutas del módulo downloader, mantuvo PASS sin
+  cambios de producción para artefactos locales congelados. Los casos de
+  enlaces maliciosos, dispositivos no regulares y rutas especiales son
+  mejoras defensivas fuera del alcance auditado.
+- Se añadieron cuatro pruebas sintéticas propias: top-10 sin juicios,
+  desalineación de corpus completos aun con muestra íntegra, sumas macro
+  y codificación/estructura del reporte. No se escribieron las pruebas
+  independientes que corresponden a A ni se ejecutaron rankings reales.
+- Python 3.12.16 se reutilizó desde una instalación persistente; se restauró
+  el entorno de pruebas con uv sync --frozen, sin cambiar el lock. Se
+  repitieron los 61 casos previos (61/61) y, con los cuatro adicionales, la suite
+  completa (788/788 en 218,29 s), Ruff y formato (60 archivos) en verde.
+  La revisión formal de A, la CI,
+  la congelación de qrels y la evaluación real continúan pendientes.
 
 ## 4. Resumen de contribuciones individuales
 

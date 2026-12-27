@@ -581,3 +581,108 @@ def test_invalid_arguments_do_not_echo_private_paths(capsys):
     with pytest.raises(SystemExit) as exit_info:
         m8.main(["--help"])
     assert exit_info.value.code == 0
+
+
+def test_top_ten_entirely_unjudged():
+    ranking = [f"external-{i}" for i in range(10)]
+    result = m8.evaluate_ranking(ranking, {"judged": 2})
+    assert result == {
+        "precision_at_5": 0.0,
+        "ndcg_at_10": 0.0,
+        "retrieved_at_10": 10,
+        "judged_at_10": 0,
+        "unjudged_at_10": 10,
+        "judged_coverage_at_10": 0.0,
+    }
+
+
+def test_full_corpora_must_share_ids_even_with_complete_sample(dataset):
+    write_jsonl(
+        dataset / "data/processed/corpus_b.jsonl",
+        [{"doc_id": d, "text": ""} for d in [*IDS, "outside-a", "another-extra"]],
+    )
+    assert m8.run(dataset) == 2
+    assert not outputs(dataset)
+
+
+def test_macro_count_totals(dataset):
+    assert m8.run(dataset) == 0
+    macros = read_csv(dataset / "data/processed/evaluation_macro.csv")
+    expected = {
+        ("bm25", "A50"): (17, 17, 0),
+        ("bm25", "B50"): (17, 17, 0),
+        ("bm25", "C50"): (17, 17, 0),
+        ("dense", "A50"): (17, 17, 0),
+        ("dense", "B50"): (17, 17, 0),
+        ("dense", "C50"): (0, 0, 0),
+        ("bm25", "A_full"): (20, 16, 4),
+        ("bm25", "B_full"): (20, 16, 4),
+    }
+    assert {
+        (row["model"], row["corpus"]): (
+            int(row["retrieved_at_10"]),
+            int(row["judged_at_10"]),
+            int(row["unjudged_at_10"]),
+        )
+        for row in macros
+    } == expected
+
+
+def test_output_encoding_and_report_metadata(dataset):
+    assert m8.run(dataset) == 0
+    files = outputs(dataset)
+    assert set(files) == set(OUTPUTS)
+    for raw in files.values():
+        assert not raw.startswith(b"\xef\xbb\xbf")
+        assert b"\r" not in raw and raw.endswith(b"\n")
+        decoded = raw.decode("utf-8")
+        assert str(dataset) not in decoded
+        assert dataset.as_posix() not in decoded
+        assert str(dataset).replace("\\", "\\\\") not in decoded
+
+    report = json.loads(files["evaluation_report.json"])
+    assert set(report) == {"metric_policy", "counts", "systems", "input_sha256", "output_sha256"}
+    assert report["metric_policy"] == {
+        "version": "m8-v1",
+        "precision_at": 5,
+        "relevant_min_grade": 1,
+        "ndcg_at": 10,
+        "gain": "2^relevance - 1",
+        "discount": "log2(rank + 1)",
+        "idcg": "all_judged_sample_grades_sorted",
+        "idcg_zero": 0,
+        "missing_final_positions": "zero_gain",
+        "unjudged": "zero_gain_for_metrics_only",
+        "full_precision": "conservative_lower_bound",
+        "full_ndcg": "partial_sample_normalized_not_guaranteed_lower_bound",
+        "judged_coverage": "judged_at_10/retrieved_at_10",
+        "coverage_if_empty": 0,
+        "macro": "all_queries",
+    }
+    assert report["systems"] == [
+        {
+            "corpus": corpus,
+            "model": model,
+            "ranking_file": f"data/processed/rankings_{model}_{suffix}.csv",
+        }
+        for model, corpus, suffix in SYSTEMS
+    ]
+    assert report["counts"] == {
+        "query_count": 5,
+        "sample_documents": 50,
+        "full_documents": 52,
+        "qrels_rows": 250,
+        "idcg_zero_query_count": 1,
+        "ranking_rows": {
+            "bm25_a50": 17,
+            "bm25_b50": 17,
+            "bm25_c50": 17,
+            "dense_a50": 17,
+            "dense_b50": 17,
+            "dense_c50": 0,
+            "bm25_a_full": 20,
+            "bm25_b_full": 20,
+        },
+        "by_query_rows": 40,
+        "macro_rows": 8,
+    }
