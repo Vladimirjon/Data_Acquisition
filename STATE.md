@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-25. M1 a M6 y el gold standard integrados en `main` (PR #44, #49, #52, #54, #58, #59 y #60). M7 en la rama `feature/28-retrieval` (PR #64, borrador).
+- **Última actualización:** 2026-12-27. M1 a M6, el gold standard, las consultas y los qrels integrados en `main` (PR #44, #49, #52, #54, #58, #59, #60 y #63). M7 en la rama `feature/28-retrieval` (PR #64).
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -15,10 +15,10 @@
   - Gold standard y 10 variantes (#20, PR #58): congelados, igual que las reglas de `data_dictionary.md` §9.
   - M5 (#20, PR #59): M3 acierta 500 de 500 y M4 460 de 500; con las variantes, M3 pierde 11 puntos y M4, 1. Análisis en `docs/m5_results.md`.
   - M6 (#22): corpus A y B con 1000 documentos, y A50, B50 y C50 con los mismos 50 `doc_id`. C50 añade atributos a 46 fichas.
+  - Consultas y qrels (#30, PR #63): 5 consultas y 250 juicios, congelados. Acuerdo antes de resolver: 198 de 250. Detalle en `data/gold_standard/qrels_notes.md`. Q4 solo tiene 3 libros relevantes, así que su P@5 no puede pasar de 0,6 (declarar en M8).
 - **Falta, en orden:**
-  - M7 (#28): código y pruebas propias en `feature/28-retrieval`. Jorge aceptó el §3 de la especificación. Faltan sus pruebas (`tests/test_reviewer_m7.py`), cargar el modelo de Dense por primera vez y los 8 rankings, que esperan a `queries.csv` y `qrels_50.csv` en `main`.
-  - Consultas y qrels (#30, PR #63 en borrador): faltan los 250 juicios de cada uno y la reconciliación. Se integra antes que M7.
-  - M8 (#30, PR 2) y entrega (#34).
+  - M7 (#28, PR #64): código, pruebas de ambos y los 8 rankings en `feature/28-retrieval`. Falta la revisión y aprobación de Jorge.
+  - M8 (#30, segundo PR), con `tests/test_reviewer_m8.py` de Johann, y entrega (#34).
   - Con los rankings generados no se cambian parámetros, modelo ni tokenización de M7.
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**

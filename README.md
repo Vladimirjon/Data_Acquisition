@@ -75,7 +75,7 @@ uv run --frozen pytest -q
 
 ## Ejecución por fase y reproducción de experimentos
 
-> M1 a M6 están integrados en `main`. Los comandos de cada módulo están debajo de la tabla; los de M8 se añadirán con su PR.
+> M1 a M6, las consultas y los qrels están integrados en `main`. Los comandos de cada módulo están debajo de la tabla; los de M8 se añadirán con su PR.
 
 | Fase | Estado | Artefactos clave |
 |---|---|---|
@@ -83,7 +83,7 @@ uv run --frozen pytest -q
 | Iteración 1 — Adquisición (M1–M2) | M1 (#6) y M2 (#8) integrados | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
 | Iteración 2 — Gold standard y extractores (M3–M4) | M3 (#15) y M4 (#17) integrados; gold standard y 10 variantes (#20) integrados | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
 | Iteración 3 — Validación y corpus (M5–M6) | M5 (#20), con [resultados](docs/m5_results.md), y M6 (#22) integrados | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
-| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | M7 (#28) implementado, sin integrar; `PENDIENTE`: rankings reales, consultas, qrels y M8 (#30) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
+| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | Consultas y qrels (#30) integrados; M7 (#28) con sus 8 rankings en el PR #64, sin integrar; `PENDIENTE`: M8 (#30) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
 | Entrega — Notebook e informe | `PENDIENTE` (#34) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
 
 Comando de M1: `uv run --frozen python -m books_scraping_ri.crawler [--resume-reason TEXTO]`.
@@ -194,7 +194,8 @@ uv run --frozen --group dense python -m books_scraping_ri.retrieval --model dens
 La primera corrida de `dense` descarga de Hugging Face un modelo público y gratuito de
 unos 91 MB; después usa la copia local y corre en CPU.
 
-Los rankings reales se generan solo cuando `queries.csv` y `qrels_50.csv` estén en `main`.
+Los 8 rankings del repositorio se generaron con `queries.csv` y `qrels_50.csv` ya congelados en
+`main`. No se cambian parámetros, modelo ni tokenización a partir de ellos.
 Una consulta puede tener menos de diez resultados o ninguno: ver la
 [especificación M7](docs/specifications/M7_retrieval.md), §3.
 
