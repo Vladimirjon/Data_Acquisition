@@ -3,11 +3,11 @@
 import csv
 import hashlib
 import json
+import socket
 from collections.abc import Iterable
 from pathlib import Path
 
 import pytest
-import responses
 
 from books_scraping_ri import (
     classical_scraper,
@@ -180,10 +180,17 @@ class OfflineEncoder:
 
 
 @pytest.fixture(scope="module", autouse=True)
-def no_http():
-    with responses.RequestsMock() as mocked:
+def no_network():
+    attempts = []
+
+    def refuse(_socket, address):
+        attempts.append(address)
+        raise OSError("network access is not allowed")
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(socket.socket, "connect", refuse)
         yield
-        assert not mocked.calls
+    assert not attempts
 
 
 def write_annotations(root: Path, books: dict[str, dict], selected: set[str]) -> None:
