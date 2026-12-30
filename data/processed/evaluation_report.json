@@ -1,0 +1,102 @@
+{
+  "metric_policy": {
+    "version": "m8-v1",
+    "precision_at": 5,
+    "relevant_min_grade": 1,
+    "ndcg_at": 10,
+    "gain": "2^relevance - 1",
+    "discount": "log2(rank + 1)",
+    "idcg": "all_judged_sample_grades_sorted",
+    "idcg_zero": 0,
+    "missing_final_positions": "zero_gain",
+    "unjudged": "zero_gain_for_metrics_only",
+    "full_precision": "conservative_lower_bound",
+    "full_ndcg": "partial_sample_normalized_not_guaranteed_lower_bound",
+    "judged_coverage": "judged_at_10/retrieved_at_10",
+    "coverage_if_empty": 0,
+    "macro": "all_queries"
+  },
+  "counts": {
+    "query_count": 5,
+    "sample_documents": 50,
+    "full_documents": 1000,
+    "qrels_rows": 250,
+    "idcg_zero_query_count": 0,
+    "ranking_rows": {
+      "bm25_a50": 50,
+      "bm25_b50": 50,
+      "bm25_c50": 50,
+      "dense_a50": 50,
+      "dense_b50": 50,
+      "dense_c50": 50,
+      "bm25_a_full": 50,
+      "bm25_b_full": 50
+    },
+    "by_query_rows": 40,
+    "macro_rows": 8
+  },
+  "systems": [
+    {
+      "corpus": "A50",
+      "model": "bm25",
+      "ranking_file": "data/processed/rankings_bm25_a50.csv"
+    },
+    {
+      "corpus": "B50",
+      "model": "bm25",
+      "ranking_file": "data/processed/rankings_bm25_b50.csv"
+    },
+    {
+      "corpus": "C50",
+      "model": "bm25",
+      "ranking_file": "data/processed/rankings_bm25_c50.csv"
+    },
+    {
+      "corpus": "A50",
+      "model": "dense",
+      "ranking_file": "data/processed/rankings_dense_a50.csv"
+    },
+    {
+      "corpus": "B50",
+      "model": "dense",
+      "ranking_file": "data/processed/rankings_dense_b50.csv"
+    },
+    {
+      "corpus": "C50",
+      "model": "dense",
+      "ranking_file": "data/processed/rankings_dense_c50.csv"
+    },
+    {
+      "corpus": "A_full",
+      "model": "bm25",
+      "ranking_file": "data/processed/rankings_bm25_a_full.csv"
+    },
+    {
+      "corpus": "B_full",
+      "model": "bm25",
+      "ranking_file": "data/processed/rankings_bm25_b_full.csv"
+    }
+  ],
+  "input_sha256": {
+    "data/gold_standard/queries.csv": "47b39f9c6da967c6c6e8a7bf70216f29432a5f8c7c9b9144fba65b7b300deb8b",
+    "data/gold_standard/sample_50.csv": "1884e1418aed97132eec809f34704d625583a04fdf3fbdac8f428447bfebd118",
+    "data/gold_standard/qrels_50.csv": "9adf4b28dc090b7cc444df109f9b90a5f8475b76cff742f2b36d112e1bdfd129",
+    "data/processed/corpus_a50.jsonl": "f62793e4eb1ba29dc88ddcf053ff6cd1ae3bd319411096bf3ef6db1d21877bcb",
+    "data/processed/corpus_b50.jsonl": "d02f3f1aa92e3d9bf1f5a66ece1518db1cd7b402b8445a78b164128582bdb0cc",
+    "data/processed/corpus_c50.jsonl": "9a5797272da51d5ed1083c32c264724d22f8968af0bc2216d7009cb70904a0af",
+    "data/processed/corpus_a.jsonl": "61d01ac3f534dd320fbc6246ce94942d65d3fcea7a1342dd080150c7be98d61f",
+    "data/processed/corpus_b.jsonl": "d010b5cd89ab69a07ee6ea66c4e56ba69f28315ffa4ada3b1be0e2c9955f2374",
+    "data/processed/rankings_bm25_a50.csv": "38e58da6db1805176f8fcca10bde9ea8c8d283773d573f6044f67539e765dec7",
+    "data/processed/rankings_bm25_b50.csv": "4c5d103a5ba21425b84aeeb477ffa0969460342dd498e6ea21ac3b7c0f29ee52",
+    "data/processed/rankings_bm25_c50.csv": "c8a3920455713d244a028618c201e5d9a9243c2a7da95935835cd5e54df12285",
+    "data/processed/rankings_dense_a50.csv": "da062f3bfd6e796614092898ebcbec93895736530dd6df507c03939368b3ee9b",
+    "data/processed/rankings_dense_b50.csv": "71a041241554bee6b45efb4c41cc537f2f749dd97e22742246f99315e7b6884a",
+    "data/processed/rankings_dense_c50.csv": "7b21227bc761b0dfb23fa49dc36ea100e757ca3c2f4a7c1c4f8e6b2c988df063",
+    "data/processed/rankings_bm25_a_full.csv": "b2ee5f2900e89f128d711b3c0eb8232c24e16a9fcefd31a89c0bccc4fbbca02e",
+    "data/processed/rankings_bm25_b_full.csv": "5fa8280854920179e2ea41ca686a5f8d009da21d5fd173ce4310f027b2443700"
+  },
+  "output_sha256": {
+    "evaluation_by_query.csv": "ddbc5420b1cbcf82833645c7c32d8b13d90942dccc54235d61818eb72e184555",
+    "evaluation_macro.csv": "f02bbd261cb741e62b010fc9f7a69e5c019672566c156e0075ec8df8f9da9ffd"
+  }
+}
