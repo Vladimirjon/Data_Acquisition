@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-25. M1 a M4, M6 y el gold standard integrados en `main` (PR #44, #49, #52, #54, #58 y #60). M5 en revisión (PR #59).
+- **Última actualización:** 2026-12-27. M1 a M6, el gold standard, las consultas y los qrels integrados en `main` (PR #44, #49, #52, #54, #58, #59, #60 y #63). M7 en la rama `feature/28-retrieval` (PR #64).
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -13,11 +13,13 @@
   - M3 (#15): `books_classical.csv` con 1000 filas. Extractor congelado: no cambiar selectores por lo observado en la muestra.
   - M4 (#17): 50 fichas con `literal-v3` y `enrich-v3`, congelados. `enrich-v4` se descartó en una prueba fuera de la muestra: el corpus C añadirá poco vocabulario sobre el B (declarar en M6 y M8).
   - Gold standard y 10 variantes (#20, PR #58): congelados, igual que las reglas de `data_dictionary.md` §9.
-  - M5 (#20): M3 acierta 500 de 500 y M4 460 de 500; con las variantes, M3 pierde 11 puntos y M4, 1. Análisis en `docs/m5_results.md`.
+  - M5 (#20, PR #59): M3 acierta 500 de 500 y M4 460 de 500; con las variantes, M3 pierde 11 puntos y M4, 1. Análisis en `docs/m5_results.md`.
   - M6 (#22): corpus A y B con 1000 documentos, y A50, B50 y C50 con los mismos 50 `doc_id`. C50 añade atributos a 46 fichas.
+  - Consultas y qrels (#30, PR #63): 5 consultas y 250 juicios, congelados. Acuerdo antes de resolver: 198 de 250. Detalle en `data/gold_standard/qrels_notes.md`. Q4 solo tiene 3 libros relevantes, así que su P@5 no puede pasar de 0,6 (declarar en M8).
 - **Falta, en orden:**
-  - M5 (#20, PR 2), rama `feature/20-validation`: PR #59 abierto y cambios de las dos revisiones de Jorge aplicados. Sus pruebas ya están integradas (PR #62). Falta su nueva aprobación tras traer M6 desde `main`.
-  - M7 (#28), consultas, qrels y M8 (#30), entrega (#34).
+  - M7 (#28, PR #64): código, pruebas de ambos y los 8 rankings en `feature/28-retrieval`. Falta la revisión y aprobación de Jorge.
+  - M8 (#30, segundo PR), con `tests/test_reviewer_m8.py` de Johann, y entrega (#34).
+  - Con los rankings generados no se cambian parámetros, modelo ni tokenización de M7.
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**
   - `data/raw/**` va con `-text` en `.gitattributes`: en Windows Git alteraría los bytes y los `sha256` dejarían de coincidir.

@@ -327,7 +327,8 @@ valores retenidos, no sus citas de M4; no reconsiderar inferencias.
   - Experimento principal (50 fichas): `rankings_bm25_a50.csv`, `rankings_bm25_b50.csv`, `rankings_bm25_c50.csv`, `rankings_dense_a50.csv`, `rankings_dense_b50.csv`, `rankings_dense_c50.csv`.
   - Experimento complementario (catálogo completo): `rankings_bm25_a_full.csv`, `rankings_bm25_b_full.csv` (y opcionalmente `rankings_dense_a_full.csv`, `rankings_dense_b_full.csv`, `rankings_bm25_c_full.csv`, `rankings_dense_c_full.csv`).
 - **Claves únicas compuestas:** `(query_id, corpus, model, rank)` y `(query_id, corpus, model, doc_id)`.
-- **Orden y desempate:** por cada `(query_id, corpus, model)`, ordenar determinísticamente por `(-score, doc_id)` y asignar `rank` consecutivo `1..min(10, N)`.
+- **Orden y desempate:** por cada `(query_id, corpus, model)`, ordenar determinísticamente por `(-score, doc_id)` y asignar `rank` consecutivo desde 1, hasta `min(10, N)`.
+- **Menos de diez resultados:** BM25 solo incluye documentos que comparten algún token con la consulta, y Dense, los que tienen texto. Una consulta sin resultados no deja filas: M8 toma la lista de consultas de `queries.csv` y puntúa con 0 las que falten.
 - **Integridad referencial:** `query_id` debe existir en `queries.csv` y `doc_id` debe existir en el corpus indicado por `corpus`.
 
 | Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
@@ -335,7 +336,7 @@ valores retenidos, no sus citas de M4; no reconsiderar inferencias.
 | 1 | `query_id` | string | No | Identificador de consulta | `Q1` |
 | 2 | `doc_id` | string | No | Identificador del libro recuperado | `book_8496bf8dba16` |
 | 3 | `rank` | integer (`1..10`) | No | Posición en el top-10 | `1` |
-| 4 | `score` | float | No | Puntuación BM25 o similitud coseno (punto decimal, finito) | `4.8125` |
+| 4 | `score` | float | No | Puntuación BM25 o similitud coseno (punto decimal, seis decimales, finito) | `4.812500` |
 | 5 | `corpus` | string (enum) | No | Representación evaluada: `A50`, `B50`, `C50`, `A_full`, `B_full` (o `C_full`) | `B50` |
 | 6 | `model` | string (enum) | No | Modelo de recuperación: `bm25` o `dense` | `bm25` |
 
