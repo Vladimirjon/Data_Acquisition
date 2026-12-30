@@ -246,6 +246,15 @@ La validación léxica de enriquecimiento no demuestra implicación semántica (
   por sistema sin publicar resultados inválidos, y el lector CSV conserva
   el límite de campo de Python. No ejecutó pruebas ni leyó los qrels reales
   en esta ronda; los resultados y las huellas se validaron localmente.
+- Gemini (Helium Alto), auditoría independiente posterior sobre los tres
+  archivos autorizados (especificación, evaluation.py y test_evaluation.py):
+  PASS, cero bloqueantes. Confirmó fórmulas, cobertura, macro, validaciones y
+  hashes; sugirió casos adicionales de truncado del ideal, sistemas distintos
+  en fixtures, varias consultas con IDCG cero y endurecimientos de formatos,
+  rutas y fallos de escritura. Se contrastó con Codex y se mantienen como
+  no bloqueantes para artefactos congelados; las pruebas independientes de A
+  siguen pendientes. No se compartieron libros, juicios ni rankings reales.
+  No se modificó producción ni datos tras las auditorías.
 
 ## 4. Resumen de contribuciones individuales
 
