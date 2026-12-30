@@ -9,12 +9,12 @@
 |---|---|---|---|---|---|---|---|
 | M1 — Crawler | A (`Vladimirjon`) | B (`Almejandro04`) | [#6](https://github.com/Vladimirjon/Data_Acquisition/issues/6), [#7](https://github.com/Vladimirjon/Data_Acquisition/issues/7) | [#44](https://github.com/Vladimirjon/Data_Acquisition/pull/44) | [Approve de B sobre `5805bc1`](https://github.com/Vladimirjon/Data_Acquisition/pull/44#pullrequestreview-6433773969); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/50706968196). | `tests/test_reviewer_m1.py`, 6 pruebas sin red de B, integradas por el [PR #45](https://github.com/Vladimirjon/Data_Acquisition/pull/45) en `cbae3da`; pasan junto con la suite completa (205 pruebas). | [`51dd57c`](https://github.com/Vladimirjon/Data_Acquisition/commit/51dd57c004ed5fcda3f9efea5cf09d2995aa315e) |
 | M2 — Downloader | B (`Almejandro04`) | A (`Vladimirjon`) | [#8](https://github.com/Vladimirjon/Data_Acquisition/issues/8) | [#49](https://github.com/Vladimirjon/Data_Acquisition/pull/49) | [Comentario de A sobre `fc58f4b`](https://github.com/Vladimirjon/Data_Acquisition/pull/49#pullrequestreview-6452712006): dos observaciones, sobre códigos HTTP y estado de ejecución. Corregidas por B; [Approve de A sobre `f6d0463`](https://github.com/Vladimirjon/Data_Acquisition/pull/49#pullrequestreview-6459361588), con muestra reproducida e integridad de 1000 HTML confirmada; [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/50967893268). | [PR #50](https://github.com/Vladimirjon/Data_Acquisition/pull/50), 27 casos de A en `tests/test_reviewer_m2.py` integrados por B en `bf12377`; 269 pruebas tras integrar; 272 tras las 3 regresiones propias de HTTP inesperado; 276 en `f6d0463`, con las de `main`. | [`a304dff`](https://github.com/Vladimirjon/Data_Acquisition/commit/a304dff6c73b81438e86f978759bb40c6e4caaf8) |
-| M3 — Extractor clásico | A (`Vladimirjon`) | B (`Almejandro04`) | [#15](https://github.com/Vladimirjon/Data_Acquisition/issues/15) | [#52](https://github.com/Vladimirjon/Data_Acquisition/pull/52) | B señaló en el [PR #53](https://github.com/Vladimirjon/Data_Acquisition/pull/53) que una captura podía cambiar entre la verificación de su huella y la lectura de M3. Corregido por A en [`637a97b`](https://github.com/Vladimirjon/Data_Acquisition/commit/637a97bcb0173e0240dfcb620bebd2fef2f6dc26), con regresión. [Approve de B sobre `d84f190`](https://github.com/Vladimirjon/Data_Acquisition/pull/52#pullrequestreview-6462824622), sin comentario argumentado; [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51090025900). | [PR #53](https://github.com/Vladimirjon/Data_Acquisition/pull/53), 28 casos de B en `tests/test_reviewer_m3.py`, con [Approve de A sobre `930ad8d`](https://github.com/Vladimirjon/Data_Acquisition/pull/53#pullrequestreview-6462396639) e integrados por A en `576419f`; 401 pruebas tras integrar y 403 con las 2 de la regresión. | [`f17faaa`](https://github.com/Vladimirjon/Data_Acquisition/commit/f17faaa6aabfe2a3744d16f99f98d54a2e22d6b0) |
+| M3 — Extractor clásico | A (`Vladimirjon`) | B (`Almejandro04`) | [#15](https://github.com/Vladimirjon/Data_Acquisition/issues/15) | [#52](https://github.com/Vladimirjon/Data_Acquisition/pull/52) | B señaló en el [PR #53](https://github.com/Vladimirjon/Data_Acquisition/pull/53) que una captura podía cambiar entre la verificación de su huella y la lectura de M3. Corregido por A en [`637a97b`](https://github.com/Vladimirjon/Data_Acquisition/commit/637a97bcb0173e0240dfcb620bebd2fef2f6dc26), con regresión. [Approve de B sobre `d84f190`](https://github.com/Vladimirjon/Data_Acquisition/pull/52#pullrequestreview-6462824622), con [comentario argumentado posterior del 29-dic](https://github.com/Vladimirjon/Data_Acquisition/pull/52#issuecomment-8209585005); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51090025900). | [PR #53](https://github.com/Vladimirjon/Data_Acquisition/pull/53), 28 casos de B en `tests/test_reviewer_m3.py`, con [Approve de A sobre `930ad8d`](https://github.com/Vladimirjon/Data_Acquisition/pull/53#pullrequestreview-6462396639) e integrados por A en `576419f`; 401 pruebas tras integrar y 403 con las 2 de la regresión. | [`f17faaa`](https://github.com/Vladimirjon/Data_Acquisition/commit/f17faaa6aabfe2a3744d16f99f98d54a2e22d6b0) |
 | M4 - Extractor LLM | B (`Almejandro04`) | A (`Vladimirjon`) | [#17](https://github.com/Vladimirjon/Data_Acquisition/issues/17) | [#54](https://github.com/Vladimirjon/Data_Acquisition/pull/54) | Corrida v3 congelada `009bcbe`: 50/50; 429 pruebas offline y Ruff verdes. [Request changes de A sobre `dcc9634`](https://github.com/Vladimirjon/Data_Acquisition/pull/54); correcciones verificadas en `e6629ef`. Se conserva `enrich-v3`. [Approve de A sobre `2e4205f`](https://github.com/Vladimirjon/Data_Acquisition/pull/54#pullrequestreview-6490694266); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51502720837). | [PR #55](https://github.com/Vladimirjon/Data_Acquisition/pull/55), casos independientes de A en `tests/test_reviewer_m4.py`, integrados por B; la prueba condicional de v4 se retiró en el [PR #57](https://github.com/Vladimirjon/Data_Acquisition/pull/57) después de su comparación. | [`55a1042`](https://github.com/Vladimirjon/Data_Acquisition/commit/55a104241a5cdda96b24ec98a486a76badd45a44) |
 | M5 — Validación y robustez | A (`Vladimirjon`) | B (`Almejandro04`) | [#20](https://github.com/Vladimirjon/Data_Acquisition/issues/20) | [#59](https://github.com/Vladimirjon/Data_Acquisition/pull/59) | Especificación `514d996`, previa al código `f6c1171`; corrida de robustez del 2026-12-24 con 40 de 40 registros; resultados en [`m5_results.md`](m5_results.md). B solicitó cambios sobre `4986b75` en el [PR #59](https://github.com/Vladimirjon/Data_Acquisition/pull/59): coherencia de los registros de robustez y de las evidencias, las tres huellas de M4 y el límite de `enrich-v3`. Corregidos por A con regresiones. [Approve de B sobre `e7350f6`](https://github.com/Vladimirjon/Data_Acquisition/pull/59#pullrequestreview-6508376293); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51725405736). Tras traer M6 desde `main`, [Approve de B sobre `28bd20d`](https://github.com/Vladimirjon/Data_Acquisition/pull/59#pullrequestreview-6508596201); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51800173794). | [PR #62](https://github.com/Vladimirjon/Data_Acquisition/pull/62), 3 casos de B en `tests/test_reviewer_m5.py`, integrados por A en `e7350f6`; 680 pruebas tras integrar y 723 con M6. | [`9ba228d`](https://github.com/Vladimirjon/Data_Acquisition/commit/9ba228d9c20b4325f031a8a8269ddcfb9554a230) |
 | M6 - Construcción del corpus | B (`Almejandro04`) | A (`Vladimirjon`) | [#22](https://github.com/Vladimirjon/Data_Acquisition/issues/22) | [#60](https://github.com/Vladimirjon/Data_Acquisition/pull/60) | Especificación `badefe0` enlazada, 498 pruebas propias/previas offline. Revisión de A sobre `b342af3`: sin defectos en `corpus.py`; textos, metadatos y reporte recalculados sin diferencias. [Approve de A sobre `f85f59d`](https://github.com/Vladimirjon/Data_Acquisition/pull/60#pullrequestreview-6508419216); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/51798971268). | [PR #61](https://github.com/Vladimirjon/Data_Acquisition/pull/61), 17 casos de A en `tests/test_reviewer_m6.py`; 515 pruebas con la suite completa. B aprobó `ab15f5c` en #61 e integró mediante [`b5fb350`](https://github.com/Vladimirjon/Data_Acquisition/commit/b5fb350711fe272cd63bab3dac94ea7812dd35a1); tras integrar y aclarar README, 515/515 pruebas rastreadas offline, Ruff y formato verdes. | [`0b0df53`](https://github.com/Vladimirjon/Data_Acquisition/commit/0b0df5337976672d1189e2415e8fe8f6bd36d649) |
-| M7 — Motor de búsqueda | A (`Vladimirjon`) | B (`Almejandro04`) | [#28](https://github.com/Vladimirjon/Data_Acquisition/issues/28) | [#64](https://github.com/Vladimirjon/Data_Acquisition/pull/64) | Especificación `c61d9a0`, [enlazada](https://github.com/Vladimirjon/Data_Acquisition/issues/28#issuecomment-8047576733) antes del código `f4594b3`. [B aceptó el §3](https://github.com/Vladimirjon/Data_Acquisition/issues/28#issuecomment-8069759297): BM25 no rellena hasta diez resultados. 8 rankings generados el 2026-12-27 en `3e84f98`, con las consultas y los qrels ya en `main` ([`cb21e8e`](https://github.com/Vladimirjon/Data_Acquisition/commit/cb21e8e970ecbe455b07df91b3d7c57123c5f9bb)). [Approve de B sobre `04560b5`](https://github.com/Vladimirjon/Data_Acquisition/pull/64#pullrequestreview-6531905138), con los cinco rankings BM25 recalculados por B sin diferencias; [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/52216977361). | [PR #65](https://github.com/Vladimirjon/Data_Acquisition/pull/65), 14 casos de B en `tests/test_reviewer_m7.py`, integrados por A en `760c101`; 794 pruebas tras integrar. | [`dbc8e3c`](https://github.com/Vladimirjon/Data_Acquisition/commit/dbc8e3c6d0a7bafb1ab63abfd901561105028f84) |
-| M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | [#30](https://github.com/Vladimirjon/Data_Acquisition/issues/30) | Consultas y qrels: [#63](https://github.com/Vladimirjon/Data_Acquisition/pull/63). Código: `PENDIENTE` | Consultas y qrels: 250 juicios de cada integrante, consenso en el [#66](https://github.com/Vladimirjon/Data_Acquisition/pull/66) y [Approve de A sobre `e116bd0`](https://github.com/Vladimirjon/Data_Acquisition/pull/63#pullrequestreview-6525582120); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/52209907040). Código: `PENDIENTE` | `PENDIENTE` | Consultas y qrels: [`cb21e8e`](https://github.com/Vladimirjon/Data_Acquisition/commit/cb21e8e970ecbe455b07df91b3d7c57123c5f9bb). Código: `PENDIENTE` |
+| M7 — Motor de búsqueda | A (`Vladimirjon`) | B (`Almejandro04`) | [#28](https://github.com/Vladimirjon/Data_Acquisition/issues/28) | [#64](https://github.com/Vladimirjon/Data_Acquisition/pull/64) | Especificación `c61d9a0`, [enlazada](https://github.com/Vladimirjon/Data_Acquisition/issues/28#issuecomment-8047576733) antes del código `f4594b3`. [B aceptó el §3](https://github.com/Vladimirjon/Data_Acquisition/issues/28#issuecomment-8069759297): BM25 no rellena hasta diez resultados. 8 rankings generados el 2026-12-27 en `3e84f98`, con las consultas y los qrels ya en `main` ([`cb21e8e`](https://github.com/Vladimirjon/Data_Acquisition/commit/cb21e8e970ecbe455b07df91b3d7c57123c5f9bb)). [Approve de B del 28-dic sobre `04560b5`](https://github.com/Vladimirjon/Data_Acquisition/pull/64#pullrequestreview-6531905138); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/52216977361). Revisión cruzada Codex/Gemini y verificación de las 250 filas BM25; 794 pruebas offline, Ruff y formato verdes. | [PR #65](https://github.com/Vladimirjon/Data_Acquisition/pull/65), 14 casos de B en `tests/test_reviewer_m7.py`, integrados por A en `760c101`; 794 pruebas tras integrar. | [`dbc8e3c`](https://github.com/Vladimirjon/Data_Acquisition/commit/dbc8e3c6d0a7bafb1ab63abfd901561105028f84) |
+| M8 — Evaluación RI | B (`Almejandro04`) | A (`Vladimirjon`) | [#30](https://github.com/Vladimirjon/Data_Acquisition/issues/30) | Consultas y qrels: [#63](https://github.com/Vladimirjon/Data_Acquisition/pull/63). Código: [#69](https://github.com/Vladimirjon/Data_Acquisition/pull/69) | Consultas y qrels: 250 juicios de cada integrante, consenso en el [#66](https://github.com/Vladimirjon/Data_Acquisition/pull/66) y [Approve de A sobre `e116bd0`](https://github.com/Vladimirjon/Data_Acquisition/pull/63#pullrequestreview-6525582120); [CI verde](https://github.com/Vladimirjon/Data_Acquisition/actions/runs/52209907040). Código: especificación `16b94da` enlazada; 65 casos propios, auditorías Codex y Gemini sin bloqueantes. Evaluación real del 29-dic: dos corridas idénticas; 40 filas en total (5 consultas × 8 sistemas) y 8 macros, verificadas con un cálculo independiente; 250 qrels y 400 filas de ranking; 18 huellas verificadas, 910/910 pruebas offline y Ruff/formato (65 archivos) verdes. Pendientes revisión formal de A y CI. | [PR #68](https://github.com/Vladimirjon/Data_Acquisition/pull/68), 51 casos independientes de A en `tests/test_reviewer_m8.py`, [Approve de B](https://github.com/Vladimirjon/Data_Acquisition/pull/68#pullrequestreview-6555260019) e integrados en [`dd8c76e`](https://github.com/Vladimirjon/Data_Acquisition/commit/dd8c76ec84c5bc7f3e76744b942a0cbe94434510); 51/51 y 910/910 con suite completa. | Consultas y qrels: [`cb21e8e`](https://github.com/Vladimirjon/Data_Acquisition/commit/cb21e8e970ecbe455b07df91b3d7c57123c5f9bb). Código: `PENDIENTE` |
 
 ### Excepciones al flujo SDD
 
@@ -35,8 +35,8 @@
 | `sample_50.csv` y `gold_extraction.csv` | A + B | Cruzada | Muestra: [#8](https://github.com/Vladimirjon/Data_Acquisition/issues/8) / [#49](https://github.com/Vladimirjon/Data_Acquisition/pull/49). Gold standard: [#20](https://github.com/Vladimirjon/Data_Acquisition/issues/20) / [#58](https://github.com/Vladimirjon/Data_Acquisition/pull/58) | 25 fichas anotadas por cada integrante y verificadas por el otro (2026-12-22 y 23): 500 valores, 5 desacuerdos resueltos. B hizo su anotación y su verificación y entregó los archivos a A; con ello se cumple R50 (notas, §5). Ver [`annotation_notes.md`](../data/gold_standard/annotation_notes.md), que también detalla qué comprobó Claude Code. `tests/test_gold_extraction.py`: 14 pruebas sin red. | Muestra: [`a304dff`](https://github.com/Vladimirjon/Data_Acquisition/commit/a304dff6c73b81438e86f978759bb40c6e4caaf8). Gold standard: [`20a1231`](https://github.com/Vladimirjon/Data_Acquisition/commit/20a1231c93ca295ff518160e783c179e7d96b12b), con [Approve de B sobre `58ef458`](https://github.com/Vladimirjon/Data_Acquisition/pull/58#pullrequestreview-6491043304) |
 | 10 variantes HTML de robustez | B (`Almejandro04`) | A (`Vladimirjon`) | [#20](https://github.com/Vladimirjon/Data_Acquisition/issues/20) / [#56](https://github.com/Vladimirjon/Data_Acquisition/pull/56), hacia `data/20-gold-standard`, integrado con el [#58](https://github.com/Vladimirjon/Data_Acquisition/pull/58) | Verificación de A (2026-12-23): 10 de 10 con los diez campos iguales al gold, por comprobación automática sin selectores de M3 ni M4; 3 revisadas a la vista. Ver [`README.md`](../data/gold_standard/robustness/README.md). | [`20a1231`](https://github.com/Vladimirjon/Data_Acquisition/commit/20a1231c93ca295ff518160e783c179e7d96b12b) |
 | `queries.csv` y `qrels_50.csv` | A + B | Cruzada | [#30](https://github.com/Vladimirjon/Data_Acquisition/issues/30) / [#63](https://github.com/Vladimirjon/Data_Acquisition/pull/63), con el consenso del [#66](https://github.com/Vladimirjon/Data_Acquisition/pull/66) | 5 consultas y 250 juicios de cada integrante, sin ver los del otro ni rankings; coincidieron 198 de 250 y se resolvieron los 52 restantes. Ver [`qrels_notes.md`](../data/gold_standard/qrels_notes.md). | [`cb21e8e`](https://github.com/Vladimirjon/Data_Acquisition/commit/cb21e8e970ecbe455b07df91b3d7c57123c5f9bb) |
-| Prueba de integración E2E | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
-| `notebooks/experiments.ipynb` y entrega | A (`Vladimirjon`) | B (`Almejandro04`) | `PENDIENTE` | `PENDIENTE` | `PENDIENTE` |
+| Prueba de integración E2E | A (`Vladimirjon`) | B (`Almejandro04`) | [#34](https://github.com/Vladimirjon/Data_Acquisition/issues/34) / `PENDIENTE` | `tests/test_integration_pipeline.py`, sin red: de manifiesto y HTML a métricas con 51 fichas inventadas, LLM y codificador simulados. Revisión de B: `PENDIENTE` | `PENDIENTE` |
+| `notebooks/experiments.ipynb` y entrega | A (`Vladimirjon`) | B (`Almejandro04`) | [#34](https://github.com/Vladimirjon/Data_Acquisition/issues/34) / `PENDIENTE` | Ejecutado de principio a fin con el M8 de `a58ed1d`: M3 reproduce sus valores y M5 a M8, con los 8 rankings, dan archivos idénticos a los entregados. Revisión de B: `PENDIENTE` | `PENDIENTE` |
 
 ## 3. Registro de uso de herramientas de IA
 
@@ -73,7 +73,8 @@ Documentar cada interacción relevante siguiendo el enfoque de verificación ind
 | 2026-12-27 | A | Consultas y qrels / #30: revisión del #63 | A pidió comprobar el PR antes de aprobarlo. Claude Code preparó antes las páginas donde A juzgó y calculó el acuerdo; los valores los decidieron A y B (`data/gold_standard/qrels_notes.md` §4). | Aprobar e integrar el #63 sin cambios. | Ninguna. | Ninguno. | Script sobre `e116bd0`: 5 consultas, 250 pares únicos que cubren la muestra, grados 0/1/2, `qrels_50.csv` igual a la columna `final` y contenido idéntico al del #66; 723 pruebas, Ruff y formato en verde. |
 | 2026-12-27 | A | M7 / #28: rankings reales | A autorizó descargar el modelo y generar los rankings. Claude Code trajo `main` a la rama, ejecutó los dos comandos y verificó las salidas. | Congelar los 8 archivos tal como salieron de la primera corrida, sin cambiar código, parámetros, modelo ni tokenización. | Ninguna. | Ninguno. | Revisión `b207367` del modelo, `sentence-transformers` 6.3.0 y `torch` 2.15.0 en CPU. Segunda corrida en una copia: 8 archivos idénticos byte a byte. Un cálculo aparte de BM25 y de la similitud coseno da los mismos documentos en el mismo orden (diferencia máxima 5,2e-7 en Dense). 10 resultados por consulta en todos los corpus. 794 pruebas sin red. No se calcularon métricas: corresponden a M8. |
 | 2026-12-29 | A | M8 / #30: pruebas independientes | A pidió avanzar su parte de la revisión sin esperar el código. Claude Code redactó el encargo y amplió y verificó el resultado; Codex escribió `tests/test_reviewer_m8.py` solo a partir de la especificación; Antigravity (Gemini) escribió por separado una implementación local de contraste, que no se publica. | 51 casos con los valores calculados a mano, en el [PR #68](https://github.com/Vladimirjon/Data_Acquisition/pull/68). | Ninguna. | Ninguno en la especificación. | Las 51 pasan contra la implementación de contraste. De 12 alteraciones de las fórmulas y la lectura detectan 11; la restante no cambia ningún resultado. A no las ha leído todavía. |
-| 2026-12-29 | A | Entrega / #34: integración, notebook y requisitos | A pidió preparar la entrega final. Codex escribió `tests/test_integration_pipeline.py`; Antigravity (Gemini) buscó la evidencia de R1 a R92; Claude Code escribió `notebooks/experiments.ipynb` y las conclusiones, y verificó las tres piezas. | Ejecutar los módulos sobre una copia temporal y comparar byte a byte con la entrega; detener el notebook si cambia una cifra citada. | Ninguna. | El `Approve` del [PR #52](https://github.com/Vladimirjon/Data_Acquisition/pull/52) no tiene comentario argumentado (R18). | Comprobación automática de que existen las funciones, las pruebas y los PR citados en `REQUISITOS.md`. Pendiente: ejecución con M8, lectura de A y revisión de B. |
+| 2026-12-29 | A | Entrega / #34: integración, notebook y requisitos | A pidió preparar la entrega final. Codex escribió `tests/test_integration_pipeline.py`; Antigravity (Gemini) buscó la evidencia de R1 a R92; Claude Code escribió `notebooks/experiments.ipynb` y las conclusiones, y verificó las tres piezas. | Ejecutar los módulos sobre una copia temporal y comparar byte a byte con la entrega; detener el notebook si cambia una cifra citada. | Ninguna. | El `Approve` del [PR #52](https://github.com/Vladimirjon/Data_Acquisition/pull/52) no tenía comentario argumentado (R18); B lo añadió el mismo día. | Comprobación automática de que existen las funciones, las pruebas y los PR citados en `REQUISITOS.md`. Notebook y prueba de integración ejecutados con el M8 de `a58ed1d`. Pendiente: lectura de A y revisión de B. |
+| 2026-12-29 | A | M8 / #30: revisión del #69 | A pidió revisar el PR de B. Claude Code leyó el código, repitió la corrida y comparó los resultados; Codex revisó el cambio completo contra la especificación. | Aprobar sin cambios de código. | Tratar como bloqueantes cuatro entradas inválidas que Codex vio aceptadas (comilla suelta en un campo, `null` como texto, `source_url` igual a `null` y muestra desordenada): la especificación §3 solo pide campos no vacíos e IDs únicos, y los archivos reales están congelados y no contienen esos casos. | Aviso del README que daba por pendientes los comandos de M8; corregido en el #34. | Sobre `a58ed1d`: 910 pruebas, Ruff y formato en verde; los tres archivos se regeneran idénticos y los dos CSV coinciden byte a byte con los de la implementación de contraste. |
 
 ### M4: resultados congelados y límites de la revisión (2026-12-23)
 
@@ -163,7 +164,107 @@ La validación léxica de enriquecimiento no demuestra implicación semántica (
   sobre `f85f59d` e integración en `main` (`0b0df53`).
 
 
+### M8: especificación y desarrollo con fixtures (2026-12-25)
+
+- SDD: primer commit de la rama, solo especificación,
+  [`16b94da`](https://github.com/Vladimirjon/Data_Acquisition/commit/16b94da69525795babcfd3a55aef7ff6540abb19),
+  publicado y [enlazado en #30](https://github.com/Vladimirjon/Data_Acquisition/issues/30#issuecomment-8083527299)
+  antes de implementar. Rama inicial parte de main `9ba228d`. No se han abierto PR
+  de implementación ni consultado rankings reales o juicios individuales de A.
+- Consulta de diseño abstracto a OpenCode (deepseek-v4.1-flash-free) confirmó
+  denominador fijo, ideal de todos los juicios, consultas faltantes, cobertura
+  y tratamiento de no juzgados. Una consulta posterior generó las tres
+  funciones matemáticas puras en texto; se incorporó el algoritmo con
+  `math.fsum` para suma precisa, comparándolo con los ejemplos manuales.
+  El ejemplo propuesto de un no juzgado seguido de grados 2 y 1 produce
+  NDCG 0.6590018048024, contrastado y cubierto en pruebas. No se le entregaron
+  registros de los juicios ni rankings reales ni se le autorizó escribir archivos.
+- Gemini revisó independientemente el diseño antes del código: confirmó P@5,
+  IDCG, macro y cobertura; precisó que NDCG normalizada al ideal de 50 no es
+  necesariamente límite inferior del valor real del catálogo. Se incorporaron
+  la limitación y el conteo `idcg_zero_query_count` en el primer commit.
+- ChatGPT implementó el lector/validador, cálculo, reporte y pruebas propias.
+  Las 61 pruebas nuevas offline cubren fórmulas manuales, 40 filas de 5 consultas
+  inventadas × 8 sistemas y 8 macros, consulta sin filas, archivo de ranking
+  solo encabezado, catálogo sin juicio, códigos de error, hashes y dos
+  ejecuciones idénticas. El entrypoint se ejecutó también en proceso separado
+  sobre un fixture local inventado. Las pruebas no invocan modelos.
+- Auditoría independiente de código con Codex CLI: fórmulas, orden, qrels,
+  cobertura, I/O y determinismo conformes; detectó dos bordes de seguridad
+  en la primera versión. Se rechazaron las rutas UNC/namespace de dispositivos
+  antes de resolverlas y se sanitizaron errores de argparse para no exponer
+  rutas privadas. Se agregaron regresiones (sin resolución ni tráfico para
+  rutas no locales), y Codex reprodujo las correcciones sobre el código final
+  `c7eb03e`. El contraste final de la implementación contra un oráculo independiente
+  con 1000 casos puros sintéticos no halló discrepancias en las métricas; el
+  veredicto técnico final de Codex fue favorable, sin sustituir la aprobación
+  del revisor humano. En la primera revisión Gemini solo recibió el diseño abstracto.
+- Entorno `uv sync --frozen --offline` y `uv lock --check --offline` preparados
+  con lock vigente, sin dependencias nuevas. Tras las correcciones: 61/61
+  pruebas propias M8 y 784/784 de la suite completa offline en 71,53 s; Ruff
+  y formato en verde (60 archivos). No se genera ni publica ningún resultado
+  real antes de PR 1 de #30 y M7.
+- Pendientes: PR de implementación, revisión formal y tests independientes de
+  A, CI y corrida real; el contraste con herramientas no reemplaza al revisor.
+
+
+### M8: revisión técnica complementaria (2026-12-26)
+
+- B autorizó expresamente compartir solo la especificación, evaluation.py y
+  test_evaluation.py de dd07f16 con Gemini (Helium Alto), sin juicios,
+  datos de libros ni rankings reales. Gemini realizó revisión estática
+  independiente y confirmó fórmulas, contrato, validaciones y publicación.
+  Tras contrastar con Codex y comprobar localmente las constantes de sample
+  y la protección de rutas del módulo downloader, mantuvo PASS sin
+  cambios de producción para artefactos locales congelados. Los casos de
+  enlaces maliciosos, dispositivos no regulares y rutas especiales son
+  mejoras defensivas fuera del alcance auditado.
+- Se añadieron cuatro pruebas sintéticas propias: top-10 sin juicios,
+  desalineación de corpus completos aun con muestra íntegra, sumas macro
+  y codificación/estructura del reporte. No se escribieron las pruebas
+  independientes que corresponden a A ni se ejecutaron rankings reales.
+- Python 3.12.16 se reutilizó desde una instalación persistente; se restauró
+  el entorno de pruebas con uv sync --frozen, sin cambiar el lock. Se
+  repitieron los 61 casos previos (61/61) y, con los cuatro adicionales, la suite
+  completa (788/788 en 218,29 s), Ruff y formato (60 archivos) en verde.
+  La revisión formal de A, la CI,
+  la congelación de qrels y la evaluación real continúan pendientes.
+
+
+### M8: evaluación real del 2026-12-29
+
+- B solicitó integrar M7 ya fusionado en main (`dbc8e3c`), completar el
+  registro de revisión de M7 y ejecutar M8. Se conservaron las 16 entradas
+  congeladas, sin cambiar consultas, qrels, rankings ni código de producción.
+- Se ejecutó el módulo dos veces en Python 3.12.16: los tres archivos de
+  salida coincidieron byte a byte; se comprobaron las 18 huellas del reporte.
+  Un cálculo independiente en Python, sin importar el módulo, contrastó las
+  40 filas en total (5 consultas × 8 sistemas) y las 8 macros con las fórmulas y la cobertura.
+- Ruff, formato (64 archivos) y 859/859 pruebas offline (146,22 s) verdes.
+  No se sustituyeron las pruebas independientes ni la aprobación formal de A.
+- Auditoría estática posterior de Codex (gpt-6.3-astra, high): PASS sin
+  bloqueantes. Contrastó especificación, código, pruebas, documentación y
+  tabla macro adjuntos; corrigió la redacción de las 40 filas totales.
+  Observaciones no bloqueantes: la validación y el cálculo se intercalan
+  por sistema sin publicar resultados inválidos, y el lector CSV conserva
+  el límite de campo de Python. No ejecutó pruebas ni leyó los qrels reales
+  en esta ronda; los resultados y las huellas se validaron localmente.
+- Gemini (Helium Alto), auditoría independiente posterior sobre los tres
+  archivos autorizados (especificación, evaluation.py y test_evaluation.py):
+  PASS, cero bloqueantes. Confirmó fórmulas, cobertura, macro, validaciones y
+  hashes; sugirió casos adicionales de truncado del ideal, sistemas distintos
+  en fixtures, varias consultas con IDCG cero y endurecimientos de formatos,
+  rutas y fallos de escritura. Se contrastó con Codex y se mantienen como
+  no bloqueantes para artefactos congelados; las pruebas independientes de A
+  siguen pendientes. No se compartieron libros, juicios ni rankings reales.
+  No se modificó producción ni datos tras las auditorías.
+- El PR #68 de A aportó 51 casos independientes; se verificaron contra el
+  código actualizado y luego se integró sin alterar esos archivos. Suite
+  completa posterior: 910/910 (81,93 s), Ruff/formato (65 archivos) verdes.
+  Las 18 huellas vuelven a coincidir y no cambiaron entradas ni salidas.
+  B ratificó también su aprobación del PR #52 con comentario argumentado.
+
 ## 4. Resumen de contribuciones individuales
 
 - **Integrante A — Johann (`Vladimirjon`):** responsable de M1, M3, M5 y M7, y de la base del repositorio, los contratos de datos y la entrega. Revisor de M2, M4 y M6, con sus pruebas independientes. Anotó 25 fichas del gold standard, verificó las otras 25 y juzgó los 250 pares de relevancia. `PENDIENTE`: revisión de M8.
-- **Integrante B — Jorge Torres (`Almejandro04`):** responsable de M2, M4 y M6, de las 10 variantes de robustez, de las consultas y de la política de solicitudes. Revisor de M1, M3, M5 y M7, con sus pruebas independientes. Anotó 25 fichas del gold standard, verificó las otras 25 y juzgó los 250 pares de relevancia. `PENDIENTE`: M8 y revisión de la entrega.
+- **Integrante B — Jorge Torres (`Almejandro04`):** responsable de M2, M4, M6 y M8, de las 10 variantes de robustez, de las consultas y de la política de solicitudes. Revisor de M1, M3, M5 y M7, con sus pruebas independientes. Anotó 25 fichas del gold standard, verificó las otras 25 y juzgó los 250 pares de relevancia. `PENDIENTE`: revisión de la entrega.
