@@ -83,7 +83,7 @@ uv run --frozen pytest -q
 | Iteración 1 — Adquisición (M1–M2) | M1 (#6) y M2 (#8) integrados | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
 | Iteración 2 — Gold standard y extractores (M3–M4) | M3 (#15) y M4 (#17) integrados; gold standard y 10 variantes (#20) integrados | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
 | Iteración 3 — Validación y corpus (M5–M6) | M5 (#20), con [resultados](docs/m5_results.md), y M6 (#22) integrados | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
-| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | Consultas y qrels (#30) integrados; M7 (#28) con sus 8 rankings en el PR #64, sin integrar; `PENDIENTE`: M8 (#30) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
+| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | Consultas y qrels (#30) integrados; M7 (#28) con sus 8 rankings integrado en el PR #64; M8 (#30) ejecutado y pendiente de aprobación formal | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
 | Entrega — Notebook e informe | `PENDIENTE` (#34) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
 
 Comando de M1: `uv run --frozen python -m books_scraping_ri.crawler [--resume-reason TEXTO]`.
@@ -230,14 +230,16 @@ El 29-dic-2026 se evaluaron los ocho rankings de M7 integrados en `main`
 (PR #64), con los qrels congelados (#63). Dos corridas produjeron los mismos
 bytes; un cálculo independiente confirmó las 40 filas en total (5 consultas × 8 sistemas) y las
 8 macros. Los resultados están en los CSV y el reporte citados arriba.
-La suite integrada pasó 859 pruebas offline, Ruff y formato (64 archivos).
+La suite integrada pasó 910 pruebas offline, incluidas las 51 pruebas
+independientes del PR #68; Ruff y formato (65 archivos) en verde.
 
 En la muestra de 50, Dense A50 obtuvo la mayor P@5 (0,600000) y NDCG@10
 (0,632201). C50 mejora NDCG respecto de B50 tanto en BM25 como en Dense,
 sin cambiar P@5. Q4 cuenta con tres relevantes: su P@5 máxima es 0,6.
 En los catálogos completos solo se juzgaron 0/50 resultados de A y 1/50 de B;
 no se puede concluir que su calidad global sea inferior a la de la muestra.
-La revisión independiente de A y la CI del PR de M8 están pendientes.
+Las pruebas independientes de A están integradas; quedan pendientes su
+aprobación formal y la CI del PR de M8.
 
 ## Política de solicitudes
 
