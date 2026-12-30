@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-27. M1 a M6, el gold standard, las consultas y los qrels integrados en `main` (PR #44, #49, #52, #54, #58, #59, #60 y #63). M7 en la rama `feature/28-retrieval` (PR #64).
+- **Última actualización:** 2026-12-29. M1 a M7, el gold standard, las consultas y los qrels integrados en `main` (PR #44, #49, #52, #54, #58, #59, #60, #63 y #64).
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -17,9 +17,9 @@
   - M6 (#22): corpus A y B con 1000 documentos, y A50, B50 y C50 con los mismos 50 `doc_id`. C50 añade atributos a 46 fichas.
   - Consultas y qrels (#30, PR #63): 5 consultas y 250 juicios, congelados. Acuerdo antes de resolver: 198 de 250. Detalle en `data/gold_standard/qrels_notes.md`. Q4 solo tiene 3 libros relevantes, así que su P@5 no puede pasar de 0,6 (declarar en M8).
 - **Falta, en orden:**
-  - M7 (#28, PR #64): código, pruebas de ambos y los 8 rankings en `feature/28-retrieval`. Falta la revisión y aprobación de Jorge.
-  - M8 (#30, segundo PR), con `tests/test_reviewer_m8.py` de Johann, y entrega (#34).
-  - Con los rankings generados no se cambian parámetros, modelo ni tokenización de M7.
+  - M8 (#30, segundo PR), a cargo de Jorge en `feature/30-evaluation`: solo está la especificación. Las pruebas de Johann (`tests/test_reviewer_m8.py`) van en un PR hacia esa rama.
+  - Entrega (#34), en `feature/34-final-delivery`: el notebook y la etapa de métricas de la prueba de integración necesitan M8. Se integra después de M8, porque ambos PR editan `docs/review_log.md`.
+  - M7 (#28) terminado. Con los rankings generados no se cambian parámetros, modelo ni tokenización de M7.
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**
   - `data/raw/**` va con `-text` en `.gitattributes`: en Windows Git alteraría los bytes y los `sha256` dejarían de coincidir.

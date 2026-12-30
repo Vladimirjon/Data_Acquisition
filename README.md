@@ -75,7 +75,7 @@ uv run --frozen pytest -q
 
 ## Ejecución por fase y reproducción de experimentos
 
-> M1 a M6, las consultas y los qrels están integrados en `main`. Los comandos de cada módulo están debajo de la tabla; los de M8 se añadirán con su PR.
+> M1 a M7, las consultas y los qrels están integrados en `main`. Los comandos de cada módulo están debajo de la tabla; los de M8 se añadirán con su PR.
 
 | Fase | Estado | Artefactos clave |
 |---|---|---|
@@ -83,8 +83,8 @@ uv run --frozen pytest -q
 | Iteración 1 — Adquisición (M1–M2) | M1 (#6) y M2 (#8) integrados | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
 | Iteración 2 — Gold standard y extractores (M3–M4) | M3 (#15) y M4 (#17) integrados; gold standard y 10 variantes (#20) integrados | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
 | Iteración 3 — Validación y corpus (M5–M6) | M5 (#20), con [resultados](docs/m5_results.md), y M6 (#22) integrados | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
-| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | Consultas y qrels (#30) integrados; M7 (#28) con sus 8 rankings en el PR #64, sin integrar; `PENDIENTE`: M8 (#30) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
-| Entrega — Notebook e informe | `PENDIENTE` (#34) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
+| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | Consultas y qrels (#30) y M7 (#28), con sus 8 rankings, integrados; `PENDIENTE`: M8 (#30) | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
+| Entrega — Notebook e informe | En curso (#34) | `notebooks/experiments.ipynb`, `tests/test_integration_pipeline.py`, `docs/review_log.md` |
 
 Comando de M1: `uv run --frozen python -m books_scraping_ri.crawler [--resume-reason TEXTO]`.
 
@@ -199,6 +199,20 @@ Los 8 rankings del repositorio se generaron con `queries.csv` y `qrels_50.csv` y
 Una consulta puede tener menos de diez resultados o ninguno: ver la
 [especificación M7](docs/specifications/M7_retrieval.md), §3.
 
+## Notebook de resultados
+
+`notebooks/experiments.ipynb` reúne las tablas, los gráficos, el análisis de errores y las cinco
+conclusiones. Copia `data/` a una carpeta temporal, ejecuta ahí los módulos y comprueba que los
+archivos generados son iguales a los entregados. No usa Internet ni un LLM:
+
+```bash
+uv sync --frozen --group notebook
+uv run --frozen --group notebook jupyter nbconvert --to notebook --execute --inplace notebooks/experiments.ipynb
+```
+
+Los rankings Dense solo se recalculan si también está instalado el grupo `dense` y su modelo ya se
+descargó; si no, el notebook usa los congelados y lo indica.
+
 ## Política de solicitudes
 
 - Únicamente se accede a `books.toscrape.com` durante M1 y M2; todo el procesamiento posterior usa los HTML locales en `data/raw/books/`.
@@ -249,8 +263,9 @@ Una consulta puede tener menos de diez resultados o ninguno: ver la
 │   ├── review_log.md
 │   └── specifications/
 │       ├── _TEMPLATE.md
-│       └── M1_crawler.md … M5_validation.md
+│       └── M1_crawler.md … M7_retrieval.md
 ├── notebooks/
+│   └── experiments.ipynb
 ├── src/
 │   └── books_scraping_ri/
 │       ├── __init__.py
