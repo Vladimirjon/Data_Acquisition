@@ -17,7 +17,7 @@
   - M6 (#22): corpus A y B con 1000 documentos, y A50, B50 y C50 con los mismos 50 `doc_id`. C50 añade atributos a 46 fichas.
   - Consultas y qrels (#30, PR #63): 5 consultas y 250 juicios, congelados. Acuerdo antes de resolver: 198 de 250. Detalle en `data/gold_standard/qrels_notes.md`. Q4 solo tiene 3 libros relevantes, así que su P@5 no puede pasar de 0,6 (declarar en M8).
   - M7 (#28, PR #64): ocho rankings definitivos, pruebas independientes y aprobación de Jorge; integrado en `dbc8e3c`.
-  - M8 (#30): dos corridas deterministas de los ocho sistemas; 40 filas por consulta y 8 macros contrastadas.
+  - M8 (#30): dos corridas deterministas de los ocho sistemas; 40 filas en total (5 consultas × 8 sistemas) y 8 macros contrastadas.
 - **Falta, en orden:**
   - M8 (#30, segundo PR): revisión de Johann, `tests/test_reviewer_m8.py`, CI y aprobación antes de integrar.
   - Entrega (#34).

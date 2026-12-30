@@ -228,7 +228,7 @@ y no se interpreta como límite inferior garantizado. Consulte
 
 El 29-dic-2026 se evaluaron los ocho rankings de M7 integrados en `main`
 (PR #64), con los qrels congelados (#63). Dos corridas produjeron los mismos
-bytes; un cálculo independiente confirmó las 40 filas por consulta y las
+bytes; un cálculo independiente confirmó las 40 filas en total (5 consultas × 8 sistemas) y las
 8 macros. Los resultados están en los CSV y el reporte citados arriba.
 La suite integrada pasó 859 pruebas offline, Ruff y formato (64 archivos).
 
