@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-29. M1 a M7, el gold standard, las consultas y los qrels integrados en `main` (PR #44, #49, #52, #54, #58, #59, #60, #63 y #64). M8 en el PR #69 y la entrega en `feature/34-final-delivery`.
+- **Última actualización:** 2026-12-29. M1 a M8, el gold standard, las consultas y los qrels integrados en `main` (PR #44, #49, #52, #54, #58, #59, #60, #63, #64 y #69). La entrega, en `feature/34-final-delivery`.
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -17,10 +17,9 @@
   - M6 (#22): corpus A y B con 1000 documentos, y A50, B50 y C50 con los mismos 50 `doc_id`. C50 añade atributos a 46 fichas.
   - Consultas y qrels (#30, PR #63): 5 consultas y 250 juicios, congelados. Acuerdo antes de resolver: 198 de 250. Detalle en `data/gold_standard/qrels_notes.md`. Q4 solo tiene 3 libros relevantes, así que su P@5 no puede pasar de 0,6 (declarar en M8).
   - M7 (#28, PR #64): ocho rankings definitivos, pruebas independientes y aprobación de Jorge; integrado en `dbc8e3c`.
-  - M8 (#30): dos corridas deterministas de los ocho sistemas; 40 filas en total (5 consultas × 8 sistemas) y 8 macros contrastadas; 51 pruebas independientes del PR #68 integradas, 910 pruebas totales en verde.
+  - M8 (#30, PR #69): dos corridas deterministas de los ocho sistemas; 40 filas en total (5 consultas × 8 sistemas) y 8 macros contrastadas; 51 pruebas independientes del PR #68 integradas, 910 pruebas totales en verde.
 - **Falta, en orden:**
-  - M8 (#30, PR #69): falta la aprobación de Johann.
-  - Entrega (#34), en `feature/34-final-delivery`: notebook ejecutado con M8 y prueba de integración completa. Se integra después de M8, porque ambos PR editan `docs/review_log.md`.
+  - Entrega (#34), en `feature/34-final-delivery`: notebook ejecutado con M8 y prueba de integración completa. Falta la aprobación de Jorge, el commit o la etiqueta final y la copia de datos que pida el profesor.
   - Con los rankings generados no se cambian parámetros, modelo ni tokenización de M7.
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**
