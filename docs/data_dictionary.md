@@ -1,6 +1,6 @@
 # Diccionario de datos y contratos de interfaz
 
-> Esquemas basados en [`docs/enunciado.md`](enunciado.md) y evidencias reales de [`docs/architecture.md`](architecture.md) §5. Todos los ejemplos mostrados en este documento (salvo el vector de prueba de `doc_id` en §1) son **ficticios** y sirven únicamente para ilustrar tipos y formatos.
+> Esquemas basados en [`docs/enunciado.md`](enunciado.md) y evidencias reales de [`docs/architecture.md`](architecture.md) §5. Todos los ejemplos mostrados en este documento (salvo el vector de prueba de `doc_id` en §1) son **ilustrativos** y solo sirven para mostrar tipos y formatos.
 
 ## Convenciones globales
 
@@ -20,7 +20,7 @@
 - **Clave única:** `doc_id` (relación 1 a 1 con `source_url`; sin duplicados de ninguno de los dos).
 - **Orden de filas:** orden de descubrimiento en el catálogo (o por `doc_id`).
 
-| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
+| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ilustrativo |
 |---:|---|---|---|---|---|
 | 1 | `doc_id` | string (`book_<12 hex>`) | No | Identificador estable derivado de `source_url` normalizada | `book_8496bf8dba16` |
 | 2 | `source_url` | string (URL) | No | URL absoluta y normalizada de la ficha individual del libro | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
@@ -66,7 +66,7 @@ doc_id = "book_" + sha256(source_url_normalizada.encode("utf-8")).hexdigest()[:1
 - **Pausa CP-1:** M2 mide la pausa con un reloj monótono. Como el log guarda `fetched_at` en segundos enteros, la pausa calculada a partir del log puede ser hasta 1 s menor que la real y por sí sola no demuestra un incumplimiento.
 - **Integridad referencial:** todo `doc_id` debe existir en `data/processed/urls.csv`.
 
-| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
+| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ilustrativo |
 |---:|---|---|---|---|---|
 | 1 | `doc_id` | string | No | Identificador del manifiesto `urls.csv` | `book_8496bf8dba16` |
 | 2 | `source_url` | string (URL) | No | URL solicitada del manifiesto | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
@@ -115,7 +115,7 @@ En todos los casos `doc_id`, `source_url`, `status` y `fetched_at` son obligator
   - `books_classical.csv`: una fila por cada captura vigente de M2 (§2), incluidos registros con extracción parcial.
   - `books_llm.csv` tiene exactamente una fila por cada `doc_id` de `data/gold_standard/sample_50.csv` (50 filas). El código asigna `doc_id`, `source_url` y `scraped_at` en todos los casos. Los 10 campos extraídos se guardan según el [estado final tras los reintentos](#41-dataprocessedllm_evidencejsonl).
 
-| Orden | Campo | Tipo | Nullable | Procedencia | Formato / Regla | Ejemplo ficticio |
+| Orden | Campo | Tipo | Nullable | Procedencia | Formato / Regla | Ejemplo ilustrativo |
 |---:|---|---|---|---|---|---|
 | 1 | `doc_id` | string | No | Código (manifiesto) | Identificador estable de `urls.csv` | `book_8496bf8dba16` |
 | 2 | `book_id` | string | Sí | Extraído | UPC mostrado en la ficha; **siempre cadena**, nunca entero | `a897fe39b1053632` |
@@ -171,7 +171,7 @@ El estado corresponde al resultado final tras los reintentos. Siempre se escribe
 
 `evidence` siempre contiene las 10 claves. Para un campo sin valor guardado, `value`, `quote`, `present_in_html` y `supports_value` son `null`. `supports_value` es `null` si y solo si `value` es `null`. M5 usa `supports_value=false` para medir los valores sin evidencia ([enunciado §11](enunciado.md#11-m5--evaluación-de-calidad-y-robustez)).
 
-Ejemplo ficticio de registro:
+Ejemplo ilustrativo de registro:
 
 ```json
 {"doc_id":"book_8496bf8dba16","model":"llama3.1:8b","prompt_version":"v1","validation_status":"valid","retries":0,"latency_s":3.42,"input_tokens":1250,"output_tokens":210,"evidence":{"book_id":{"value":"a897fe39b1053632","quote":"<td>a897fe39b1053632</td>","present_in_html":true,"supports_value":true},"title":{"value":"Example Book Title","quote":"<h1>Example Book Title</h1>","present_in_html":true,"supports_value":true},"category":{"value":"Science Fiction","quote":"<a>Science Fiction</a>","present_in_html":true,"supports_value":true},"description":{"value":null,"quote":null,"present_in_html":null,"supports_value":null},"price":{"value":51.77,"quote":"£51.77","present_in_html":true,"supports_value":true},"currency":{"value":"GBP","quote":"£51.77","present_in_html":true,"supports_value":true},"rating":{"value":4,"quote":"star-rating Four","present_in_html":true,"supports_value":true},"available_stock":{"value":22,"quote":"In stock (22 available)","present_in_html":true,"supports_value":true},"number_of_reviews":{"value":0,"quote":"<td>0</td>","present_in_html":true,"supports_value":true},"image_url":{"value":"https://books.toscrape.com/media/cache/example.jpg","quote":"../../media/cache/example.jpg","present_in_html":true,"supports_value":true}},"errors":[]}
@@ -211,7 +211,7 @@ El estado es el del resultado final tras los reintentos. Solo se guardan valores
 
 `evidence` contiene exactamente las claves de los atributos no vacíos. Cada clave contiene una lista de objetos con `value`, `quote` y `source_field`, uno por valor y en el orden del atributo. En un escalar la lista tiene un solo objeto. `quote` es un fragmento literal no vacío del texto de `title` o `description` indicado en `source_field`. M4 obtiene ambos textos del HTML local con los selectores de §8 y comprueba que la cita esté presente y sustente el valor. M4 nunca lee `books_classical.csv` ([enunciado §10](enunciado.md), R54).
 
-Ejemplo ficticio para la descripción «A crew explores an orbital station.»:
+Ejemplo ilustrativo para la descripción «A crew explores an orbital station.»:
 
 ```json
 {"doc_id":"book_8496bf8dba16","model":"llama3.1:8b","prompt_version":"enrich-v1","retries":0,"latency_s":2.15,"input_tokens":640,"output_tokens":185,"primary_topic":"orbital station","secondary_topics":[],"keywords":["orbital station","crew"],"target_audience":null,"evidence":{"primary_topic":[{"value":"orbital station","quote":"A crew explores an orbital station.","source_field":"description"}],"keywords":[{"value":"orbital station","quote":"orbital station","source_field":"description"},{"value":"crew","quote":"crew","source_field":"description"}]},"validation_status":"valid","errors":[]}
@@ -232,7 +232,7 @@ La validación del enriquecimiento es conservadora: verifica que cada cita liter
 - **Clave única:** `doc_id` (50 filas ordenadas por `doc_id`, seleccionadas con semilla reproducible).
 - El fixture `tests/fixtures/artifacts/sample_50.csv` representa tres de las cuatro fichas sintéticas para verificar la separación entre muestra y catálogo.
 
-| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
+| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ilustrativo |
 |---:|---|---|---|---|---|
 | 1 | `doc_id` | string | No | Identificador estable de una de las 50 fichas seleccionadas | `book_8496bf8dba16` |
 | 2 | `source_url` | string (URL) | No | URL normalizada de referencia | `https://books.toscrape.com/catalogue/example-book_1/index.html` |
@@ -259,7 +259,7 @@ La validación del enriquecimiento es conservadora: verifica que cada cita liter
   - `C50`: texto de `B50` más los valores no vacíos de `books_enriched.jsonl` con estado `valid` o `partial`, en el orden fijo `primary_topic`, `secondary_topics`, `keywords`, `target_audience`. Mantener el orden interno de cada lista y unir los componentes no vacíos con un solo espacio. Con `invalid` o `error`, copiar el texto de `B50`. El libro permanece en el corpus en todos los casos.
   - Prohibido indexar `doc_id`, `book_id`, precios, URLs, logs, timestamps o marcadores artificiales; si faltan todos los campos textuales, `text` es `""` (nunca `null`).
 
-| Clave | Tipo | Nullable | Descripción | Ejemplo ficticio |
+| Clave | Tipo | Nullable | Descripción | Ejemplo ilustrativo |
 |---|---|---|---|---|
 | `doc_id` | string | No | Identificador compartido entre representaciones | `book_8496bf8dba16` |
 | `text` | string | No | Texto indexable (`""` si faltan todos los campos textuales) | `Example Book Title Science Fiction An example description.` |
@@ -304,7 +304,7 @@ valores retenidos, no sus citas de M4; no reconsiderar inferencias.
 
 - **Clave única:** `query_id` (formato `Q1`, `Q2`, …; al menos 5 consultas en inglés formuladas antes de ver rankings).
 
-| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
+| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ilustrativo |
 |---:|---|---|---|---|---|
 | 1 | `query_id` | string | No | Identificador único de consulta (`Q1`, `Q2`…) | `Q1` |
 | 2 | `query_text` | string | No | Consulta en inglés (sin título exacto ni criterios de precio/rating) | `historical biographies about scientists` |
@@ -315,7 +315,7 @@ valores retenidos, no sus citas de M4; no reconsiderar inferencias.
 - **Clave única compuesta:** `(query_id, doc_id)`.
 - **Integridad referencial:** `query_id` debe existir en `queries.csv` y `doc_id` debe existir en `sample_50.csv`.
 
-| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
+| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ilustrativo |
 |---:|---|---|---|---|---|
 | 1 | `query_id` | string | No | Identificador de consulta | `Q1` |
 | 2 | `doc_id` | string | No | Identificador del libro en `sample_50.csv` | `book_8496bf8dba16` |
@@ -331,7 +331,7 @@ valores retenidos, no sus citas de M4; no reconsiderar inferencias.
 - **Menos de diez resultados:** BM25 solo incluye documentos que comparten algún token con la consulta, y Dense, los que tienen texto. Una consulta sin resultados no deja filas: M8 toma la lista de consultas de `queries.csv` y puntúa con 0 las que falten.
 - **Integridad referencial:** `query_id` debe existir en `queries.csv` y `doc_id` debe existir en el corpus indicado por `corpus`.
 
-| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ficticio |
+| Orden | Campo | Tipo | Nullable | Descripción | Ejemplo ilustrativo |
 |---:|---|---|---|---|---|
 | 1 | `query_id` | string | No | Identificador de consulta | `Q1` |
 | 2 | `doc_id` | string | No | Identificador del libro recuperado | `book_8496bf8dba16` |
@@ -361,8 +361,8 @@ preservan el orden de `queries.csv`. Los conteos son enteros no negativos,
 los valores métricos se serializan con seis decimales en [0,1] sin redondear
 antes de calcular las medias. No hay nulos.
 
-Precision@5 usa denominador fijo 5 y relevancia ≥1. NDCG@10 usa ganancia
-`2^relevance - 1`, descuento `log2(rank + 1)` e IDCG de los 50 juicios,
+Precision@5 usa denominador fijo 5 y relevancia $\ge 1$. NDCG@10 usa ganancia
+$2^{rel}-1$, descuento $\log_2(i+1)$ para el puesto $i$ e IDCG de los 50 juicios,
 con valor 0 si el ideal es cero. Posiciones finales ausentes aportan cero;
 no se excluye ninguna consulta de la macro. En A_full/B_full, asignar
 ganancia 0 a no juzgados es solo una convención de cálculo, no una anotación.

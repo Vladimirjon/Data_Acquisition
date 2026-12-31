@@ -48,11 +48,11 @@ Se calculan por método, de forma global y por campo. Junto a cada proporción s
 
 | Métrica | Definición |
 |---|---|
-| Exactitud global | Correctas / comparaciones (500 por método, 50 por campo) |
-| Exactitud sobre presentes | Correctas con gold no nulo / comparaciones con gold no nulo |
-| Completitud | Salidas no nulas con gold no nulo / comparaciones con gold no nulo. Mide si hay valor, no si es correcto. |
+| Exactitud global | $\frac{\text{correctas}}{\text{comparaciones}}$ (500 por método, 50 por campo) |
+| Exactitud sobre presentes | $\frac{\text{correctas con gold no nulo}}{\text{comparaciones con gold no nulo}}$ |
+| Completitud | $\frac{\text{salidas no nulas con gold no nulo}}{\text{comparaciones con gold no nulo}}$. Mide si hay valor, no si es correcto. |
 | Omisiones, erróneos, inventados | Conteo de cada `outcome` |
-| Sin evidencia | `supports_value=false` / salidas no nulas. Solo M4: M3 no emite evidencias, así que se informa `null` («no aplica»), no `0`. Se desglosa en correctos, erróneos e inventados: un valor correcto sin respaldo no es un error de extracción. |
+| Sin evidencia | $\frac{\text{salidas sin respaldo}}{\text{salidas no nulas}}$, donde «sin respaldo» es `supports_value=false`. Solo M4: M3 no emite evidencias, así que se informa `null` («no aplica»), no `0`. Se desglosa en correctos, erróneos e inventados: un valor correcto sin respaldo no es un error de extracción. |
 | Errores de ejecución | M4: fichas con estado `error`; las `invalid` se cuentan aparte. M3: fichas sin fila o con `invalid_encoding`. |
 | Latencia media y mediana | Segundos por ficha |
 | Costo de API | `null`: ambos métodos corren en local, sin tarifa. No significa ausencia de costo de cómputo. |
@@ -72,7 +72,7 @@ Una proporción con denominador cero es `null`.
 2. Las originales de M4 **se vuelven a correr**; no se reutilizan las filas de la corrida de 50. Aquella usó otro equipo y tuvo dos timeouts, y mezclar equipos confundiría el efecto del HTML con el del hardware. `books_llm.csv` no se modifica.
 3. Antes de empezar se comprueba que el digest del modelo, la versión de Ollama, la del cliente y la configuración sean los de `llm_run_report.json`.
 4. Se hace una llamada corta de calentamiento, sin medir, para que la carga del modelo no recaiga en la primera ficha. Después van las 10 originales y luego las 10 variantes, para que una variante no aproveche la caché del prompt de su original.
-5. $\Delta Accuracy = Accuracy_{modificado}-Accuracy_{original}$, sobre 100 comparaciones por versión y método, global y por campo. También se cuentan los valores que pasan de correctos a incorrectos y al revés.
+5. Se calcula $\Delta Accuracy = Accuracy_{modificado}-Accuracy_{original}$ sobre 100 comparaciones por versión y método, global y por campo. También se cuentan los valores que pasan de correctos a incorrectos y al revés.
 6. Se informa cuántos de los 100 valores de las originales coinciden con la corrida de 50. Mide la repetibilidad de M4 entre equipos y ayuda a leer un $\Delta$ pequeño.
 
 `extract_document` también ejecuta el enriquecimiento. Su resultado se descarta y no entra en la latencia: separarlo exigiría tocar un método congelado.
@@ -122,7 +122,7 @@ plot(project_root: Path) -> int
 
 ## 5. Ejemplos de entrada y salida
 
-Ejemplo ficticio de 3 fichas y 3 campos, calculado a mano:
+Ejemplo ilustrativo de 3 fichas y 3 campos, calculado a mano:
 
 | Ficha | Campo | Gold | Salida | Resultado |
 |---|---|---|---|---|
@@ -136,11 +136,11 @@ Ejemplo ficticio de 3 fichas y 3 campos, calculado a mano:
 | 3 | `description` | | `A sea story.` | `invented` |
 | 3 | `rating` | `2` | `Two` | `wrong` |
 
-- Exactitud global: 5/9 = 0,556.
-- Exactitud sobre presentes: 4/7 = 0,571. Salen del denominador las dos descripciones nulas.
-- Completitud: 6/7 = 0,857.
+- Exactitud global: $\frac{5}{9} = 0{,}556$.
+- Exactitud sobre presentes: $\frac{4}{7} = 0{,}571$. Salen del denominador las dos descripciones nulas.
+- Completitud: $\frac{6}{7} = 0{,}857$.
 - 1 omisión, 2 erróneos y 1 inventado; con las 5 correctas suman 9.
-- Si solo el título de la ficha 2 tuviera `supports_value=false`, la tasa sin evidencia sería 1/7 = 0,143, porque hay 7 salidas no nulas. En el desglose, ese valor cuenta como erróneo.
+- Si solo el título de la ficha 2 tuviera `supports_value=false`, la tasa sin evidencia sería $\frac{1}{7} = 0{,}143$, porque hay 7 salidas no nulas. En el desglose, ese valor cuenta como erróneo.
 
 ## 6. Criterios de aceptación verificables
 

@@ -67,7 +67,7 @@ redondeados. Sin timestamps ni rutas locales en el reporte.
   parámetros de M7 ni métricas después de ver los rankings.
 - PR 2 (`Closes #30`): publicar y enlazar en #30 esta especificación como
   único archivo del primer commit antes del código. Desarrollo/test con
-  fixtures ficticios; corrida real solo tras PR 1 y M7 (#28) integrados.
+  fixtures sintéticos; corrida real solo tras PR 1 y M7 (#28) integrados.
 - No usar precio o rating ficticios como criterio de juicio, ni juzgar catálogo
   completo. No acceder a red, modelos, datos de M4 ni fuentes remotas en M8.
   Las pruebas automáticas no consultan rankings reales ni anotaciones humanas.
@@ -78,16 +78,24 @@ Sea `r_i` el grado del documento en la posición i. Si el ranking tiene menos
 filas que el corte, las posiciones finales ausentes tienen ganancia / relevancia
 0 (no se añaden filas al ranking). Una consulta sin resultados sigue evaluada.
 
-- **Precision@5:** número de posiciones relevantes (grado ≥ 1) entre las
-  primeras cinco, dividido por **5 fijo**, incluso con menos de cinco
+Con $rel_i$ como el grado del documento en el puesto $i$:
+
+$$P@5=\frac{1}{5}\sum_{i=1}^{5}\mathbf{1}(rel_i\ge 1)$$
+
+$$DCG@10=\sum_{i=1}^{10}\frac{2^{rel_i}-1}{\log_2(i+1)}$$
+
+$$NDCG@10=\frac{DCG@10}{IDCG@10}$$
+
+- **Precision@5:** cuenta las posiciones relevantes (grado $\ge 1$) entre las
+  primeras cinco y divide por **5 fijo**, incluso con menos de cinco
   documentos recuperados. No usar el número de resultados encontrados como
   denominador ni considerar el grado 2 dos aciertos.
-- **DCG@10:** suma, para i = 1..10, de
-  `(2**r_i - 1) / log2(i + 1)`. Ganancias: grado 0 → 0, 1 → 1, 2 → 3.
+- **DCG@10:** las ganancias son 0 para el grado 0, 1 para el grado 1 y 3 para
+  el grado 2.
 - **IDCG@10:** la misma suma ordenando los 50 juicios de la consulta de mayor a
   menor y tomando los diez primeros. No construir el ideal a partir del top-10
-  recuperado ni de los resultados juzgados de ese sistema. Si IDCG = 0,
-  **NDCG@10 = 0**; de otro modo, DCG / IDCG. Una consulta sin resultados
+  recuperado ni de los resultados juzgados de ese sistema. Si $IDCG@10=0$,
+  entonces **$NDCG@10=0$**. Una consulta sin resultados
   tiene Precision y NDCG iguales a 0 aunque existan juicios relevantes. Informar
   en el reporte cuántas consultas tienen IDCG cero (`idcg_zero_query_count`),
   contado una vez sobre los qrels compartidos, no ocho veces por sistema.
@@ -180,7 +188,7 @@ main(argv: list[str] | None = None) -> int
 
 Las tres primeras funciones son puras, con ranking ordenado de IDs distintos y
 qrels por consulta; un ID no juzgado aporta grado 0 solo para calcular las
-métricas. Admiten colecciones inventadas de cualquier tamaño para verificar
+métricas. Admiten colecciones sintéticas de cualquier tamaño para verificar
 fórmulas; `run` valida el contrato completo y distingue experimentos.
 `evaluate_ranking` devuelve las métricas y los cuatro campos de cobertura
 de la fila por consulta sin etiquetas de sistema. Comando desde la raíz:
@@ -194,23 +202,24 @@ No depende de Ollama, Dense ni embeddings: solo consume los artefactos M7.
 
 ## 5. Ejemplos de entrada y salida calculados a mano
 
-Consulta ficticia Q1, juicios completos de una colección mínima:
+Consulta de ejemplo Q1, juicios completos de una colección mínima:
 d1=2, d2=1, d3=0. Su ideal (grados 2,1,0) es
-`IDCG@10 = 3/log2(2) + 1/log2(3) = 3.630929753571...`.
+
+$$IDCG@10=\frac{3}{\log_2 2}+\frac{1}{\log_2 3}=3.630929753571\ldots$$
 
 | Ranking | Cálculo | P@5 | NDCG@10 |
 |---|---|---:|---:|
-| d1, d2, d3 (perfecto) | DCG = IDCG; dos relevantes / 5 | 0.400000 | 1.000000 |
-| d3, d2, d1 (invertido) | DCG = 1/log2(3) + 3/log2(4) = 2.130929753571… | 0.400000 | 0.586883 |
-| d1 solamente (ranking corto) | DCG = 3; un relevante / 5 | 0.200000 | 0.826235 |
+| d1, d2, d3 (perfecto) | $DCG=IDCG$; $P@5=\frac{2}{5}$ | 0.400000 | 1.000000 |
+| d3, d2, d1 (invertido) | $DCG=\frac{1}{\log_2 3}+\frac{3}{\log_2 4}=2.130929753571\ldots$ | 0.400000 | 0.586883 |
+| d1 solamente (ranking corto) | $DCG=3$; $P@5=\frac{1}{5}$ | 0.200000 | 0.826235 |
 | sin resultados | cero recuperados, juzgados y cobertura | 0.000000 | 0.000000 |
-| x, d2, d1 (catálogo completo; x sin juicio) | DCG igual al invertido; cobertura 2/3, no juzgado 1 | 0.400000 | 0.586883 |
+| x, d2, d1 (catálogo completo; x sin juicio) | DCG igual al invertido; cobertura $\frac{2}{3}$, no juzgado 1 | 0.400000 | 0.586883 |
 
 Todos son ejemplos sintéticos, no resultados de M7. En Q2, si todos los grados
 son 0, el IDCG es 0 y Precision/NDCG son 0 por definición, aun si hay resultados.
 Si el sistema devuelve el ranking invertido de Q1 y ningún resultado para Q2,
-la macro sobre esas dos consultas ilustrativas es P@5 = 0.2 y
-NDCG@10 = 0.293441335718… (no se elimina Q2). Los fixtures del comando
+la macro sobre esas dos consultas ilustrativas es $P@5=0.2$ y
+$NDCG@10=0.293441335718\ldots$ (no se elimina Q2). Los fixtures del comando
 conservarán ≥5 consultas y exactamente 50 IDs aunque estos ejemplos puros
 usen tres documentos.
 

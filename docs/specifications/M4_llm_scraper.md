@@ -49,7 +49,7 @@ Los tres artefactos, UTF-8 sin BOM y LF, se escriben con orden estable de la mue
 
 M5 consume las 50 filas, los indicadores de evidencia y la latencia; M6 consume los valores explícitos e inferidos según las políticas de sus módulos. Ningún fallo reduce el universo de evaluación.
 
-## 5. Ejemplo ficticio
+## 5. Ejemplo ilustrativo
 
 HTML: `<h1>Example Atlas</h1>` y `<p class="price_color">£12.30</p>` dentro de la ficha principal. El modelo propone title=Example Atlas, quote=«Example Atlas»; price=12.30, quote=«£12.30»; currency=GBP, quote=«£12.30». Si propone rating=5 con una cita que solo pertenece a una recomendación ajena, conserva el 5 si es de tipo y rango válidos, pero marca `supports_value=false` y resultado parcial. Si no existe descripción, null no se transforma en un texto inventado. Un error de transporte agotado deja una fila con identidad y diez vacíos. Para enriquecimiento, inferir «Astronomía» a partir del título genérico «Example Atlas» sin evidencia suficiente se descarta.
 
@@ -74,7 +74,7 @@ HTML: `<h1>Example Atlas</h1>` y `<p class="price_color">£12.30</p>` dentro de 
 - Timeout y error persistente: límite de reintentos, suma de tiempos/tokens, estado del intento final; no repetir nulos legítimos.
 - HTML con órdenes incrustadas; verificar separación de mensajes, sin herramientas ni acceso externo; salida inventada no obtiene respaldo.
 - Captura faltante o alterada, muestra duplicada, log inconsistente; cobertura de tres artefactos y ausencia de acceso a archivos de M3/gold.
-- Prueba de integración de 50 identificadores ficticios; formato CSV/JSONL, orden, cobertura, rutas relativas, errores redactados y transporte simulado.
+- Prueba de integración de 50 identificadores de prueba; formato CSV/JSONL, orden, cobertura, rutas relativas, errores redactados y transporte simulado.
 
 ### Independientes (A)
 

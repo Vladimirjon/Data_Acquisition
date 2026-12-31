@@ -19,7 +19,7 @@
   - M7 (#28, PR #64): ocho rankings definitivos, pruebas independientes y aprobación de Jorge; integrado en `dbc8e3c`.
   - M8 (#30, PR #69): dos corridas deterministas de los ocho sistemas; 40 filas en total (5 consultas × 8 sistemas) y 8 macros contrastadas; 51 pruebas independientes del PR #68 integradas, 910 pruebas totales en verde.
 - **Falta, en orden:**
-  - Entrega (#34), en `feature/34-final-delivery`: Jorge revisó `727060b` y pidió precisar las conclusiones 2 y 3 del notebook; corregidas. Falta su aprobación, integrar el PR #70 y enviar el enlace, el hash final de `main` y la copia de datos que pida el profesor.
+  - Entrega (#34), en `feature/34-final-delivery`: Jorge revisó `727060b` y pidió precisar las conclusiones 2 y 3 del notebook; corregidas. Aprobó `6e722c8`; después hay cambios de forma que debe aprobar. Falta integrar el PR #70 y enviar el enlace, el hash final de `main` y el ZIP de ese commit como copia de datos (el profesor no indicó otro formato).
   - Con los rankings generados no se cambian parámetros, modelo ni tokenización de M7.
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**
