@@ -74,11 +74,9 @@ redondeados. Sin timestamps ni rutas locales en el reporte.
 
 ### Cálculos por consulta
 
-Sea `r_i` el grado del documento en la posición i. Si el ranking tiene menos
+Sea $rel_i$ el grado del documento en la posición i. Si el ranking tiene menos
 filas que el corte, las posiciones finales ausentes tienen ganancia / relevancia
 0 (no se añaden filas al ranking). Una consulta sin resultados sigue evaluada.
-
-Con $rel_i$ como el grado del documento en el puesto $i$:
 
 $$P@5=\frac{1}{5}\sum_{i=1}^{5}\mathbf{1}(rel_i\ge 1)$$
 
