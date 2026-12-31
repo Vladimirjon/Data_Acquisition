@@ -31,7 +31,7 @@ Los 21 issues absorbidos se cerraron en GitHub con un comentario que enlaza su d
 
 ## Backlog activo (8 issues)
 
-Estado al 2026-12-30: #8 a #30 cerrados con su PR integrado. #34 se cierra al integrar el PR #70.
+Estado al 2026-12-30: #8 a #30 cerrados con su PR integrado. #34, cerrado con el PR #70.
 
 | Issue | Clave | Título | Responsable | Revisor | Depende de | Absorbe |
 |---|---|---|---|---|---|---|
