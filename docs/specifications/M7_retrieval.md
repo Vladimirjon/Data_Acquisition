@@ -163,7 +163,7 @@ Con los corpus de M6 (#22) y las consultas congeladas (#30):
 - Tokenización: mayúsculas, Unicode, apóstrofos, guiones, palabras vacías y texto sin tokens.
 - BM25: los ejemplos de §5, más de 10 coincidencias, término presente en la mitad de los documentos y corpus con todos los textos vacíos.
 - `split_text`: texto vacío, justo en el límite, por encima y palabra más larga que el límite; al unir las ventanas se recupera el texto con espacios normalizados.
-- Dense con un `Encoder` falso: coseno con vectores sin normalizar, mejor ventana, empate, documento vacío y vector nulo.
+- Dense con un `Encoder` simulado: coseno con vectores sin normalizar, mejor ventana, empate, documento vacío y vector nulo.
 - `run` sobre un directorio temporal: nombres, columnas, LF, seis decimales, cada error de §3, conservación del archivo anterior y dos corridas idénticas.
 
 ### Pruebas independientes previstas para el revisor

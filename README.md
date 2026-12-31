@@ -235,7 +235,7 @@ independientes del PR #68; Ruff y formato (65 archivos) en verde.
 
 En la muestra de 50, Dense A50 obtuvo la mayor P@5 (0,600000) y NDCG@10
 (0,632201). C50 obtiene mejor NDCG@10 que B50 en BM25 y en Dense, con la misma P@5;
-es un dato descriptivo de cinco consultas, sin ablación que explique la causa. Q4 cuenta con tres relevantes: su P@5 máxima es 0,6.
+es un resultado descriptivo de las cinco consultas evaluadas. Q4 cuenta con tres relevantes: su P@5 máxima es 0,6.
 En los catálogos completos solo se juzgaron 0/50 resultados de A y 1/50 de B;
 no se puede concluir que su calidad global sea inferior a la de la muestra.
 Las pruebas independientes de A están integradas; A aprobó el PR #69, ya

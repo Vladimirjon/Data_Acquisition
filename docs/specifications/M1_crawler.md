@@ -59,8 +59,8 @@ Descubrir las fichas del catálogo en orden de aparición y entregar a M2 un man
 
 ### Pruebas propias del desarrollador
 
-- Contrato de URL y constantes CP-1. Respuestas y cuerpos inválidos, timeouts, backoff, `Retry-After`, 429, bloqueos, destinos de redirección y reglas de robots con un reloj falso.
-- Escritura atómica, preservación del CSV ante fallos, reanudación parcial, captura alterada, segunda corrida sin red, colisión y redacción de secretos ficticios.
+- Contrato de URL y constantes CP-1. Respuestas y cuerpos inválidos, timeouts, backoff, `Retry-After`, 429, bloqueos, destinos de redirección y reglas de robots con un reloj simulado.
+- Escritura atómica, preservación del CSV ante fallos, reanudación parcial, captura alterada, segunda corrida sin red, colisión y redacción de secretos de prueba.
 
 ### Pruebas independientes previstas para el revisor
 
