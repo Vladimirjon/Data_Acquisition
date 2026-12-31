@@ -31,6 +31,8 @@ Los 21 issues absorbidos se cerraron en GitHub con un comentario que enlaza su d
 
 ## Backlog activo (8 issues)
 
+Estado al 2026-12-30: #8 a #30 cerrados con su PR integrado. #34 se cierra al integrar el PR #70.
+
 | Issue | Clave | Título | Responsable | Revisor | Depende de | Absorbe |
 |---|---|---|---|---|---|---|
 | #8 | `m2-downloader-impl` | M2: downloader de las 1000 fichas (crawl_log.csv) y muestra fija sample_50.csv | `Almejandro04` | `Vladimirjon` | #6 | #9, #10 |

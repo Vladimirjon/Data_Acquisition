@@ -6,7 +6,7 @@ Todo es **gratis** en un repositorio público; nada de esto dispara cobros.
 
 - Colaborador: `Almejandro04` con permiso `write` (Johann, `Vladimirjon`, es admin).
 - Protección de `main`: PR obligatorio, 1 aprobación, aprobación descartada si hay commits nuevos, la aprobación no puede ser de quien hizo el último push, comentarios resueltos, historial lineal, sin force push ni borrado, `enforce_admins` activo (el admin tampoco puede saltarse las reglas). Nadie puede aprobar su propio PR.
-- Repo: solo `squash merge`, la rama se borra al integrar, se permite actualizar la rama del PR desde `main`.
+- Repo: la rama se borra al integrar y se permite actualizar la rama del PR desde `main`. Al 2026-12-30 GitHub tiene activados los tres modos de integración; el historial lineal impide los merge commits en `main`, donde solo se ha usado `squash`.
 - Seguridad: Dependabot alerts y security updates activados; secret scanning y push protection ya estaban activos.
 
 ## CI como check obligatorio (aplicado el 2026-12-17)

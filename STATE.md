@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- **Última actualización:** 2026-12-29. M1 a M8, el gold standard, las consultas y los qrels integrados en `main` (PR #44, #49, #52, #54, #58, #59, #60, #63, #64 y #69). La entrega, en `feature/34-final-delivery`.
+- **Última actualización:** 2026-12-30. M1 a M8, el gold standard, las consultas y los qrels integrados en `main` (PR #44, #49, #52, #54, #58, #59, #60, #63, #64 y #69). La entrega, en el PR #70 (`feature/34-final-delivery`).
 - **Plazos:** meta interna 24-dic-2026; entrega oficial lunes 4-ene-2027.
 - **Hecho:**
   - Esqueleto `books_scraping_ri`, entorno `uv` con pines `==`, CI obligatoria en `main` (Ubuntu y Windows), Dependabot y plantillas.
@@ -19,7 +19,7 @@
   - M7 (#28, PR #64): ocho rankings definitivos, pruebas independientes y aprobación de Jorge; integrado en `dbc8e3c`.
   - M8 (#30, PR #69): dos corridas deterministas de los ocho sistemas; 40 filas en total (5 consultas × 8 sistemas) y 8 macros contrastadas; 51 pruebas independientes del PR #68 integradas, 910 pruebas totales en verde.
 - **Falta, en orden:**
-  - Entrega (#34), en `feature/34-final-delivery`: notebook ejecutado con M8 y prueba de integración completa. Falta la aprobación de Jorge, el commit o la etiqueta final y la copia de datos que pida el profesor.
+  - Entrega (#34), en `feature/34-final-delivery`: Jorge revisó `727060b` y pidió precisar las conclusiones 2 y 3 del notebook; corregidas. Falta su aprobación, integrar el PR #70 y enviar el enlace, el hash final de `main` y la copia de datos que pida el profesor.
   - Con los rankings generados no se cambian parámetros, modelo ni tokenización de M7.
   - Reglas: especificación en el commit 1 de cada rama; el PR de pruebas del revisor lo fusiona solo el dueño de la rama.
 - **Aprendido:**

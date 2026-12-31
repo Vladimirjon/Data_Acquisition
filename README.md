@@ -84,7 +84,7 @@ uv run --frozen pytest -q
 | Iteración 2 — Gold standard y extractores (M3–M4) | M3 (#15) y M4 (#17) integrados; gold standard y 10 variantes (#20) integrados | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
 | Iteración 3 — Validación y corpus (M5–M6) | M5 (#20), con [resultados](docs/m5_results.md), y M6 (#22) integrados | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
 | Iteración 4 — Búsqueda y evaluación RI (M7–M8) | Consultas y qrels (#30), M7 (#28) con sus 8 rankings y M8 (#30) integrados | `queries.csv`, `qrels_50.csv`, rankings top-10, `evaluation_macro.csv` y `evaluation_by_query.csv` |
-| Entrega — Notebook e informe | En curso (#34) | `notebooks/experiments.ipynb`, `tests/test_integration_pipeline.py`, `docs/review_log.md` |
+| Entrega — Notebook e informe | Notebook, prueba de integración y cierre del registro (#34, PR #70) | `notebooks/experiments.ipynb`, `tests/test_integration_pipeline.py`, `docs/review_log.md` |
 
 Comando de M1: `uv run --frozen python -m books_scraping_ri.crawler [--resume-reason TEXTO]`.
 
@@ -234,8 +234,8 @@ La suite integrada pasó 910 pruebas offline, incluidas las 51 pruebas
 independientes del PR #68; Ruff y formato (65 archivos) en verde.
 
 En la muestra de 50, Dense A50 obtuvo la mayor P@5 (0,600000) y NDCG@10
-(0,632201). C50 mejora NDCG respecto de B50 tanto en BM25 como en Dense,
-sin cambiar P@5. Q4 cuenta con tres relevantes: su P@5 máxima es 0,6.
+(0,632201). C50 obtiene mejor NDCG@10 que B50 en BM25 y en Dense, con la misma P@5;
+es un dato descriptivo de cinco consultas, sin ablación que explique la causa. Q4 cuenta con tres relevantes: su P@5 máxima es 0,6.
 En los catálogos completos solo se juzgaron 0/50 resultados de A y 1/50 de B;
 no se puede concluir que su calidad global sea inferior a la de la muestra.
 Las pruebas independientes de A están integradas; A aprobó el PR #69, ya
