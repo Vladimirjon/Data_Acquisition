@@ -170,6 +170,21 @@ def test_single_ok_allows_skip_and_later_404_keeps_verified_capture(tmp_path):
     assert _capture(tmp_path, url).read_bytes() == GOOD
 
 
+def test_log_rejects_http_error_with_a_blocked_code(tmp_path):
+    url = _url(1)
+    _initial(tmp_path, url)
+    with responses.RequestsMock() as mock:
+        _robots(mock)
+        _get(mock, url, status=404)
+        _run(tmp_path, refresh=True)
+    rows = _log(tmp_path)
+    assert rows[-1]["status"] == "http_error"
+    rows[-1]["http_status"] = "429"
+    downloader._write_log(tmp_path.resolve(), rows)
+    with pytest.raises(DownloadInputError, match="invalid_crawl_log"):
+        load_current_captures(tmp_path)
+
+
 def test_interrupted_or_damaged_capture_is_redownloaded_and_never_backtracks(tmp_path):
     url = _url(1)
     _initial(tmp_path, url)
@@ -413,6 +428,18 @@ def test_resume_of_policy_stop_requires_review_and_preserves_the_decision(tmp_pa
     assert state["previous_stop_cause"] == "retry_delay_exceeded"
 
 
+def test_complete_run_state_with_stop_cause_is_rejected_before_network(tmp_path):
+    _initial(tmp_path, _url(1))
+    path = tmp_path / downloader.RUN_STATE_PATH
+    state = json.loads(path.read_text(encoding="utf-8"))
+    assert (state["state"], state["stop_cause"]) == ("complete", None)
+    path.write_text(json.dumps({**state, "stop_cause": "blocked"}), encoding="utf-8")
+    with responses.RequestsMock() as mock:
+        with pytest.raises(DownloadInputError, match="invalid_run_state"):
+            _run(tmp_path)
+        assert not mock.calls
+
+
 @pytest.mark.parametrize("winerror", [5, 32, 33])
 def test_atomic_write_retries_a_temporary_windows_lock(tmp_path, monkeypatch, winerror):
     path = tmp_path / "output.csv"
@@ -457,3 +484,12 @@ def test_unexpected_three_digit_http_status_keeps_log_readable(tmp_path, status)
         _get(mock, url)
         assert _run(tmp_path, resume_reason="retry_pending").complete
     assert _log(tmp_path)[0] == row
+
+
+def test_project_path_rejects_locations_outside_the_project(tmp_path):
+    root = tmp_path.resolve() / "project"
+    outside = root.parent / "outside.html"
+    for path in (outside, Path("../outside.html")):
+        with pytest.raises(DownloadInputError, match="unsafe_local_path"):
+            downloader._project_path(root, path)
+    assert downloader._project_path(root, LOG_PATH) == root / LOG_PATH

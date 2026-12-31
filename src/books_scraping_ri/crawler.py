@@ -17,7 +17,7 @@ from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
 
-from books_scraping_ri.fetcher import CRAWL_ORIGIN, Fetcher
+from books_scraping_ri.fetcher import BLOCKED_CODES, CRAWL_ORIGIN, Fetcher
 
 HOME_URL = CRAWL_ORIGIN + "/"
 BOOK_PATH_RE = re.compile(r"/catalogue/[A-Za-z0-9_-]+_[0-9]+/index\.html")
@@ -124,6 +124,10 @@ def _check_attempt(attempt: dict) -> None:
 
 def _consistent_attempt(attempt: dict) -> bool:
     status, code, error = attempt["status"], attempt["http_status"], attempt["error"]
+    if code != "" and not 100 <= code <= 999:
+        return False
+    if error == "rate_limited" and (status, code) != ("blocked", 429):
+        return False
     if status == "ok":
         return code == 200 and not error and bool(attempt["final_url"])
     if status in {"timeout", "connection_error"}:
@@ -131,7 +135,7 @@ def _consistent_attempt(attempt: dict) -> bool:
     if not error:
         return False
     if status in {"http_error", "blocked", "invalid_html"}:
-        return type(code) is int and (status != "http_error" or code != 200)
+        return type(code) is int and (status != "http_error" or code not in {200, *BLOCKED_CODES})
     return status != "non_html" or code == 200
 
 
