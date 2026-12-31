@@ -138,18 +138,18 @@ B50 es `""`, nunca un marcador; sigue en el índice de IDs.
 
 ## 6. Criterios de aceptación verificables
 
-- [ ] Commit inicial solo de especificación enlazado en #22 antes del código.
-- [ ] Cinco corpus, CSV de metadatos y reporte generado por comando local reproducible
+- [x] Commit inicial solo de especificación enlazado en #22 antes del código.
+- [x] Cinco corpus, CSV de metadatos y reporte generado por comando local reproducible
   conforme §§2–3. Dos corridas consecutivas producen iguales huellas.
-- [ ] A y B cubren toda captura válida y A50/B50/C50 exactamente los mismos 50 `doc_id`,
+- [x] A y B cubren toda captura válida y A50/B50/C50 exactamente los mismos 50 `doc_id`,
   con A50/B50 idénticos al subconjunto y sin borrar vacíos o datos parciales.
-- [ ] A sin scripts/estilos/noscript ni metadatos prohibidos en nodos conocidos; B sin
+- [x] A sin scripts/estilos/noscript ni metadatos prohibidos en nodos conocidos; B sin
   marcadores, C solo atributos retenidos de M4; los metadatos no se añaden al texto.
-- [ ] Reporte de tamaño, cobertura, nulos, vacíos, duplicados y longitudes; controles de
+- [x] Reporte de tamaño, cobertura, nulos, vacíos, duplicados y longitudes; controles de
   identidad e integridad; entrada inválida no publica una salida nueva.
-- [ ] Pruebas propias y `tests/test_reviewer_m6.py` independiente de A, sin red ni LLM;
+- [x] Pruebas propias y `tests/test_reviewer_m6.py` independiente de A, sin red ni LLM;
   CI verde, aprobación de A y fila M6 en `docs/review_log.md`.
-- [ ] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y
+- [x] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y
   `uv run --frozen pytest -q` pasan.
 
 ## 7. Casos de prueba previstos

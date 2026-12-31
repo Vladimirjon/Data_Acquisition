@@ -55,13 +55,13 @@ HTML: `<h1>Example Atlas</h1>` y `<p class="price_color">£12.30</p>` dentro de 
 
 ## 6. Criterios verificables
 
-- [ ] Primer commit exclusivamente de esta especificación y enlace en #17 antes de código.
-- [ ] Se deja evidencia de la selección y congelación del modelo/prompt sin ver las 50 fichas de evaluación ni sus respuestas.
-- [ ] Los tres artefactos cumplen los esquemas, los cuatro estados y conservan los 50 doc_id, incluso en caso de error; no se mezclan literal e inferencia.
-- [ ] Una cita inexistente o incongruente no se marca respaldada; valores explícitos no sustentados se conservan según §4.1 para medirlos.
-- [ ] Metadatos registrados, sin costos de API y con hardware/tiempo local.
-- [ ] Pruebas offline propias y revisión independiente de A, CI verde sin servidor Ollama; `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .`, `uv run --frozen pytest -q`.
-- [ ] Registro M4 en `docs/review_log.md` con resultados verificables y revisión argumentada.
+- [x] Primer commit exclusivamente de esta especificación y enlace en #17 antes de código.
+- [x] Se deja evidencia de la selección y congelación del modelo/prompt sin ver las 50 fichas de evaluación ni sus respuestas.
+- [x] Los tres artefactos cumplen los esquemas, los cuatro estados y conservan los 50 doc_id, incluso en caso de error; no se mezclan literal e inferencia.
+- [x] Una cita inexistente o incongruente no se marca respaldada; valores explícitos no sustentados se conservan según §4.1 para medirlos.
+- [x] Metadatos registrados, sin costos de API y con hardware/tiempo local.
+- [x] Pruebas offline propias y revisión independiente de A, CI verde sin servidor Ollama; `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .`, `uv run --frozen pytest -q`.
+- [x] Registro M4 en `docs/review_log.md` con resultados verificables y revisión argumentada.
 
 ## 7. Casos de prueba previstos
 

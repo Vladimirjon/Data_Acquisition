@@ -216,19 +216,19 @@ usen tres documentos.
 
 ## 6. Criterios de aceptación verificables
 
-- [ ] PR 1 de #30 congeló consultas/qrels y registro independiente antes de rankings reales.
-- [ ] PR 2: primer commit contiene solo esta especificación, enlazada en #30
+- [x] PR 1 de #30 congeló consultas/qrels y registro independiente antes de rankings reales.
+- [x] PR 2: primer commit contiene solo esta especificación, enlazada en #30
       antes de escribir código.
-- [ ] Ocho sistemas evaluados por consulta y macro con los mismos qrels
+- [x] Ocho sistemas evaluados por consulta y macro con los mismos qrels
       completos; cobertura top-10 y limitación de catálogo completo explícitas.
-- [ ] Fórmulas producen resultados de §5 y ejemplos manuales independientes;
+- [x] Fórmulas producen resultados de §5 y ejemplos manuales independientes;
       no excluir consultas vacías, IDCG cero, docs sin juicio ni ranks finales ausentes.
-- [ ] Validaciones de §3 y errores sin sustituir entradas ni exponer detalles
+- [x] Validaciones de §3 y errores sin sustituir entradas ni exponer detalles
       personales; salida consistente y reporte con huellas reproducibles.
-- [ ] Dos corridas idénticas byte a byte; `uv run --frozen ruff check .`,
+- [x] Dos corridas idénticas byte a byte; `uv run --frozen ruff check .`,
       `uv run --frozen ruff format --check .`, `uv run --frozen pytest -q`
       pasan sin red ni modelos. Firma/contrato documentados en diccionario y README.
-- [ ] `tests/test_reviewer_m8.py` aportado de forma independiente por A y
+- [x] `tests/test_reviewer_m8.py` aportado de forma independiente por A y
       contrastado con ejemplos calculados manualmente; fila M8 de
       `docs/review_log.md`, CI verde y aprobación argumentada de A antes de main.
 

@@ -117,13 +117,13 @@ Con las fichas sintéticas de `tests/fixtures/html/`:
 
 ## 6. Criterios de aceptación verificables
 
-- [ ] El primer commit de la rama contiene solo esta especificación y está enlazado en el #15 antes del código.
-- [ ] `books_classical.csv` tiene las 13 columnas, tipos válidos y exactamente una fila por captura vigente, sin `doc_id` duplicados.
-- [ ] Todo campo vacío tiene causa en el reporte, salvo la descripción ausente. Los UPC duplicados se reportan y no se borran.
-- [ ] Dos corridas con las mismas entradas solo difieren en `scraped_at`.
-- [ ] En las fichas fuera de la muestra, `price` coincide con `Price (incl. tax)` de la tabla. Las diferencias se explican en el PR.
-- [ ] El PR muestra la salida de `--exclude-sample`, el commit que congela el extractor y las fichas inspeccionadas que cayeron en la muestra.
-- [ ] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan sin red real.
+- [x] El primer commit de la rama contiene solo esta especificación y está enlazado en el #15 antes del código.
+- [x] `books_classical.csv` tiene las 13 columnas, tipos válidos y exactamente una fila por captura vigente, sin `doc_id` duplicados.
+- [x] Todo campo vacío tiene causa en el reporte, salvo la descripción ausente. Los UPC duplicados se reportan y no se borran.
+- [x] Dos corridas con las mismas entradas solo difieren en `scraped_at`.
+- [x] En las fichas fuera de la muestra, `price` coincide con `Price (incl. tax)` de la tabla. Las diferencias se explican en el PR.
+- [x] El PR muestra la salida de `--exclude-sample`, el commit que congela el extractor y las fichas inspeccionadas que cayeron en la muestra.
+- [x] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan sin red real.
 
 ## 7. Casos de prueba previstos
 

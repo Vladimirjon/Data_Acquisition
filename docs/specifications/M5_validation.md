@@ -144,15 +144,15 @@ Ejemplo ficticio de 3 fichas y 3 campos, calculado a mano:
 
 ## 6. Criterios de aceptación verificables
 
-- [ ] El primer commit de la rama contiene solo esta especificación y está enlazado en el #20 antes del código.
-- [ ] `m5_comparisons.csv` tiene 500 filas por método en `sample` y 100 por método y versión en robustez. Los cuatro resultados suman el total en cada grupo.
-- [ ] `m5_metrics.json` contiene todas las métricas de §3, globales y por campo, con numerador y denominador.
-- [ ] La corrida de robustez tiene 40 líneas, con las huellas de `crawl_log.csv` y `change_log.json`.
-- [ ] `git diff 20a1231 -- src/books_scraping_ri/classical_scraper.py src/books_scraping_ri/llm_scraper.py data/gold_standard` no muestra cambios.
-- [ ] `docs/m5_results.md` incluye las tablas por campo, el gráfico, la robustez y al menos cinco errores reales, cada uno con ficha, campo, valor esperado, valor obtenido y fragmento del HTML. La causa se marca como comprobada o inferida.
-- [ ] El ejemplo de §5 y otro independiente de B, en `tests/test_reviewer_m5.py`, pasan sin red.
-- [ ] La fila M5 de `docs/review_log.md` está completa.
-- [ ] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan sin red ni Ollama.
+- [x] El primer commit de la rama contiene solo esta especificación y está enlazado en el #20 antes del código.
+- [x] `m5_comparisons.csv` tiene 500 filas por método en `sample` y 100 por método y versión en robustez. Los cuatro resultados suman el total en cada grupo.
+- [x] `m5_metrics.json` contiene todas las métricas de §3, globales y por campo, con numerador y denominador.
+- [x] La corrida de robustez tiene 40 líneas, con las huellas de `crawl_log.csv` y `change_log.json`.
+- [x] `git diff 20a1231 -- src/books_scraping_ri/classical_scraper.py src/books_scraping_ri/llm_scraper.py data/gold_standard` no muestra cambios al integrar M5 (`9ba228d`). Después, el PR #63 solo añadió a esa carpeta las consultas y los qrels.
+- [x] `docs/m5_results.md` incluye las tablas por campo, el gráfico, la robustez y al menos cinco errores reales, cada uno con ficha, campo, valor esperado, valor obtenido y fragmento del HTML. La causa se marca como comprobada o inferida.
+- [x] El ejemplo de §5 y otro independiente de B, en `tests/test_reviewer_m5.py`, pasan sin red.
+- [x] La fila M5 de `docs/review_log.md` está completa.
+- [x] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan sin red ni Ollama.
 
 ## 7. Casos de prueba previstos
 
