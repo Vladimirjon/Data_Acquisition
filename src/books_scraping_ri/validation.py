@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import NamedTuple
 from urllib.parse import urlsplit, urlunsplit
 
-from books_scraping_ri import classical_scraper, crawler, downloader, llm_scraper, sample
+from books_scraping_ri import classical_scraper, corpus, crawler, downloader, llm_scraper, sample
 from books_scraping_ri.llm_scraper import FIELDS, Config, Transport
 
 SAMPLE_SIZE = sample.SAMPLE_SIZE
@@ -215,7 +215,7 @@ def summarize(comparisons: list[dict]) -> dict:
 
 def _read_json(path: Path) -> object:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return corpus._json_load(path.read_text(encoding="utf-8"))
     except (OSError, ValueError, RecursionError):
         raise _ValidationError("invalid_input") from None
 
@@ -544,7 +544,7 @@ def _load_existing_robustness(
                 break
             raise _ValidationError("invalid_input")
         try:
-            rec = json.loads(raw_line.decode("utf-8"))
+            rec = corpus._json_load(raw_line.decode("utf-8"))
             m, v, d = rec["method"], rec["version"], rec["doc_id"]
             values, supports = rec["values"], rec["supports_value"]
             if (
@@ -754,7 +754,7 @@ def _load_llm_evidence(
         if b"\r" in raw or (raw and not raw.endswith(b"\n")):
             raise _ValidationError("invalid_input")
         for line in raw.decode("utf-8")[:-1].split("\n") if raw else []:
-            rec = json.loads(line)
+            rec = corpus._json_load(line)
             if not isinstance(rec, dict) or set(rec) != LLM_EVIDENCE_KEYS:
                 raise _ValidationError("invalid_input")
             d = rec["doc_id"]

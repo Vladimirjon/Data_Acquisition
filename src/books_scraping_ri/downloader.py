@@ -28,7 +28,7 @@ from books_scraping_ri.crawler import (
     normalize_book_url,
     normalize_catalogue_url,
 )
-from books_scraping_ri.fetcher import Attempt, Fetcher, safe_url
+from books_scraping_ri.fetcher import BLOCKED_CODES, Attempt, Fetcher, safe_url
 from books_scraping_ri.sample import SampleError, SampleRow, freeze_sample
 from books_scraping_ri.sample import build_sample as select_sample
 
@@ -137,7 +137,8 @@ def _date_valid(value: str) -> bool:
 def _project_path(root: Path, relative: Path) -> Path:
     path = root / relative
     try:
-        if path.resolve() != path:
+        # An absolute path replaces root when joined, so containment is checked too.
+        if path.resolve() != path or not path.is_relative_to(root):
             raise DownloadInputError("unsafe_local_path")
     except (OSError, RuntimeError):
         raise DownloadInputError("unsafe_local_path") from None
@@ -258,7 +259,7 @@ def _check_log_row(row: dict[str, str], manifest: dict[str, str]) -> None:
     elif status in {"ok", "non_html", "write_error"}:
         valid = code == "200" and bool(final)
     elif status == "http_error":
-        valid = code != "200"
+        valid = int(code) not in {200, *BLOCKED_CODES}
     else:
         valid = True
     if not valid or (error == "rate_limited" and (status != "blocked" or code != "429")):
@@ -472,6 +473,7 @@ def _read_run_state(root: Path) -> dict:
             not isinstance(state, dict)
             or state.get("state") not in ("in_progress", "complete", "incomplete")
             or (state.get("stop_cause") is not None and not isinstance(state["stop_cause"], str))
+            or (state["state"] == "complete" and state.get("stop_cause") is not None)
         ):
             raise ValueError("invalid run state")
         return state

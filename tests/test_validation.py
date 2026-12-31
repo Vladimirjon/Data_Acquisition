@@ -1396,6 +1396,27 @@ def test_evidence_schema_and_field_types_rejected(
     _run_then_evaluate_rejects(tmp_path, capsys)
 
 
+@pytest.mark.parametrize("name", ["ROBUSTNESS_JSONL_PATH", "LLM_EVIDENCE_PATH"])
+def test_duplicate_json_keys_rejected(
+    name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = _build_project(tmp_path, monkeypatch)
+    transport = _make_transport(env["books"])
+    assert validation.run_robustness(tmp_path, transport, env["runtime_meta"]) == 0
+    path = tmp_path / getattr(validation, name)
+    raw = path.read_bytes()
+    changed = raw.replace(b'"doc_id":', b'"doc_id": "book_000000000000", "doc_id":', 1)
+    assert changed != raw
+    path.write_bytes(changed)
+    report_path = tmp_path / validation.LLM_REPORT_PATH
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["artifact_sha256"]["llm_evidence.jsonl"] = _sha(
+        (tmp_path / validation.LLM_EVIDENCE_PATH).read_bytes()
+    )
+    report_path.write_text(json.dumps(report) + "\n", encoding="utf-8")
+    _run_then_evaluate_rejects(tmp_path, capsys)
+
+
 def test_evidence_allows_null_latency_and_tokens(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

@@ -12,7 +12,7 @@
 4. El único valor que M4 pierde en las variantes no se puede atribuir al cambio de HTML: al repetir esa ficha, salió correcto (§5).
 5. En el mismo equipo, M4 tarda unas 9.500 veces más por ficha que M3.
 
-M3 conviene mientras la plantilla del sitio no cambie. M4 resiste mejor los cambios de estructura, pero es más lento y falla también en las páginas originales.
+M3 conviene mientras la plantilla del sitio no cambie. En las diez variantes evaluadas M4 perdió menos valores (1 frente a 11), pero es más lento y falla también en las páginas originales. Ese resultado no se extiende a otros cambios de HTML (§7).
 
 ## 2. Calidad en las 50 fichas
 

@@ -50,10 +50,10 @@ Descubrir las fichas del catálogo en orden de aparición y entregar a M2 un man
 
 ## 6. Criterios de aceptación verificables
 
-- [ ] R25–R28: recorrido hasta el fin natural, limitado a catálogo, con detección de ciclos, normalización y rechazo seguro.
-- [ ] R29–R31: capturas exactas, manifiesto reproducible y atómico, colisiones explícitas y reporte persistente con diferencia frente al total anunciado.
-- [ ] R32: fixtures o respuestas simuladas para los escenarios de recorrido, política HTTP, persistencia y reanudación.
-- [ ] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan sin red real.
+- [x] R25–R28: recorrido hasta el fin natural, limitado a catálogo, con detección de ciclos, normalización y rechazo seguro.
+- [x] R29–R31: capturas exactas, manifiesto reproducible y atómico, colisiones explícitas y reporte persistente con diferencia frente al total anunciado.
+- [x] R32: fixtures o respuestas simuladas para los escenarios de recorrido, política HTTP, persistencia y reanudación.
+- [x] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan sin red real.
 
 ## 7. Casos de prueba previstos
 

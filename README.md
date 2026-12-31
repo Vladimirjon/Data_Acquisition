@@ -75,7 +75,7 @@ uv run --frozen pytest -q
 
 ## Ejecución por fase y reproducción de experimentos
 
-> M1 a M6, las consultas y los qrels están integrados en `main`. Los comandos de cada módulo están debajo de la tabla; los de M8 se añadirán con su PR.
+> M1 a M8, las consultas y los qrels están integrados en `main`. Los comandos de cada módulo están debajo de la tabla; los de M8 y el notebook están en sus secciones.
 
 | Fase | Estado | Artefactos clave |
 |---|---|---|
@@ -83,8 +83,8 @@ uv run --frozen pytest -q
 | Iteración 1 — Adquisición (M1–M2) | M1 (#6) y M2 (#8) integrados | `data/processed/urls.csv`, `data/raw/books/`, `data/processed/crawl_log.csv` |
 | Iteración 2 — Gold standard y extractores (M3–M4) | M3 (#15) y M4 (#17) integrados; gold standard y 10 variantes (#20) integrados | `data/gold_standard/gold_extraction.csv`, `books_classical.csv`, `books_llm.csv`, `books_enriched.jsonl` |
 | Iteración 3 — Validación y corpus (M5–M6) | M5 (#20), con [resultados](docs/m5_results.md), y M6 (#22) integrados | `m5_metrics.json`, `m5_comparisons.csv`, `m5_accuracy_latency.png`, Corpus A/B/C |
-| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | Consultas y qrels (#30) integrados; M7 (#28) con sus 8 rankings integrado en el PR #64; M8 (#30) ejecutado y pendiente de aprobación formal | `queries.csv`, `qrels_50.csv`, rankings top-10, Precision@5 y NDCG@10 |
-| Entrega — Notebook e informe | `PENDIENTE` (#34) | `notebooks/experiments.ipynb`, `docs/review_log.md` |
+| Iteración 4 — Búsqueda y evaluación RI (M7–M8) | Consultas y qrels (#30), M7 (#28) con sus 8 rankings y M8 (#30) integrados | `queries.csv`, `qrels_50.csv`, rankings top-10, `evaluation_macro.csv` y `evaluation_by_query.csv` |
+| Entrega — Notebook e informe | Notebook, prueba de integración y cierre del registro (#34, PR #70) | `notebooks/experiments.ipynb`, `tests/test_integration_pipeline.py`, `docs/review_log.md` |
 
 Comando de M1: `uv run --frozen python -m books_scraping_ri.crawler [--resume-reason TEXTO]`.
 
@@ -234,12 +234,26 @@ La suite integrada pasó 910 pruebas offline, incluidas las 51 pruebas
 independientes del PR #68; Ruff y formato (65 archivos) en verde.
 
 En la muestra de 50, Dense A50 obtuvo la mayor P@5 (0,600000) y NDCG@10
-(0,632201). C50 mejora NDCG respecto de B50 tanto en BM25 como en Dense,
-sin cambiar P@5. Q4 cuenta con tres relevantes: su P@5 máxima es 0,6.
+(0,632201). C50 obtiene mejor NDCG@10 que B50 en BM25 y en Dense, con la misma P@5;
+es un dato descriptivo de cinco consultas, sin ablación que explique la causa. Q4 cuenta con tres relevantes: su P@5 máxima es 0,6.
 En los catálogos completos solo se juzgaron 0/50 resultados de A y 1/50 de B;
 no se puede concluir que su calidad global sea inferior a la de la muestra.
-Las pruebas independientes de A están integradas; quedan pendientes su
-aprobación formal y la CI del PR de M8.
+Las pruebas independientes de A están integradas; A aprobó el PR #69, ya
+integrado en `main`.
+
+## Notebook de resultados
+
+`notebooks/experiments.ipynb` reúne las tablas, los gráficos, el análisis de errores y las cinco
+conclusiones. Copia `data/` a una carpeta temporal, ejecuta ahí los módulos y comprueba que los
+archivos generados son iguales a los entregados. No usa Internet ni un LLM:
+
+```bash
+uv sync --frozen --group notebook
+uv run --frozen --group notebook jupyter nbconvert --to notebook --execute --inplace notebooks/experiments.ipynb
+```
+
+Los rankings Dense solo se recalculan si también está instalado el grupo `dense` y su modelo ya se
+descargó; si no, el notebook usa los congelados y lo indica.
 
 ## Política de solicitudes
 
@@ -291,8 +305,9 @@ aprobación formal y la CI del PR de M8.
 │   ├── review_log.md
 │   └── specifications/
 │       ├── _TEMPLATE.md
-│       └── M1_crawler.md … M5_validation.md
+│       └── M1_crawler.md … M8_evaluation.md
 ├── notebooks/
+│   └── experiments.ipynb
 ├── src/
 │   └── books_scraping_ri/
 │       ├── __init__.py

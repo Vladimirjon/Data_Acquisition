@@ -76,11 +76,11 @@ build_sample(project_root: Path, *, seed: int) -> list[SampleRow]
 
 ## 6. Criterios de aceptación verificables
 
-- [ ] El primer commit de la rama contiene únicamente esta especificación y queda enlazado en #8 antes de escribir código.
-- [ ] La captura del manifiesto de M1 es completa (`V = N`); para cada ficha coinciden ruta, tamaño y SHA-256 con la última captura vigente. Se conservan los fallos y se explican diferencias frente a 1000.
-- [ ] A regenera el CSV completo byte a byte usando el universo verificable, la semilla acordada y la versión documentada; comprueba 50 IDs vigentes, varias categorías, al menos una ficha sin descripción y reparto 25/25.
-- [ ] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan; las pruebas no usan red real.
-- [ ] El PR de B a `main` incluye la captura y la muestra, enlaza `Closes #8`, tiene CI verde y aprobación argumentada de A. Incluye las pruebas independientes en `tests/test_reviewer_m2.py`, que B integra desde la rama del revisor, y la trazabilidad en `docs/review_log.md` según el flujo del repositorio.
+- [x] El primer commit de la rama contiene únicamente esta especificación y queda enlazado en #8 antes de escribir código.
+- [x] La captura del manifiesto de M1 es completa (`V = N`); para cada ficha coinciden ruta, tamaño y SHA-256 con la última captura vigente. Se conservan los fallos y se explican diferencias frente a 1000.
+- [x] A regenera el CSV completo byte a byte usando el universo verificable, la semilla acordada y la versión documentada; comprueba 50 IDs vigentes, varias categorías, al menos una ficha sin descripción y reparto 25/25.
+- [x] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan; las pruebas no usan red real.
+- [x] El PR de B a `main` incluye la captura y la muestra, enlaza `Closes #8`, tiene CI verde y aprobación argumentada de A. Incluye las pruebas independientes en `tests/test_reviewer_m2.py`, que B integra desde la rama del revisor, y la trazabilidad en `docs/review_log.md` según el flujo del repositorio.
 
 ## 7. Casos de prueba previstos
 

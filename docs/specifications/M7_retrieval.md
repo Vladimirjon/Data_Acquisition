@@ -143,18 +143,18 @@ Dense, con vectores fijos: consulta `(1, 0)`, `d1` con ventanas `(0, 1)` y `(3, 
 
 Sin datos reales:
 
-- [ ] El primer commit de la rama contiene solo esta especificación y está enlazado en el #28 antes del código.
-- [ ] Los ejemplos de §5 se cumplen con seis decimales.
-- [ ] BM25 usa la misma tokenización y parámetros en todos los corpus, y estadísticas propias de cada índice.
-- [ ] Dense puntúa textos más largos que una ventana sin descartar palabras, salvo el límite declarado en §3.
-- [ ] Cada error de §3 devuelve su código y no deja archivos parciales.
-- [ ] Dos corridas con las mismas entradas producen archivos idénticos, también si cambia el orden de las líneas del corpus.
-- [ ] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan sin red real.
+- [x] El primer commit de la rama contiene solo esta especificación y está enlazado en el #28 antes del código.
+- [x] Los ejemplos de §5 se cumplen con seis decimales.
+- [x] BM25 usa la misma tokenización y parámetros en todos los corpus, y estadísticas propias de cada índice.
+- [x] Dense puntúa textos más largos que una ventana sin descartar palabras, salvo el límite declarado en §3.
+- [x] Cada error de §3 devuelve su código y no deja archivos parciales.
+- [x] Dos corridas con las mismas entradas producen archivos idénticos, también si cambia el orden de las líneas del corpus.
+- [x] `uv run --frozen ruff check .`, `uv run --frozen ruff format --check .` y `uv run --frozen pytest -q` pasan sin red real.
 
 Con los corpus de M6 (#22) y las consultas congeladas (#30):
 
-- [ ] Existen los 8 CSV de §2 y cumplen el diccionario §7.3.
-- [ ] El modelo real se carga con la revisión fijada y dos corridas de `dense` dan archivos idénticos.
+- [x] Existen los 8 CSV de §2 y cumplen el diccionario §7.3.
+- [x] El modelo real se carga con la revisión fijada y dos corridas de `dense` dan archivos idénticos.
 
 ## 7. Casos de prueba previstos
 
